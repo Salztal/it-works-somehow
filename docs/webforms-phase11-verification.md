@@ -237,8 +237,16 @@ Unit末：[M5：貸出ノートの総合調査票を作る](https://salztal.gith
 
 ## 最終チェック・公開
 
-<!-- publication -->
+教材Commit：`6b104c0d2ad7242f2b0ac7900315baea3a4e76df`。mainへ通常Push成功。
+
+[GitHub Actionsの実装Commit検証](https://github.com/Salztal/it-works-somehow/actions/runs/45842659417)はcheck・build・deployすべてSuccess。公開先は[VB.NET / ASP.NET Web Forms](https://salztal.github.io/it-works-somehow/webforms/)。
 
 最終ローカル検査：Astro errors/warnings/hintsすべて0。383ページ、検索421件、Java配布11 ZIP/264項目、Web Forms現行83問/332選択肢、旧60問/240選択肢、模型58条件/258状態値をPASS。verifyとcheck:baseは通常権限で完走。rootと`/it-works-somehow/`でHTTP 430ファイルの生成バイト一致、404、リンク・アンカー・参照物を確認。
 
-入門画面の独立サンプル4ファイルを追加し、既存10ファイルを維持。サンプルはテキストのソースのみで、今回生成した検証用EXE/DLLは公開出力にもGitにも含めません。公開後の結果は次の記録で追記します。
+入門画面の独立サンプル4ファイルを追加し、既存10ファイルを維持。サンプルはテキストのソースのみで、今回生成した検証用EXE/DLLは公開出力にもGitにも含めません。
+
+公開後、Web Formsの現行/旧版/Unit目次/ラボ/資料と、14サンプル、既存8カテゴリの合計120 URLがHTTP 200。14サンプルはローカルのソース内容とハッシュ一致。公開検索JSONは421件で、新N01と旧WF01が別のキー・URLとして存在します。
+
+公開ブラウザではN01の問題の全選択肢の理由を展開し、5ラボすべてで一条件比較を実操作。BasePage回数1→0、Master個別値保持、再バインド後A、初回GET、Transfer R1の継続を確認しました。検索Visual Studioは8件でN01が先頭。学習記録は0/59、旧版欄が存在し、再開先が新講義へ向かうことを確認。公開先では既存の完了・回答・メモを変更しない読取り中心の確認です。
+
+公開N44の実CSS幅390px/325pxでscrollWidthは375px/310px。本文16px、コード14pxでページ全体の横はみ出しなし。アプリのJSエラーログはなし。一時viewportを解除し、講座TOPを表示しました。
