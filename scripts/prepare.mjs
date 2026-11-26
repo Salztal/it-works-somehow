@@ -9,6 +9,7 @@ await import('./prepare-test-design.mjs');
 await import('./prepare-web.mjs');
 await import('./prepare-spring.mjs');
 await import('./prepare-mail.mjs');
+await import('./prepare-webforms.mjs');
 const java = path.join(root, 'upstream/java');
 fs.mkdirSync(path.join(root,'public/licenses'),{recursive:true});
 fs.copyFileSync(path.join(root,'upstream/network/LICENSE'),path.join(root,'public/licenses/azure-network-basics.txt'));

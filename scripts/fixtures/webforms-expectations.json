@@ -1,0 +1,1644 @@
+{
+  "basis": "Microsoft Learn + fixed declarative layout; expected examples, not captured Framework 4.8 HTTP logs.",
+  "cases": [
+    {
+      "kind": "lifecycle",
+      "config": {
+        "request": "initial",
+        "input": "入門書"
+      },
+      "events": [
+        "GET /Loans.aspx",
+        "Page.PreInit",
+        "Page.Init",
+        "Page.InitComplete",
+        "Page.PreLoad",
+        "Page.Load",
+        "Page.LoadComplete",
+        "Page.PreRender",
+        "Page.PreRenderComplete",
+        "SaveState",
+        "Page.SaveStateComplete",
+        "Render",
+        "Page.Unload"
+      ],
+      "checkpoints": {
+        "Page.Init": {
+          "Text": "入門書"
+        },
+        "Page.PreLoad": {
+          "Text": "入門書",
+          "IsPostBack": "false"
+        }
+      }
+    },
+    {
+      "kind": "lifecycle",
+      "config": {
+        "request": "initial",
+        "input": "図鑑"
+      },
+      "events": [
+        "GET /Loans.aspx",
+        "Page.PreInit",
+        "Page.Init",
+        "Page.InitComplete",
+        "Page.PreLoad",
+        "Page.Load",
+        "Page.LoadComplete",
+        "Page.PreRender",
+        "Page.PreRenderComplete",
+        "SaveState",
+        "Page.SaveStateComplete",
+        "Render",
+        "Page.Unload"
+      ],
+      "checkpoints": {
+        "Page.Init": {
+          "Text": "入門書"
+        },
+        "Page.PreLoad": {
+          "Text": "入門書",
+          "IsPostBack": "false"
+        }
+      }
+    },
+    {
+      "kind": "lifecycle",
+      "config": {
+        "request": "postback",
+        "input": "入門書"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "Page.PreInit",
+        "Page.Init",
+        "Page.InitComplete",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.LoadComplete",
+        "Page.PreRender",
+        "Page.PreRenderComplete",
+        "SaveState",
+        "Page.SaveStateComplete",
+        "Render",
+        "Page.Unload"
+      ],
+      "checkpoints": {
+        "Page.Init": {
+          "Text": "入門書"
+        },
+        "Page.PreLoad": {
+          "Text": "入門書",
+          "IsPostBack": "true"
+        }
+      }
+    },
+    {
+      "kind": "lifecycle",
+      "config": {
+        "request": "postback",
+        "input": "図鑑"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "Page.PreInit",
+        "Page.Init",
+        "Page.InitComplete",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "TextBox.TextChanged",
+        "Button.Click",
+        "Page.LoadComplete",
+        "Page.PreRender",
+        "Page.PreRenderComplete",
+        "SaveState",
+        "Page.SaveStateComplete",
+        "Render",
+        "Page.Unload"
+      ],
+      "checkpoints": {
+        "Page.Init": {
+          "Text": "入門書"
+        },
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "IsPostBack": "true"
+        }
+      }
+    },
+    {
+      "kind": "master",
+      "config": {
+        "overwrite": "yes"
+      },
+      "events": [
+        "Page.PreInit",
+        "Heading.Init",
+        "TitleInput.Init",
+        "Master.Init",
+        "Page.Init",
+        "Page.Load",
+        "Master.Load",
+        "Heading.Load",
+        "TitleInput.Load",
+        "Page.PreRender",
+        "Master.PreRender",
+        "Heading.PreRender",
+        "TitleInput.PreRender"
+      ],
+      "checkpoints": {
+        "Page.Load": {
+          "Caption": "個別"
+        },
+        "Master.Load": {
+          "Caption": "共通"
+        },
+        "Page.PreRender": {
+          "Caption": "共通"
+        }
+      }
+    },
+    {
+      "kind": "master",
+      "config": {
+        "overwrite": "no"
+      },
+      "events": [
+        "Page.PreInit",
+        "Heading.Init",
+        "TitleInput.Init",
+        "Master.Init",
+        "Page.Init",
+        "Page.Load",
+        "Master.Load",
+        "Heading.Load",
+        "TitleInput.Load",
+        "Page.PreRender",
+        "Master.PreRender",
+        "Heading.PreRender",
+        "TitleInput.PreRender"
+      ],
+      "checkpoints": {
+        "Page.Load": {
+          "Caption": "個別"
+        },
+        "Master.Load": {
+          "Caption": "個別"
+        },
+        "Page.PreRender": {
+          "Caption": "個別"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "middle",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "1",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "middle",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "1",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "middle",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Page_Load #2",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "2",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "middle",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "first",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "1",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "first",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "1",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "first",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Page_Load #2",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "2",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "first",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "last",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "1",
+          "共通処理": "後処理済み",
+          "値": "ハンドラー"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "last",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "1",
+          "共通処理": "後処理済み",
+          "値": "ハンドラー"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "last",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Page_Load #1",
+        "Page_Load #2",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "2",
+          "共通処理": "後処理済み",
+          "値": "ハンドラー"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "last",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.MyBase.OnLoad",
+        "Page.Load",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "omit",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "omit",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "omit",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "call",
+        "base": "omit",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.MyBase.OnLoad",
+        "Base.OnLoad.enter",
+        "Base.common.before",
+        "Base.common.after",
+        "Base.OnLoad.exit",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "後処理済み",
+          "値": "共通後"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "middle",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "middle",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "middle",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "middle",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "first",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "first",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "first",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "first",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "last",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "last",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "last",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "last",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "omit",
+        "subscription": "handles"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "omit",
+        "subscription": "addhandler"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "omit",
+        "subscription": "both"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "basepage",
+      "config": {
+        "derived": "omit",
+        "base": "omit",
+        "subscription": "none"
+      },
+      "events": [
+        "Page.PreLoad",
+        "Derived.OnLoad.enter",
+        "Derived.OnLoad.exit",
+        "Master.Load",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreRender": {
+          "Page_Load回数": "0",
+          "共通処理": "未実行",
+          "値": "初期"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "on",
+        "items": "fixed",
+        "bind": "first"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "on",
+        "items": "fixed",
+        "bind": "load"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Load.DataBind",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "A"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "on",
+        "items": "fixed",
+        "bind": "init"
+      },
+      "events": [
+        "Declare",
+        "Init.DataBind",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "on",
+        "items": "bound",
+        "bind": "first"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "on",
+        "items": "bound",
+        "bind": "load"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Load.DataBind",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "A"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "on",
+        "items": "bound",
+        "bind": "init"
+      },
+      "events": [
+        "Declare",
+        "Init.DataBind",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "前回変更",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "off",
+        "items": "fixed",
+        "bind": "first"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "off",
+        "items": "fixed",
+        "bind": "load"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Load.DataBind",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "A"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "off",
+        "items": "fixed",
+        "bind": "init"
+      },
+      "events": [
+        "Declare",
+        "Init.DataBind",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "off",
+        "items": "bound",
+        "bind": "first"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "なし",
+          "SelectedValue": "未選択"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "なし",
+          "SelectedValue": "未選択"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "off",
+        "items": "bound",
+        "bind": "load"
+      },
+      "events": [
+        "Declare",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Load.DataBind",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "なし",
+          "SelectedValue": "未選択"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "A"
+        }
+      }
+    },
+    {
+      "kind": "state",
+      "config": {
+        "viewstate": "off",
+        "items": "bound",
+        "bind": "init"
+      },
+      "events": [
+        "Declare",
+        "Init.DataBind",
+        "Page.Init",
+        "RestoreState",
+        "LoadPostData",
+        "Page.PreLoad",
+        "Page.Load",
+        "Button.Click",
+        "Page.PreRender"
+      ],
+      "checkpoints": {
+        "Page.PreLoad": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        },
+        "Button.Click": {
+          "Text": "図鑑",
+          "Label": "宣言値",
+          "Items": "A,B",
+          "SelectedValue": "B"
+        }
+      }
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "redirect",
+        "preserve": "true",
+        "session": "yes"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "302 Location: /Summary.aspx",
+        "GET /Summary.aspx",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Summary.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "GET",
+          "Form": "なし",
+          "QueryString": "なし",
+          "Session": "B12"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R2",
+        "R2"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "redirect",
+        "preserve": "true",
+        "session": "no"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "302 Location: /Summary.aspx",
+        "GET /Summary.aspx",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Summary.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "GET",
+          "Form": "なし",
+          "QueryString": "なし",
+          "Session": "なし"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R2",
+        "R2"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "redirect",
+        "preserve": "false",
+        "session": "yes"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "302 Location: /Summary.aspx",
+        "GET /Summary.aspx",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Summary.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "GET",
+          "Form": "なし",
+          "QueryString": "なし",
+          "Session": "B12"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R2",
+        "R2"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "redirect",
+        "preserve": "false",
+        "session": "no"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "302 Location: /Summary.aspx",
+        "GET /Summary.aspx",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Summary.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "GET",
+          "Form": "なし",
+          "QueryString": "なし",
+          "Session": "なし"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R2",
+        "R2"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "transfer",
+        "preserve": "true",
+        "session": "yes"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "Server.Transfer",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Loans.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "POST",
+          "Form": "book=B12",
+          "QueryString": "from=list",
+          "Session": "B12"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R1"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "transfer",
+        "preserve": "true",
+        "session": "no"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "Server.Transfer",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Loans.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "POST",
+          "Form": "book=B12",
+          "QueryString": "from=list",
+          "Session": "なし"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R1"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "transfer",
+        "preserve": "false",
+        "session": "yes"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "Server.Transfer",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Loans.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "POST",
+          "Form": "なし",
+          "QueryString": "なし",
+          "Session": "B12"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R1"
+      ]
+    },
+    {
+      "kind": "navigation",
+      "config": {
+        "method": "transfer",
+        "preserve": "false",
+        "session": "no"
+      },
+      "events": [
+        "POST /Loans.aspx",
+        "Server.Transfer",
+        "Summary.Load"
+      ],
+      "checkpoints": {
+        "Summary.Load": {
+          "ブラウザURL": "/Loans.aspx",
+          "実行先": "/Summary.aspx",
+          "HTTP動詞": "POST",
+          "Form": "なし",
+          "QueryString": "なし",
+          "Session": "なし"
+        }
+      },
+      "requests": [
+        "R1",
+        "R1",
+        "R1"
+      ]
+    }
+  ]
+}

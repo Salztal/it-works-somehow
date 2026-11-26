@@ -1,0 +1,6 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import {labs} from '../../../content/webforms/labs';
+import {href} from '../../../lib/catalog';
+---
+<Shell title="Web Formsの5種類の操作教材" area="webforms"><div class="utility-page"><p class="eyebrow">仮説を操作して確かめる</p><h1>Web Formsの5種類の操作教材</h1><p class="notice">TypeScriptによる教育用シミュレーターです。.NET Frameworkランタイムをブラウザで実行しません。各ラボに仕様の根拠と簡略化を記載しています。</p><ul class="entry-list">{labs.map(l=><li><a href={href(`/webforms/lab/${l.id}/`)}><strong>{l.title}</strong><p>{l.description}</p></a></li>)}</ul><a href={href('/webforms/')}>講義とミッションの目次</a></div></Shell>

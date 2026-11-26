@@ -9,6 +9,7 @@ const presentation:Record<string,{group:string;order:number;summary:string;pract
  'test-design':{group:'development',order:4,summary:'仕様から確認条件を選び、見落としを探す。',practice:'/test-design/lab/',practiceLabel:'テスト設計：条件と結果を比べる'},
  web:{group:'communication',order:5,summary:'HTTPからアプリまで、通信を追って切り分ける。',practice:'/web/lab/',practiceLabel:'HTTP・Webアプリ：通信を追う'},
  spring:{group:'development',order:6,summary:'DI・JPA・Transactionから業務アプリの設計を読む。',practice:'/spring/lab/',practiceLabel:'Spring：内部の状態を追う'},
+ webforms:{group:'development',order:8,summary:'VB.NET・PostBack・Master・継承から既存Web Formsを読む。',practice:'/webforms/lab/',practiceLabel:'Web Forms：処理順と状態を追う'},
  mail:{group:'communication',order:7,summary:'メールの受付・配送・認証と、届かない理由を追う。',practice:'/mail/lab/',practiceLabel:'Mail：配送の流れを追う'},
 };
 export const courses=sections.filter(s=>!('section' in s)).map(s=>({

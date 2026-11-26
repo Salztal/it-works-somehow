@@ -1,0 +1,27 @@
+---
+import {getLab} from '../content/webforms/labs';
+import {defaultConfig,trace} from '../lib/webforms-model';
+import {sources,webformsPath} from '../lib/webforms';
+import {href} from '../lib/catalog';
+import type {LabKind} from '../content/webforms/types';
+const {kind}=Astro.props as {kind:LabKind};
+const lab=getLab(kind),first=trace(kind)[0],config=defaultConfig(kind);
+const prefix=`wf-${kind}`;
+---
+<section class="wf-lab" data-wf-lab={kind} aria-label={lab.title}>
+ <h3>{lab.title}</h3><p>{lab.description}</p>
+ <p class="notice">教育用シミュレーターです。ブラウザでは.NET Framework・VB.NETを実行していません。ログは模型の結果です。</p>
+ <details><summary>根拠・固定した条件・簡略化</summary><p>{lab.assumptions}</p><ul>{lab.sources.map(key=><li><a href={sources[key].url}>{sources[key].title}</a></li>)}</ul></details>
+ <div class="wf-fields">{lab.fields.map(f=><label for={`${prefix}-${f.name}`}>{f.label}<select id={`${prefix}-${f.name}`} data-field={f.name}>{f.options.map(([value,label])=><option value={value} selected={config[f.name]===value}>{label}</option>)}</select></label>)}</div>
+ <p class="wf-config-note">条件を変えると最初の段階へ戻ります。比較の結果は下に全段階を表示します。</p>
+ <div class="wf-actions"><button type="button" data-action="next">次の段階</button><button type="button" data-action="all">最後まで進む</button><button type="button" data-action="reset">初期状態に戻す</button></div>
+ <p data-step-status role="status" aria-live="polite">1 / {trace(kind).length}：{first.event}</p>
+ <dl class="wf-values" data-values>{Object.entries(first.values).map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+ <p data-step-note>{first.note}</p>
+ <ol data-log aria-label="通過した処理"><li>{first.kind}：{first.event}（{first.request}）</li></ol>
+ <details><summary>全段階の状態を比較する</summary><div class="wf-scroll"><table><caption>仕様から作った模型の全段階</caption><thead><tr><th>要求</th><th>処理</th><th>値</th><th>根拠・注意</th></tr></thead><tbody data-comparison>{trace(kind).map(s=><tr><td>{s.request}</td><td>{s.kind}：{s.event}</td><td>{Object.entries(s.values).map(([k,v])=>`${k}=${v}`).join(' / ')}</td><td>{s.note}</td></tr>)}</tbody></table></div></details>
+ {kind==='lifecycle'&&<details><summary>初回とPostBackの違い</summary><p>初回には前回状態・POST値の復元と操作イベントがありません。PreInit・Init・Load・PreRender等は両方で進みます。上の要求条件を切り替えて比較してください。</p></details>}
+ <p>関連講義：{lab.lessons.map(id=><a class="wf-inline-link" href={href(webformsPath(id))}>{id.toUpperCase()}</a>)}</p>
+ <noscript><p>段階操作にはJavaScriptが必要です。全段階の表と講義はそのまま読めます。</p></noscript>
+</section>
+<script>import '../lib/webforms-client';</script>

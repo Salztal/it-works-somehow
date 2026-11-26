@@ -1,0 +1,9 @@
+---
+import {webformsLessons,webformsMissions,webformsPath,units} from '../lib/webforms';
+import {labs} from '../content/webforms/labs';
+import {href} from '../lib/catalog';
+const {section}=Astro.props as {section?:string};
+---
+{!section&&<><p class="notice">第9カテゴリ。既存のWeb Formsを構造から読む技術ノートです。VB.NET / .NET Framework 4.8 / System.Webが対象で、JavaやSpringは前提にしません。15講義・5 Unit・60問・5つの実践ミッション・5種類の操作教材を収録しています。</p><p>Unit 1で言語と基盤、Unit 2でASPXとPostBack、Unit 3でMasterと時系列、Unit 4で継承と状態、Unit 5で保守調査を学びます。初学者から実務的なコード読解へ進む順序です。</p><div class="start-links"><a class="button" href={href(webformsPath('wf01'))}>WF01から学ぶ</a><a class="button secondary" href={href('/webforms/lab/lifecycle/')}>処理順を操作して追う</a></div><nav class="test-lab-nav" aria-label="Web Formsの操作と資料"><a href={href('/webforms/lab/')}>5種類の操作教材</a><a href={href('/webforms/sources/')}>Microsoft公式資料と検証範囲</a></nav><details><summary>操作教材を選ぶ</summary><ul>{labs.map(l=><li><a href={href(`/webforms/lab/${l.id}/`)}>{l.title}</a></li>)}</ul></details></>}
+{units.map((title,i)=>(!section||section===`unit-${i+1}`)&&<section><h2 class="list-heading">Unit {i+1}：{title}</h2><ol class="git-course-list">{webformsLessons.filter(l=>l.unit===i+1).map(l=><li><a href={href(webformsPath(l.id))} data-progress-key={`webforms:${l.id}`}><span>{l.number}</span><strong>{l.title}</strong><small>{l.description}</small><span class="done-indicator" aria-label="完了"></span></a></li>)}</ol><p><a href={href(webformsPath(`wf-m${i+1}`))}>このUnitの実践ミッション</a></p></section>)}
+{(!section||section==='exercises')&&<section><h2 class="list-heading">実践ミッション</h2><p>原因を当てるだけでなく、確認箇所・根拠・修正・回帰条件を記録します。自由記述は共通の学習記録へ保存されます。</p><ol class="git-course-list">{webformsMissions.map(m=><li><a href={href(webformsPath(m.id))} data-progress-key={`webforms:${m.id}`}><span>{m.number}</span><strong>{m.title}</strong><small>{m.description}</small><span class="done-indicator" aria-label="完了"></span></a></li>)}</ol></section>}

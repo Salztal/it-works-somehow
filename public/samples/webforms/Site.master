@@ -1,0 +1,9 @@
+<%@ Master Language="VB" AutoEventWireup="false" CodeFile="Site.master.vb" Inherits="NotebookMaster" %>
+<!DOCTYPE html>
+<html lang="ja"><head runat="server"><title>貸出ノート</title></head><body>
+<form id="MainForm" runat="server">
+  <asp:Label ID="Heading" runat="server" Text="貸出ノート"
+      OnInit="Heading_Init" OnLoad="Heading_Load" OnPreRender="Heading_PreRender" />
+  <asp:ContentPlaceHolder ID="BodyContent" runat="server" />
+</form>
+</body></html>

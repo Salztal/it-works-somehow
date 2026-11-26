@@ -4,6 +4,8 @@ import '../styles/web.css';
 import '../styles/spring.css';
 import '../styles/mail.css';
 import '../styles/ui.css';
+import '../styles/webforms.css';
+import {units as webformsUnits} from '../content/webforms/types';
 import GlobalNavigation from '../components/GlobalNavigation.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { entries, href, areaLabel, entryKey } from '../lib/catalog';
@@ -11,6 +13,7 @@ interface Props { title: string; description?: string; area?: string; current?: 
 const { title, description = '通信・開発・設計・セキュリティを、講義と演習で学ぶ技術学習ノート。', area, current, wide = false } = Astro.props;
 const groups = area === 'network'
   ? [['basics', '入門 · 既存01〜05章'], ['unit-a','Unit A · 通信の基本構造'],['unit-b','Unit B · IPと配布'],['unit-c','Unit C · 経路とNAT'],['unit-d','Unit D · TCPとUDP'],['unit-e','Unit E · 名前解決と解析'],['unit-f','Unit F · 設計と障害対応'],['azure', '応用 · Azure構成設計'], ['exercises', '7つのミッション']]
+  : area === 'webforms' ? [...webformsUnits.map((u,i)=>[`unit-${i+1}`,`Unit ${i+1} · ${u}`]),['exercises','5つの実践ミッション']]
   : area === 'mail' ? [['unit-1','Unit 1 · 電子メール'],['unit-2','Unit 2 · サーバー構造'],['unit-3','Unit 3 · DNS・認証・TLS'],['unit-4','Unit 4 · 運用'],['unit-5','Unit 5 · 障害調査'],['exercises','5つの実践ミッション']]
   : area === 'spring' ? [['unit-1','Unit 1 · 全体像'],['unit-2','Unit 2 · Webの処理'],['unit-3','Unit 3 · JPAとTransaction'],['unit-4','Unit 4 · 業務設計'],['exercises','5つの実践ミッション']]
   : area === 'web' ? [['unit-1','Unit 1 · HTTPの仕組み'],['unit-2','Unit 2 · ブラウザと状態'],['unit-3','Unit 3 · 経路と性能'],['unit-4','Unit 4 · アプリの処理'],['unit-5','Unit 5 · 障害調査'],['exercises','5つの実践ミッション']]
@@ -48,6 +51,7 @@ const groups = area === 'network'
               {area === 'web' && <div class="nav-group"><p>観測・診断する</p><a class="chapter-link" href={href('/web/lab/trace/')}>HTTPリクエスト追跡ラボ →</a><a class="chapter-link" href={href('/web/lab/')}>8種類の操作教材 →</a><a class="chapter-link" href={href('/web/diagnosis/')}>Web障害診断センター →</a><a class="chapter-link" href={href('/web/comparisons/')}>実務で使う12の比較 →</a><a class="chapter-link" href={href('/web/sources/')}>一次資料と適用範囲 →</a></div>}
               {area === 'spring' && <div class="nav-group"><p>状態を比較する</p><a class="chapter-link" href={href('/spring/lab/')}>8種類の操作教材 →</a><a class="chapter-link" href={href('/spring/comparisons/')}>14の比較 →</a><a class="chapter-link" href={href('/spring/sources/')}>一次資料とモデル範囲 →</a></div>}
               {area === 'mail' && <div class="nav-group"><p>配送を追跡する</p><a class="chapter-link" href={href('/mail/lab/')}>8種類の操作教材 →</a><a class="chapter-link" href={href('/mail/diagnosis/')}>メール配送障害診断センター →</a><a class="chapter-link" href={href('/mail/comparisons/')}>16の比較 →</a><a class="chapter-link" href={href('/mail/glossary/')}>用語集 →</a><a class="chapter-link" href={href('/mail/sources/')}>一次資料とモデル範囲 →</a></div>}
+              {area === 'webforms' && <div class="nav-group"><p>順序と状態を追う</p><a class="chapter-link" href={href('/webforms/lab/')}>5種類の操作教材</a><a class="chapter-link" href={href('/webforms/sources/')}>一次資料と検証範囲</a></div>}
               {area === 'java' && <a class="download-nav" href={href('/java/downloads/')}>↓ 教材ダウンロード</a>}
             </nav>
             <div class="sidebar-progress"><span>この教材の進捗</span><strong data-course-count={area}>0 / {entries.filter(e => e.area === area).length}</strong><progress data-course-progress={area} value="0" max={entries.filter(e => e.area === area).length}></progress><a href={href('/progress/')}>学習記録を確認する →</a></div>

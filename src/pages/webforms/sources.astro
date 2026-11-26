@@ -1,0 +1,6 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import {sources,baseline} from '../../content/webforms/sources';
+import {href} from '../../lib/catalog';
+---
+<Shell title="Web Formsの一次資料と検証範囲" area="webforms"><article class="prose utility-page"><h1>Web Formsの一次資料と検証範囲</h1><p>{baseline}</p><h2>模型と実測を区別する</h2><p>5種類のラボは教育用モデルです。公式の順序と固定配置をもとにした独立期待値で検査しています。実測記録はリポジトリのdocs/webforms-phase10-verification.mdに整理します。4.8向け仕様と、導入済み4.8.1上の限定検証を区別し、4.8実IISの全挙動を実測済みとは扱いません。</p><p>単一Master、通常の同期要求、ASPXで宣言した固定個数のコントロールを扱います。キャッシュ、非同期要求、入れ子Master、独自の状態保存先は範囲外です。</p><h2>独立したVB.NETサンプル</h2><p>Web Site方式（CodeFile / App_Code）の架空サンプルです。Web ApplicationのCodeBehind / Designerとの違いはWF03で説明します。手元のWindows環境で開き、実行順や値のログを確認できます。実行結果を採取するまでは期待例として扱ってください。</p><ul>{['README.txt','Web.config','Loans.aspx','Loans.aspx.vb','Site.master','Site.master.vb','App_Code/BasePage.vb','Summary.aspx','Summary.aspx.vb','RuntimeProbe.vb'].map(file=><li><a href={href(`/samples/webforms/${file}`)}>{file}</a></li>)}</ul><h2>Microsoft公式資料</h2><ol class="references">{Object.entries(sources).map(([id,s])=><li id={id}><a href={s.url}>{s.title}</a><p>{s.scope}<br/>確認日：{s.checked}</p></li>)}</ol><p><a href={href('/webforms/')}>講座の目次</a></p></article></Shell>

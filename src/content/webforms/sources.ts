@@ -1,0 +1,30 @@
+export const baseline='対象：VB.NET / .NET Framework 4.8 / ASP.NET Web Forms（System.Web）。ASP.NET Coreの仕様は適用しません。旧版の公式概説を4.8 API資料と併読します。';
+const api=(name:string)=>`https://learn.microsoft.com/en-us/dotnet/api/${name}?view=netframework-4.8`;
+const old=(id:string)=>`https://learn.microsoft.com/en-us/previous-versions/aspnet/${id}(v=vs.100)`;
+export const sources:Record<string,{title:string;url:string;scope:string;checked:string}> = Object.fromEntries([
+ ['vb','Visual Basic 言語リファレンス','https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/','Sub・Function・型変換・Nothing・Propertyの構文。対象コードは従来のVB構文に限定。'],
+ ['strict','Option Strict','https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/statements/option-strict-statement','暗黙の縮小変換・遅延バインディング・Objectへの暗黙の型付けを制限。'],
+ ['handles','Handles / AddHandler','https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/statements/handles-clause','イベント購読と実行時の追加登録。Overridesとは別の仕組み。'],
+ ['override','Overrides','https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/modifiers/overrides','Overridableなメソッドを派生クラスで置き換える。'],
+ ['projects','Web ApplicationとWeb Siteの比較','https://learn.microsoft.com/en-us/previous-versions/aspnet/dd547590(v=vs.110)','プロジェクトファイル・ビルド・配布の違い。'],
+ ['page','Page（System.Web.UI）',api('system.web.ui.page'),'4.8のPage API、IsPostBack、OnInit、OnPreLoad。'],
+ ['directive','@ Page','https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/ydy4x04a(v=vs.100)','CodeBehind / CodeFile / Inherits / AutoEventWireupの役割。'],
+ ['lifecycle','ASP.NET Page Life Cycle Overview',old('ms178472'),'状態復元、PostBackデータ、各段階。ラボは同期の単一ページに限定。'],
+ ['master','Events in ASP.NET Master and Content Pages',old('dct97kc3'),'単一Masterのイベント順序。兄弟コントロールは配置順の影響を受ける。'],
+ ['onload','Control.OnLoad',api('system.web.ui.control.onload'),'MyBase呼び出しを通じたLoadイベント発火。'],
+ ['load','Control.Load',api('system.web.ui.control.load'),'コンテナーから子へのLoad、復元済みの値の利用。'],
+ ['viewstate','ASP.NET View State Overview',old('bb386448'),'通常のhidden field、MACと暗号化の区別。'],
+ ['state','ASP.NET State Management Overview',old('75x4ha6s'),'ControlStateとViewState、クライアント・サーバー側の状態の分類。'],
+ ['session','ASP.NET Session State Overview',old('ms178581'),'リクエストをまたぐ利用者単位の保存と期限・保存モード。'],
+ ['textbox','TextBox.LoadPostData',api('system.web.ui.webcontrols.textbox.loadpostdata'),'TextはPOSTデータから読み込まれる。'],
+ ['dropdown','DropDownList',api('system.web.ui.webcontrols.dropdownlist'),'Items、SelectedItem、SelectedValue、PostBackデータ。'],
+ ['bind','ListControl.AppendDataBoundItems',api('system.web.ui.webcontrols.listcontrol.appenddatabounditems'),'既定Falseではバインド時に既存Itemsをクリア。'],
+ ['list-source','Microsoft Reference Source: ListControl','https://github.com/microsoft/referencesource/blob/main/System.Web/UI/WebControls/ListControl.cs','SetPostDataSelectionとPerformDataBinding。POST由来の選択と明示SelectedValueのキャッシュを区別。公開参照実装で、導入済み4.8 DLLとの完全一致は主張しない。'],
+ ['drop-source','Microsoft Reference Source: DropDownList','https://github.com/microsoft/referencesource/blob/main/System.Web/UI/WebControls/DropDownList.cs','LoadPostData、候補照合、未選択時の先頭項目。'],
+ ['redirect','HttpResponse.Redirect',api('system.web.httpresponse.redirect'),'302、endResponse、ThreadAbortException回避とCompleteRequest。'],
+ ['transfer','HttpServerUtility.Transfer',api('system.web.httpserverutility.transfer'),'現在のリクエスト内で実行先を変更。preserveForm、認可再実行の注意。'],
+ ['valid','Page.IsValid',api('system.web.ui.page.isvalid'),'検証実行後の結果確認とValidationGroup。'],
+ ['grid','BoundField.HtmlEncode',api('system.web.ui.webcontrols.boundfield.htmlencode'),'GridView列の既定エンコード。TemplateFieldは別途確認。'],
+ ['encode','HttpUtility.HtmlEncode',api('system.web.httputility.htmlencode'),'HTML本文に表示する文字列のエンコード。'],
+ ['core','ASP.NET FrameworkからASP.NET Coreへ','https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/','System.Web依存の技術体系の違いを確認する比較資料。移行演習は扱わない。'],
+].map(([key,title,url,scope])=>[key,{title,url,scope,checked:'2026-11-26'}]));

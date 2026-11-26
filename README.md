@@ -1,8 +1,10 @@
 # 技術学習ノート
 
-Azure Network BasicsとJava Studyを統合し、Security・Git・テスト設計・HTTP/Webアプリ・Spring・Mailを追加した日本語の静的学習サイトです。Astro / TypeScript / CSSで構築し、バックエンドや外部検索サービスは使いません。移行元のフォルダーは変更していません。
+Azure Network BasicsとJava Studyを統合し、Security・Git・テスト設計・HTTP/Webアプリ・Spring・Mail・VB.NET / ASP.NET Web Formsを追加した日本語の静的学習サイトです。Astro / TypeScript / CSSで構築し、バックエンドや外部検索サービスは使いません。移行元のフォルダーは変更していません。
 
-Networkは24レッスン・77問の確認問題・7ミッション（追加ミッションの判断問題12問、自由記述12題）・5語の記述復習。既存6章を維持し、TCP/IPをUnit A〜Fの18章と8種類の操作教材で深めます。Javaは原稿18本、9つの開始コード、完成版、SQL・設定キットを収録しています。Securityは10ユニット・30レッスン（BASIC18 / ADVANCED9 / LUNATIC3）・独自問題90問と10種類の操作教材。Gitは15レッスン・30問・5ミッション（判断10問）・20の状況別QA・11状況の操作教材を収録。テスト設計は5ユニット・15講義・5ミッション・60問と8種類の操作教材、3種類のテンプレートを収録。HTTP・Webアプリは5 Unit・15講義・5ミッション・60問・8操作教材・13症例・12比較です。Spring Boot・業務アプリ設計は4 Unit・15講義・5ミッション・72問・8操作教材・14比較です。Mail・メールサーバーは5 Unit・15講義・5ミッション・60問、8操作教材・15症例・16比較・34語の用語集です。生成ページは285、本文検索の対象は336件です。
+Networkは24レッスン・77問の確認問題・7ミッション（追加ミッションの判断問題12問、自由記述12題）・5語の記述復習。既存6章を維持し、TCP/IPをUnit A〜Fの18章と8種類の操作教材で深めます。Javaは原稿18本、9つの開始コード、完成版、SQL・設定キットを収録しています。Securityは10ユニット・30レッスン（BASIC18 / ADVANCED9 / LUNATIC3）・独自問題90問と10種類の操作教材。Gitは15レッスン・30問・5ミッション（判断10問）・20の状況別QA・11状況の操作教材を収録。テスト設計は5ユニット・15講義・5ミッション・60問と8種類の操作教材、3種類のテンプレートを収録。HTTP・Webアプリは5 Unit・15講義・5ミッション・60問・8操作教材・13症例・12比較です。Spring Boot・業務アプリ設計は4 Unit・15講義・5ミッション・72問・8操作教材・14比較です。Mail・メールサーバーは5 Unit・15講義・5ミッション・60問、8操作教材・15症例・16比較・34語の用語集です。VB.NET / ASP.NET Web Formsは5 Unit・15講義・60問・5ミッション・5種類の操作教材です。生成ページは319、本文検索の対象は362件です。
+
+VB.NET / ASP.NET Web Forms Phase 10の[調査・設計](docs/webforms-phase10-design.md)、[一次資料との照合](docs/webforms-phase10-sources.md)、[検証結果と未検証範囲](docs/webforms-phase10-verification.md)を参照してください。対象は.NET Framework 4.8 / System.Web。既存コードを読む日本語教材で、動的コントロール生成を含みません。ユーザーの2026-11-26の追加指示によりCommit・Push後に公開先をブラウザ確認します。
 
 UI・ナビゲーション Phase 9の[巡回・発見事項](docs/ui-phase9-audit.md)、[実装・検証結果と未検証範囲](docs/ui-phase9-verification.md)を参照してください。既存8カテゴリの教材とURL、学習記録v1、検索・操作モデルを維持し、TOP・共通メニュー・フッター・操作領域を改善しました。今回はローカル実装・検証までで、Commit・Push・Pages公開は未実施です。
 
@@ -163,3 +165,5 @@ GitHubのSettings → Pages → Sourceを**GitHub Actions**にします。`.gith
 進捗はブラウザとbase pathごとに保存します。旧URLのlocalStorageは自動取得できません。JSONの書出し・読込みを用意しています。実MySQLのCRUD・Tomcat上でのHTTP/JSP動作、実機Safari、実GitHub Pages上の公開は今回の再検証に含みません。今回のNetwork操作教材は教育用の限定モデルです。新規PCAPは追加せず、通信例は合成テキストとして区別しています。
 
 Mail検査は `pnpm check:mail`。`verify`と`check:base`にも含まれます。Commitを一切作らずにローカル検査を行う場合は `node scripts/verify.mjs --skip-real-git` を使うと、既存の実Git一時リポジトリ試験だけを省略します（Git教材・モデル回帰は実行）。通常の `verify` は従来どおり専用一時リポジトリで実Gitも照合します。
+
+Web Forms検査は `pnpm check:webforms`。`verify`・`check:base`・Pages workflowにも接続しています。独立期待値58条件・258状態値・60問240分岐、検索と学習記録v1を照合します。`public/samples/webforms/`には独立したVB.NET Web Siteサンプルと限定OnLoad検証コードを収録しています。

@@ -1,0 +1,9 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import WebFormsLab from '../../../components/WebFormsLab.astro';
+import {labs} from '../../../content/webforms/labs';
+import {href} from '../../../lib/catalog';
+export const getStaticPaths=()=>labs.map(l=>({params:{lab:l.id},props:{lab:l}}));
+const {lab}=Astro.props;
+---
+<Shell title={lab.title} area="webforms"><div class="utility-page"><nav class="breadcrumbs" aria-label="パンくずリスト"><a href={href('/webforms/')}>VB.NET / ASP.NET Web Forms</a><span>/</span><a href={href('/webforms/lab/')}>操作教材</a></nav><h1>{lab.title}</h1><WebFormsLab kind={lab.id}/><p><a href={href('/webforms/lab/')}>5種類の操作教材へ戻る</a></p></div></Shell>

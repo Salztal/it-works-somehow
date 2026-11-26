@@ -1,0 +1,23 @@
+---
+import {webformsLessons,webformsMissions,webformsPath,sources} from '../lib/webforms';
+import {href} from '../lib/catalog';
+import TestQuestions from './TestQuestions.astro';
+import WebFormsLab from './WebFormsLab.astro';
+const {id}=Astro.props as {id:string};
+const l=webformsLessons.find(x=>x.id===id),m=webformsMissions.find(x=>x.id===id),item=(l||m)!;
+---
+<p class="notice">VB.NET / .NET Framework 4.8 / ASP.NET Web Forms（System.Web）の独立した架空例です。Java・Springの履修は不要です。コードの抜粋と模型の結果を、実サーバーでの実測結果と区別します。</p>
+{l?<>
+ <h2 id="goals">学ぶこと</h2><ul>{l.goals.map(g=><li>{g}</li>)}</ul>
+ <h2 id="mechanism">構造とコード</h2>{l.sections.map(s=><section><h3>{s.title}</h3>{s.paragraphs.map(p=><p>{p}</p>)}{s.code&&<pre><code>{s.code}</code></pre>}{s.rows&&<div class="wf-scroll"><table><caption>{s.title}の整理</caption><tbody>{s.rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
+ <h2 id="practice">操作して追跡する</h2><label for="wf-prediction">実行順序と値を予想する</label><textarea id="wf-prediction" rows="3" data-recall={`${id}:prediction`}></textarea><WebFormsLab kind={l.lab}/>
+ <TestQuestions id={id} questions={l.quiz} references={l.sources.map(k=>sources[k])}/>
+</>:<>
+ <h2 id="evidence">事実と証拠</h2><p>Unit {m!.unit}の実践ミッションです。コードの断片・ログは調査用の合成証拠です。</p><ul>{m!.evidence.map(e=><li>{e}</li>)}</ul>
+ <h2 id="assignment">調査票を作る</h2><ol>{m!.tasks.map(t=><li>{t}</li>)}</ol><label for="wf-investigation">観測事実／原因候補／根拠／次の確認／修正方針／回帰条件</label><textarea id="wf-investigation" rows="9" data-recall={`${id}:investigation`}></textarea>
+ <h2 id="practice">模型で比較する</h2><WebFormsLab kind={m!.lab}/>
+ <h2 id="answer">参考方針と確認条件</h2><details><summary>自分の判断と比べる</summary>{m!.answer.map(p=><p>{p}</p>)}<h3>確認できたら完了にする条件</h3><ul>{m!.acceptance.map(p=><li>{p}</li>)}</ul></details><p>根拠のない断定を避け、追加検証が必要な点も調査票に残してください。実IISの動作確認は模型とは別に行います。</p>
+</>}
+<h2 id="sources">関連教材と根拠</h2><ul>{item.related.map(key=>{const related=[...webformsLessons,...webformsMissions].find(x=>x.id===key)!;return <li><a href={href(webformsPath(key))}>{related.number}：{related.title}</a></li>;})}<li><a href={href(`/webforms/exercises/wf-m${item.unit}/`)}>Unit {item.unit}の実践ミッション</a></li><li><a href={href('/webforms/lab/')}>5種類の操作教材</a></li><li><a href={href('/webforms/sources/')}>一次資料・検証範囲・VBサンプル</a></li></ul>
+<ol class="references">{item.sources.map(key=>{const s=sources[key];return <li><a href={s.url}>{s.title}</a><p>Microsoft公式 ／ 確認日：{s.checked}<br/>{s.scope}</p></li>;})}</ol>
+<label for="wf-note">学習メモ</label><textarea id="wf-note" rows="4" data-note={`webforms:${id}`}></textarea>
