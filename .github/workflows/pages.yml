@@ -58,6 +58,7 @@ jobs:
           pnpm check:spring
           pnpm check:mail
           pnpm check:webforms
+          pnpm check:webforms-rebuild
           pnpm check:ui
       - uses: actions/upload-pages-artifact@v3
         with:

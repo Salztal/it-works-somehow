@@ -2,5 +2,6 @@
 import Shell from '../../../layouts/Shell.astro';
 import {labs} from '../../../content/webforms/labs';
 import {href} from '../../../lib/catalog';
+import {webformsPath,webformsLessons} from '../../../lib/webforms';
 ---
-<Shell title="Web Formsの5種類の操作教材" area="webforms"><div class="utility-page"><p class="eyebrow">仮説を操作して確かめる</p><h1>Web Formsの5種類の操作教材</h1><p class="notice">TypeScriptによる教育用シミュレーターです。.NET Frameworkランタイムをブラウザで実行しません。各ラボに仕様の根拠と簡略化を記載しています。</p><ul class="entry-list">{labs.map(l=><li><a href={href(`/webforms/lab/${l.id}/`)}><strong>{l.title}</strong><p>{l.description}</p></a></li>)}</ul><a href={href('/webforms/')}>講義とミッションの目次</a></div></Shell>
+<Shell title="Web Formsの5種類の操作教材" area="webforms"><div class="utility-page wf-course"><p class="eyebrow">一つの条件から比較する</p><h1>Web Formsの5種類の操作教材</h1><p>ブラウザで.NET Frameworkを実行する教材ではありません。仕様をもとに、固定した条件で値と順序を示す模型です。初めてなら対応する講義を先に読んでください。</p><ul class="entry-list">{labs.map(l=><li><a href={href(`/webforms/lab/${l.id}/`)}><strong>{l.title}</strong><p>{l.description}</p></a><p>先に読む：{l.lessons.map(key=><a class="wf-inline-link" href={href(webformsPath(key))}>{webformsLessons.find(x=>x.id===key)!.number} {webformsLessons.find(x=>x.id===key)!.title}</a>)}</p></li>)}</ul><a href={href('/webforms/')}>講義とミッションの目次</a></div></Shell>

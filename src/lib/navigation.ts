@@ -1,4 +1,4 @@
-import {sections,entries,areaLabel} from './catalog';
+import {sections,activeEntries as entries,areaLabel} from './catalog';
 
 // Presentation metadata only. Names and published category URLs come from the catalog.
 const presentation:Record<string,{group:string;order:number;summary:string;practice:string;practiceLabel:string}>={

@@ -8,12 +8,12 @@ import '../styles/webforms.css';
 import {units as webformsUnits} from '../content/webforms/types';
 import GlobalNavigation from '../components/GlobalNavigation.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { entries, href, areaLabel, entryKey } from '../lib/catalog';
+import { activeEntries as entries, href, areaLabel, entryKey } from '../lib/catalog';
 interface Props { title: string; description?: string; area?: string; current?: string; wide?: boolean }
 const { title, description = '通信・開発・設計・セキュリティを、講義と演習で学ぶ技術学習ノート。', area, current, wide = false } = Astro.props;
 const groups = area === 'network'
   ? [['basics', '入門 · 既存01〜05章'], ['unit-a','Unit A · 通信の基本構造'],['unit-b','Unit B · IPと配布'],['unit-c','Unit C · 経路とNAT'],['unit-d','Unit D · TCPとUDP'],['unit-e','Unit E · 名前解決と解析'],['unit-f','Unit F · 設計と障害対応'],['azure', '応用 · Azure構成設計'], ['exercises', '7つのミッション']]
-  : area === 'webforms' ? [...webformsUnits.map((u,i)=>[`unit-${i+1}`,`Unit ${i+1} · ${u}`]),['exercises','5つの実践ミッション']]
+  : area === 'webforms' ? [...webformsUnits.map((u,i)=>[`unit-${i}`,`Unit ${i} · ${u}`]),['exercises','5つの実践ミッション']]
   : area === 'mail' ? [['unit-1','Unit 1 · 電子メール'],['unit-2','Unit 2 · サーバー構造'],['unit-3','Unit 3 · DNS・認証・TLS'],['unit-4','Unit 4 · 運用'],['unit-5','Unit 5 · 障害調査'],['exercises','5つの実践ミッション']]
   : area === 'spring' ? [['unit-1','Unit 1 · 全体像'],['unit-2','Unit 2 · Webの処理'],['unit-3','Unit 3 · JPAとTransaction'],['unit-4','Unit 4 · 業務設計'],['exercises','5つの実践ミッション']]
   : area === 'web' ? [['unit-1','Unit 1 · HTTPの仕組み'],['unit-2','Unit 2 · ブラウザと状態'],['unit-3','Unit 3 · 経路と性能'],['unit-4','Unit 4 · アプリの処理'],['unit-5','Unit 5 · 障害調査'],['exercises','5つの実践ミッション']]

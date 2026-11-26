@@ -1,23 +1,41 @@
 ---
-import {webformsLessons,webformsMissions,webformsPath,sources} from '../lib/webforms';
+import {webformsLessons,webformsMissions,legacyLessons,legacyMissions,isLegacy,legacyMap,webformsPath,webformsFlow,sources} from '../lib/webforms';
 import {href} from '../lib/catalog';
 import TestQuestions from './TestQuestions.astro';
 import WebFormsLab from './WebFormsLab.astro';
+import WebFormsSection from './WebFormsSection.astro';
 const {id}=Astro.props as {id:string};
-const l=webformsLessons.find(x=>x.id===id),m=webformsMissions.find(x=>x.id===id),item=(l||m)!;
+const l=[...webformsLessons,...legacyLessons].find(x=>x.id===id),m=[...webformsMissions,...legacyMissions].find(x=>x.id===id),item=(l||m)!;
+const archived=isLegacy(id),all=[...webformsLessons,...webformsMissions,...legacyLessons,...legacyMissions];
+const mission=webformsMissions.find(x=>x.unit===item.unit),lastInUnit=webformsFlow.filter(x=>x.unit===item.unit).at(-1)?.id===id;
+const prerequisite=item.prerequisites||[];
 ---
-<p class="notice">VB.NET / .NET Framework 4.8 / ASP.NET Web Forms（System.Web）の独立した架空例です。Java・Springの履修は不要です。コードの抜粋と模型の結果を、実サーバーでの実測結果と区別します。</p>
+<div class="wf-course">
+{archived?<aside class="wf-migration"><h2>旧版の内容と学習記録</h2><p>このページのURL、完了履歴、回答、メモを保持しています。新講義の完了には自動変換しません。これから学ぶ方は新教材を順に読めます。</p><ul>{legacyMap[id].map(key=>{const next=all.find(x=>x.id===key)!;return <li><a href={href(webformsPath(key))}>{next.number}：{next.title}</a></li>;})}</ul><a href={href('/webforms/legacy/')}>新旧対応表と保存の方針</a></aside>:<p class="wf-position"><a href={href(`/webforms/unit-${item.unit}/`)}>Unit {item.unit}の目次</a>{l&&<> · {l.level} · 学習負荷：{l.load}</>}</p>}
+<p class="wf-scope">VB.NET / .NET Framework 4.8 / System.Webの独立した技術ノート。例は架空の「貸出ノート」です。コードの期待結果・模型・実測を区別します。</p>
+{prerequisite.length>0&&<details class="wf-prerequisites"><summary>読む前に確認すること</summary><ul>{prerequisite.map(key=>{const p=all.find(x=>x.id===key)!;return <li><a href={href(webformsPath(key))}>{p.number}：{p.title}</a></li>;})}</ul></details>}
+<nav class="wf-local-toc" aria-label="本文の短い目次"><a href={l?'#mechanism':'#evidence'}>{l?'例を読む':'証拠を読む'}</a><a href="#practice">確かめる</a><a href={l?'#quiz':'#answer'}>{l?'問題':'参考方針'}</a><a href="#sources">資料</a></nav>
 {l?<>
  <h2 id="goals">学ぶこと</h2><ul>{l.goals.map(g=><li>{g}</li>)}</ul>
- <h2 id="mechanism">構造とコード</h2>{l.sections.map(s=><section><h3>{s.title}</h3>{s.paragraphs.map(p=><p>{p}</p>)}{s.code&&<pre><code>{s.code}</code></pre>}{s.rows&&<div class="wf-scroll"><table><caption>{s.title}の整理</caption><tbody>{s.rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
- <h2 id="practice">操作して追跡する</h2><label for="wf-prediction">実行順序と値を予想する</label><textarea id="wf-prediction" rows="3" data-recall={`${id}:prediction`}></textarea><WebFormsLab kind={l.lab}/>
+ <h2 id="mechanism">例から仕組みを読む</h2>{l.sections.map(s=>s.detail?<details class="wf-detail"><summary>補足：{s.title}</summary><WebFormsSection section={s}/></details>:<section><h3>{s.title}</h3><WebFormsSection section={s}/></section>)}
+ <h2 id="practice">一つの変化を確かめる</h2>
+ {l.lab&&!archived?<WebFormsLab kind={l.lab} intro={id==='wf11-28'?'postback':id==='wf11-31'?'viewstate':undefined}/>:<p>{archived?'旧版は複数の前提をまとめて扱います。対応する新講義の案内から、段階を追って操作できます。':'まず本文の具体例について、入力と結果を一つずつ対応付けてみましょう。環境操作の例では、実際に確認する場所を挙げてください。'}</p>}
+ <label for="wf-prediction">自分の言葉で確かめる：何を変えると、どの結果が変わる？</label><textarea id="wf-prediction" rows="3" data-recall={`${id}:prediction`} placeholder="例の入力・変える条件・予想する結果を短く書きます。"></textarea>
  <TestQuestions id={id} questions={l.quiz} references={l.sources.map(k=>sources[k])}/>
 </>:<>
- <h2 id="evidence">事実と証拠</h2><p>Unit {m!.unit}の実践ミッションです。コードの断片・ログは調査用の合成証拠です。</p><ul>{m!.evidence.map(e=><li>{e}</li>)}</ul>
- <h2 id="assignment">調査票を作る</h2><ol>{m!.tasks.map(t=><li>{t}</li>)}</ol><label for="wf-investigation">観測事実／原因候補／根拠／次の確認／修正方針／回帰条件</label><textarea id="wf-investigation" rows="9" data-recall={`${id}:investigation`}></textarea>
- <h2 id="practice">模型で比較する</h2><WebFormsLab kind={m!.lab}/>
- <h2 id="answer">参考方針と確認条件</h2><details><summary>自分の判断と比べる</summary>{m!.answer.map(p=><p>{p}</p>)}<h3>確認できたら完了にする条件</h3><ul>{m!.acceptance.map(p=><li>{p}</li>)}</ul></details><p>根拠のない断定を避け、追加検証が必要な点も調査票に残してください。実IISの動作確認は模型とは別に行います。</p>
+ <h2 id="evidence">事実と証拠</h2><p>Unit {m!.unit}の実践ミッション。コードとログは調査用の合成証拠です。</p>
+ {m!.evidenceLinks?.map(key=><p><a href={href(webformsPath(key))+'#mechanism'}>証拠のR1〜R4を開く</a></p>)}
+ {id==='wf-m5'&&<p><a href={href(webformsPath('wf15'))+'#mechanism'}>旧WF15の証拠R1〜R4を開く</a>。共通処理の前後は未観測です。</p>}
+ <ul>{m!.evidence.map(e=><li>{e}</li>)}</ul>
+ <h2 id="assignment">調査票を作る</h2><ol>{m!.tasks.map(t=><li>{t}</li>)}</ol>
+ {m!.example&&<aside class="wf-result"><strong>書き始めるための例</strong><p>{m!.example}</p></aside>}
+ <label for="wf-investigation">{id==='wf11-m1'?'値 → 条件 → 表示結果':'観測事実／原因候補／根拠／次の確認／修正方針／回帰条件'}</label><textarea id="wf-investigation" rows={id==='wf11-m1'?4:9} data-recall={`${id}:investigation`} placeholder={id==='wf11-m1'?'used=2 → remaining=… → 条件… → 表示…':'観測：\n候補：\n根拠：\n次の確認：\n修正：\n回帰：'}></textarea>
+ <h2 id="practice">比較して確かめる</h2>{m!.lab&&!archived?<WebFormsLab kind={m!.lab}/>:<p>{id==='wf11-m1'?'usedを2と5で比較し、各行を順番に読みます。':'症状ごとに観察対象を一つ選び、対応するラボで条件を一つだけ変更します。'}</p>}
+ {m!.labLinks&&<ul>{m!.labLinks.map(kind=><li><a href={href(`/webforms/lab/${kind}/`)}>{kind}ラボで該当するケースを比較する</a></li>)}</ul>}
+ <h2 id="answer">参考方針と確認条件</h2><details class="wf-detail"><summary>自分の判断と比べる</summary>{m!.answer.map(p=><p>{p}</p>)}<h3>完了の目安</h3><ul>{m!.acceptance.map(p=><li>{p}</li>)}</ul></details>
 </>}
-<h2 id="sources">関連教材と根拠</h2><ul>{item.related.map(key=>{const related=[...webformsLessons,...webformsMissions].find(x=>x.id===key)!;return <li><a href={href(webformsPath(key))}>{related.number}：{related.title}</a></li>;})}<li><a href={href(`/webforms/exercises/wf-m${item.unit}/`)}>Unit {item.unit}の実践ミッション</a></li><li><a href={href('/webforms/lab/')}>5種類の操作教材</a></li><li><a href={href('/webforms/sources/')}>一次資料・検証範囲・VBサンプル</a></li></ul>
-<ol class="references">{item.sources.map(key=>{const s=sources[key];return <li><a href={s.url}>{s.title}</a><p>Microsoft公式 ／ 確認日：{s.checked}<br/>{s.scope}</p></li>;})}</ol>
+{!archived&&l&&mission&&<aside class="wf-next-step"><strong>{lastInUnit?'Unitのまとめ':'このUnitの実践'}</strong><p><a href={href(webformsPath(mission.id))}>{mission.number}：{mission.title}</a>。講義の次へ進むと、Unit末にこのミッションへ到着します。</p></aside>}
+<h2 id="sources">関連教材と根拠</h2><ul>{item.related.map(key=>{const related=all.find(x=>x.id===key)!;return <li><a href={href(webformsPath(key))}>{related.number}：{related.title}</a></li>;})}<li><a href={href('/webforms/lab/')}>前提講義から選ぶ操作教材</a></li><li><a href={href('/webforms/sources/')}>一次資料・検証範囲・VBサンプル</a></li></ul>
+<details class="wf-references"><summary>Microsoft公式の根拠を読む（{item.sources.length}件）</summary><ol class="references">{item.sources.map(key=>{const s=sources[key];return <li><a href={s.url}>{s.title}</a><p>{s.scope}<br/>確認日：{s.checked}</p></li>;})}</ol></details>
 <label for="wf-note">学習メモ</label><textarea id="wf-note" rows="4" data-note={`webforms:${id}`}></textarea>
+</div>

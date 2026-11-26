@@ -167,3 +167,12 @@ GitHubのSettings → Pages → Sourceを**GitHub Actions**にします。`.gith
 Mail検査は `pnpm check:mail`。`verify`と`check:base`にも含まれます。Commitを一切作らずにローカル検査を行う場合は `node scripts/verify.mjs --skip-real-git` を使うと、既存の実Git一時リポジトリ試験だけを省略します（Git教材・モデル回帰は実行）。通常の `verify` は従来どおり専用一時リポジトリで実Gitも照合します。
 
 Web Forms検査は `pnpm check:webforms`。`verify`・`check:base`・Pages workflowにも接続しています。独立期待値58条件・258状態値・60問240分岐、検索と学習記録v1を照合します。`public/samples/webforms/`には独立したVB.NET Web Siteサンプルと限定OnLoad検証コードを収録しています。
+# Phase 11：Web Forms教材の再建
+
+第9カテゴリは、Visual Studioの入口から読む9 Unit・54講義・83問・5ミッションへ再設計しました。旧WF01〜WF15と旧ミッションのURL・v1記録は保持し、新講義の完了へ自動展開しません。5ラボの模型58条件・258状態値は維持しています。
+
+- [再建設計](docs/webforms-phase11-design.md)
+- [全講義一覧・監査15件の対応・検証結果と制約](docs/webforms-phase11-verification.md)
+- [専門用語の導入台帳](docs/webforms-phase11-terms.md)
+
+新しい検査は `pnpm check:webforms-rebuild`。既存 `verify` と `check:base` にも含まれます。Windowsでの検証用EXEがDefenderに検知されたため、生成・実行を中止してバイナリを削除しました。実.NET Framework 4.8/IISの統合検証は未実施です。詳しくは検証記録を参照してください。

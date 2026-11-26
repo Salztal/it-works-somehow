@@ -16,12 +16,12 @@ import {units as springUnits} from '../content/spring/types';
 import {units as webUnits} from '../content/web/types';
 const levelSection = (level: string) => level === 'BASIC' ? 'basics' : level.toLowerCase();
 export { network };
-export type Entry = { id: string; area: 'network' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms'; section: string; label: string; number: string; path: string; kind: 'network' | 'mission' | 'foundation' | 'network-mission' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms'; description: string; level?: string };
+export type Entry = { id: string; area: 'network' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms'; section: string; label: string; number: string; path: string; kind: 'network' | 'mission' | 'foundation' | 'network-mission' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms'; description: string; level?: string; archived?: boolean };
 const networkLabels = ['ネットワークの役割', 'IPアドレスとサブネット', 'ゲートウェイとルーティング', 'DNS・ポート・HTTP', 'ファイアウォールとNSG', 'Azureの構成を考える'];
 const legacyNetworkEntries = network.lessons.map((l, i) => ({ id: l.id, area: 'network' as const, section: i < 5 ? 'basics' : 'azure', label: networkLabels[i], number: l.number, path: `/network/${i < 5 ? 'basics' : 'azure'}/${l.id}/`, kind: 'network' as const, description: l.subtitle }));
 export { javaRows };
 export const entries: Entry[] = [
-  ...webformsCatalog.map(l=>({id:l.id,area:'webforms' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'webforms' as const,description:l.description})),
+  ...webformsCatalog.map(l=>({id:l.id,area:'webforms' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'webforms' as const,description:l.description,archived:l.archived})),
   ...mailCatalog.map(l=>({id:l.id,area:'mail' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'mail' as const,description:l.description})),
   ...springCatalog.map(l=>({id:l.id,area:'spring' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'spring' as const,description:l.description})),
   ...webCatalog.map(l=>({id:l.id,area:'web' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'web' as const,description:l.description})),
@@ -36,9 +36,10 @@ export const entries: Entry[] = [
   ...testCatalog.map(l=>({id:l.id,area:'test-design' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'test-design' as const,description:l.description})),
 ];
 export const sections = [
-  {path:'/webforms/',area:'webforms',label:'VB.NET / ASP.NET Web Forms',description:'.NET Framework 4.8の既存コードを読む。5 Unit・15講義・60問・5ミッション・5種類の操作教材。Java履修は不要。'},
-  ...webformsUnits.map((u,i)=>({path:`/webforms/unit-${i+1}/`,area:'webforms',section:`unit-${i+1}`,label:`Unit ${i+1}：${u}`,description:`VB.NET / Web Forms：${u}を3講義と実践ミッションで学びます。`})),
-  {path:'/webforms/exercises/',area:'webforms',section:'exercises',label:'Web Formsの実践ミッション',description:'型と購読、復元、Master、継承、総合障害調査の5件。'},
+  {path:'/webforms/',area:'webforms',label:'VB.NET / ASP.NET Web Forms',description:'Visual Studioの入口から既存コードの読解まで。9 Unit・54講義・5ミッション。JavaやC#は前提にしません。'},
+  ...webformsUnits.map((u,i)=>({path:`/webforms/unit-${i}/`,area:'webforms',section:`unit-${i}`,label:`Unit ${i}：${u}`,description:`VB.NET / Web Forms：${u}を一つずつの学習目標から学びます。`})),
+  {path:'/webforms/legacy/',area:'webforms',section:'legacy',label:'Web Forms旧版と新旧対応表',description:'旧URL・完了・回答・メモを保持し、新教材の対応先を案内します。'},
+  {path:'/webforms/exercises/',area:'webforms',section:'exercises',label:'Web Formsの実践ミッション',description:'数値の読解、上書き、Master、Load欠落、総合調査の5件。'},
   {path:'/mail/',area:'mail',label:'Mail・メールサーバー',description:'なぜ届くのか、なぜ届かないのか。5 Unit・15講義・5ミッション・60問、8操作教材と15症例で責任境界を追う。'},
   ...mailUnits.map((u,i)=>({path:`/mail/unit-${i+1}/`,area:'mail',section:`unit-${i+1}`,label:`Unit ${i+1}：${u}`,description:`Mail：${u}を3講義と操作教材で学びます。`})),
   {path:'/mail/exercises/',area:'mail',section:'exercises',label:'Mailの実践ミッション',description:'受付失敗・キュー滞留・Alignment・迷惑メール・確認メールの5件を合成証拠から調べる。'},
@@ -67,6 +68,7 @@ export const sections = [
   { path: '/java/lessons/', area: 'java', section: 'lessons', label: 'Javaの講義', description: 'コンソール、データベース、Webの順に進みます。' },
   { path: '/java/exercises/', area: 'java', section: 'exercises', label: 'Javaの演習', description: '各章の開始コードで実装し、完成条件を確かめます。' },
 ];
+export const activeEntries=entries.filter(e=>!e.archived);
 export function href(path: string) { return import.meta.env.BASE_URL.replace(/\/$/, '') + path; }
 export const areaLabel = (area: string) => area === 'webforms' ? 'VB.NET / ASP.NET Web Forms' : area === 'mail' ? 'Mail・メールサーバー' : area === 'spring' ? 'Spring Boot・業務アプリ設計' : area === 'web' ? 'HTTP・Webアプリ' : area === 'network' ? 'ネットワーク' : area === 'security' ? 'Security' : area === 'git' ? 'Git' : area === 'test-design' ? 'テスト設計' : 'Java';
 export const entryKey = (e: Entry) => `${e.area}:${e.id}`;

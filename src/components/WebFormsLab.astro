@@ -1,27 +1,28 @@
 ---
 import {getLab} from '../content/webforms/labs';
+import {guides,viewstateGuide,eventLabel} from '../content/webforms/lab-guides';
 import {defaultConfig,trace} from '../lib/webforms-model';
 import {sources,webformsPath} from '../lib/webforms';
 import {href} from '../lib/catalog';
 import type {LabKind} from '../content/webforms/types';
-const {kind}=Astro.props as {kind:LabKind};
-const lab=getLab(kind),first=trace(kind)[0],config=defaultConfig(kind);
+const {kind,intro}=Astro.props as {kind:LabKind;intro?:'postback'|'viewstate'};
+const lab=getLab(kind),first=trace(kind)[0],config=defaultConfig(kind),guide=intro==='viewstate'?viewstateGuide:guides[kind];
 const prefix=`wf-${kind}`;
 ---
-<section class="wf-lab" data-wf-lab={kind} aria-label={lab.title}>
- <h3>{lab.title}</h3><p>{lab.description}</p>
- <p class="notice">教育用シミュレーターです。ブラウザでは.NET Framework・VB.NETを実行していません。ログは模型の結果です。</p>
- <details><summary>根拠・固定した条件・簡略化</summary><p>{lab.assumptions}</p><ul>{lab.sources.map(key=><li><a href={sources[key].url}>{sources[key].title}</a></li>)}</ul></details>
- <div class="wf-fields">{lab.fields.map(f=><label for={`${prefix}-${f.name}`}>{f.label}<select id={`${prefix}-${f.name}`} data-field={f.name}>{f.options.map(([value,label])=><option value={value} selected={config[f.name]===value}>{label}</option>)}</select></label>)}</div>
- <p class="wf-config-note">条件を変えると最初の段階へ戻ります。比較の結果は下に全段階を表示します。</p>
- <div class="wf-actions"><button type="button" data-action="next">次の段階</button><button type="button" data-action="all">最後まで進む</button><button type="button" data-action="reset">初期状態に戻す</button></div>
- <p data-step-status role="status" aria-live="polite">1 / {trace(kind).length}：{first.event}</p>
- <dl class="wf-values" data-values>{Object.entries(first.values).map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+<section class="wf-lab" data-wf-lab={kind} data-intro={intro} aria-label={lab.title}>
+ <h3>{intro==='viewstate'?'TextBoxとLabelの状態を比べる':intro==='postback'?'初回とPostBackのLoadを比べる':lab.title}</h3><p>{intro==='viewstate'?'EnableViewStateだけを変え、二つの表示値を比較します。':intro==='postback'?'要求だけを切り替え、どちらにもPage.Loadがあることを確かめます。':lab.description}</p>
+ <p class="wf-scope">教育用シミュレーターです。ブラウザで.NET Framework・VB.NETを実行しません。ログは仕様から導出した模型の結果です。</p>
+ <aside class="wf-first-guide"><h4>最初は一つの条件だけ</h4><ol><li>{intro==='postback'?'「最後まで進む」を押し、Page.Loadがあることだけを見ます。':guide.look}</li><li>{guide.compare}</li><li>{intro==='postback'?'初回にもPage.Loadがあることを確認します。全段階はN40以降で学びます。':guide.learn}</li></ol></aside>
+ <div class="wf-fields">{lab.fields.filter(f=>f.name===guide.field).map(f=><label for={`${prefix}-${f.name}`}>{f.label}<select id={`${prefix}-${f.name}`} data-field={f.name}>{f.options.map(([value,label])=><option value={value} selected={config[f.name]===value}>{label}</option>)}</select></label>)}</div>
+ <details class="wf-detail"><summary>詳細な条件比較へ進む</summary><p>{intro==='viewstate'?'ここからの候補とDataBindの比較はN35〜N37を読んだ後で使います。':intro==='postback'?'全段階の比較はN40〜N42を読んだ後で使います。':'基本の比較が分かったら、次の条件を一つずつ変えます。'}条件を変えると最初の段階へ戻ります。</p><div class="wf-fields">{lab.fields.filter(f=>f.name!==guide.field).map(f=><label for={`${prefix}-${f.name}`}>{f.label}<select id={`${prefix}-${f.name}`} data-field={f.name}>{f.options.map(([value,label])=><option value={value} selected={config[f.name]===value}>{label}</option>)}</select></label>)}</div><p>{lab.assumptions}</p><ul>{lab.sources.map(key=><li><a href={sources[key].url}>{sources[key].title}</a></li>)}</ul></details>
+ <p class="wf-config-note" data-inactive-note></p>
+ <div class="wf-actions">{!intro&&<button type="button" data-action="next">次の段階</button>}<button type="button" data-action="all">最後まで進む</button><button type="button" data-action="compare" data-guide-field={guide.field} data-guide-before={guide.before} data-guide-after={guide.after}>一つの条件を変えて比較</button><button type="button" data-action="reset">初期状態に戻す</button></div>
+ <p data-step-status role="status" aria-live="polite">{intro?'まず「最後まで進む」で結果を確かめます。':`1 / ${trace(kind).length}：${eventLabel(kind,first.event)}`}</p>
+ <dl class="wf-values" data-values>{Object.entries(first.values).filter(([key])=>intro==='viewstate'?['Text','Label'].includes(key):intro==='postback'?key==='Text':true).map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
  <p data-step-note>{first.note}</p>
- <ol data-log aria-label="通過した処理"><li>{first.kind}：{first.event}（{first.request}）</li></ol>
- <details><summary>全段階の状態を比較する</summary><div class="wf-scroll"><table><caption>仕様から作った模型の全段階</caption><thead><tr><th>要求</th><th>処理</th><th>値</th><th>根拠・注意</th></tr></thead><tbody data-comparison>{trace(kind).map(s=><tr><td>{s.request}</td><td>{s.kind}：{s.event}</td><td>{Object.entries(s.values).map(([k,v])=>`${k}=${v}`).join(' / ')}</td><td>{s.note}</td></tr>)}</tbody></table></div></details>
- {kind==='lifecycle'&&<details><summary>初回とPostBackの違い</summary><p>初回には前回状態・POST値の復元と操作イベントがありません。PreInit・Init・Load・PreRender等は両方で進みます。上の要求条件を切り替えて比較してください。</p></details>}
- <p>関連講義：{lab.lessons.map(id=><a class="wf-inline-link" href={href(webformsPath(id))}>{id.toUpperCase()}</a>)}</p>
- <noscript><p>段階操作にはJavaScriptが必要です。全段階の表と講義はそのまま読めます。</p></noscript>
+ {!intro&&<ol data-log aria-label="通過した処理"><li>{first.kind}：{eventLabel(kind,first.event)}（{first.request}）</li></ol>}
+ <details class="wf-detail"><summary>{intro?'後の講義で使う全段階の表':'全段階の状態を比較する'}</summary>{kind==='state'&&<p>Load.DataBindはPage.Loadのハンドラー内の呼出しです。続くPage.Load行は同じハンドラー内の処理後の観察で、Load開始を表しません。</p>}<div class="wf-scroll" role="region" aria-label="全段階の比較" tabindex="0"><table><caption>仕様から作った模型の全段階（実サーバーのログではありません）</caption><thead><tr><th>要求</th><th>処理</th><th>値</th><th>根拠・注意</th></tr></thead><tbody data-comparison>{trace(kind).map(s=><tr><td>{s.request}</td><td>{s.kind}：{eventLabel(kind,s.event)}</td><td>{Object.entries(s.values).map(([k,v])=>`${k}=${v}`).join(' / ')}</td><td>{s.note}</td></tr>)}</tbody></table></div></details>
+ <p>前提と使い方：{lab.lessons.map(id=><a class="wf-inline-link" href={href(webformsPath(id))}>{id.replace('wf11-','N')}</a>)}</p>
+ <noscript><p>段階操作にはJavaScriptが必要です。全段階の表はそのまま読めます。</p></noscript>
 </section>
 <script>import '../lib/webforms-client';</script>

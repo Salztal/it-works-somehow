@@ -1,7 +1,7 @@
 ---
 import WebFormsContent from '../components/WebFormsContent.astro';
 import WebFormsOverview from '../components/WebFormsOverview.astro';
-import {webformsToc} from '../lib/webforms';
+import {webformsToc,webformsMissions} from '../lib/webforms';
 import MailContent from '../components/MailContent.astro';
 import MailOverview from '../components/MailOverview.astro';
 import {mailToc,mailConnections,mailPath,mailLessons} from '../lib/mail';
@@ -37,7 +37,8 @@ const md = entry?.kind === 'java' ? modules[`../generated/java/${entry.id}.md`] 
 const Content = md?.Content;
 const title = entry?.label || section!.label;
 const area = entry?.area || section!.area;
-const list = entries.filter(e => e.area === area);
+const archiveList=!!entry?.archived || !!(section && 'section' in section && section.section==='legacy');
+const list = entries.filter(e => e.area === area && !!e.archived === archiveList);
 const idx = entry ? list.indexOf(entry) : -1;
 const prev = list[idx - 1], next = list[idx + 1];
 const lesson = network.lessons.find(l => l.id === entry?.id);
@@ -46,16 +47,16 @@ const securityLesson = security.find(l => l.id === entry?.id);
 const pageTitle = md?.frontmatter.title || title;
 const chapterLabel = (area === 'git' || area === 'test-design' || area === 'web' || area === 'spring' || area === 'mail' || area === 'webforms') ? entry?.number : securityLesson ? `${entry!.number} · ${securityLesson.level}` : entry?.kind === 'mission' || entry?.kind === 'network-mission' ? `ミッション ${entry.number}` : entry && /^\d+$/.test(entry.number) ? `第 ${entry.number} 章` : entry?.id === 'index' ? '学習ガイド' : '補助資料';
 const toc = entry?.kind === 'webforms' ? webformsToc(entry.id) : entry?.kind === 'mail' ? mailToc(entry.id) : entry?.kind === 'spring' ? springToc(entry.id) : entry?.kind === 'web' ? webToc(entry.id) : entry?.kind === 'test-design' ? testToc(entry.id) : entry?.kind === 'git' ? gitToc(entry.id) : foundation ? networkToc(foundation) : securityLesson ? securityToc(securityLesson) : md?.getHeadings().filter(h => h.depth === 2) || (entry?.kind === 'mission' ? [['scenario','状況'],['diagram','構成図'],['requirements','要件'],['questions','理由を考える'],['research','Azureを調べる']] : [['goals','学ぶこと'],['everyday','身近な例'],['terms','用語と役割'],['diagram','図で見る'],['azure','Azureでは？'],['quiz','確認問題'],['recall','自分の言葉で説明する'],['research','Azureを調べる']]).map(([slug,text]) => ({ slug,text,depth:2 }));
-const filtered = section ? list.filter(e => !('section' in section) || e.section === section.section) : [];
+const filtered = section ? list.filter(e => !('section' in section) || e.section === section.section || (area==='webforms' && webformsMissions.some(m=>m.id===e.id && section.section===`unit-${m.unit}`))) : [];
 const deepLinks:Record<string,string[]>={network:['n07-models','n22-topology'],'ip-subnet':['n10-subnet','n11-ipv6'],routing:['n13-routing','n14-static-routing'],'dns-port-http':['n16-transport','n19-dns'],'firewall-nsg':['n24-troubleshooting'],challenge:['n22-topology','nm6-path']};
 ---
 <Shell title={title} area={area} current={entry && entryKey(entry)} description={entry?.description || section?.description}>
-  <nav class="breadcrumbs" aria-label="パンくずリスト"><a href={href('/')}>ホーム</a><span aria-hidden="true">/</span><a href={href(`/${area}/`)}>{areaLabel(area)}</a>{entry && <><span aria-hidden="true">/</span><span aria-current="page">{entry.label}</span></>}</nav>
+  <nav class="breadcrumbs" aria-label="パンくずリスト"><a href={href('/')}>ホーム</a><span aria-hidden="true">/</span><a href={href(`/${area}/`)}>{areaLabel(area)}</a>{entry && <><span aria-hidden="true">/</span>{area==='webforms'&&<><a href={href(entry.archived?'/webforms/legacy/':`/webforms/${entry.section}/`)}>{entry.archived?'旧版':entry.section==='exercises'?'実践ミッション':entry.section.replace('unit-','Unit ')}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{entry.label}</span></>}</nav>
   {entry ? <div class="reading-layout"><div class="reading-main">
     <header class="article-header"><p class="eyebrow">{areaLabel(area)} <span>／</span> {chapterLabel}</p><h1>{pageTitle}</h1><p>{lesson?.subtitle || entry.description}</p><div class="article-meta"><span>{entry.kind === 'webforms' ? 'VB.NET / .NET Framework 4.8 / System.Web' : entry.kind === 'java' ? 'Java 17 / MySQL / Tomcat 9' : foundation?.unitTitle || securityLesson?.unitTitle || lesson?.title || '構成設計・自己確認'}</span><span data-page-status>未完了</span></div></header>
     {entry.id === 'validation' && <p class="notice">このページは移行元で実施された検証記録です。統合サイトで今回行った検証は、プロジェクトの検証記録を参照してください。</p>}
     {entry.id === 'publishing' && <p class="notice">これは元教材の公開手順です。統合サイトの開発・公開は新プロジェクトのREADMEに従ってください。</p>}
-    <article class:list={['prose',{'security-prose':securityLesson || foundation || area === 'git' || area === 'test-design' || area === 'web' || area === 'spring' || area === 'mail' || area === 'webforms'}]}>{entry.kind === 'webforms' ? <WebFormsContent id={entry.id} /> : entry.kind === 'mail' ? <MailContent id={entry.id} /> : entry.kind === 'spring' ? <SpringContent id={entry.id} /> : entry.kind === 'web' ? <WebContent id={entry.id} /> : entry.kind === 'test-design' ? <TestContent id={entry.id} /> : entry.kind === 'git' ? <GitContent id={entry.id} /> : foundation ? <NetworkFoundation id={entry.id} /> : securityLesson ? <SecurityContent id={entry.id} /> : Content ? <Content /> : <NetworkContent id={entry.id} kind={entry.kind} />}</article>
+    <article class:list={['prose',{'security-prose':securityLesson || foundation || area === 'git' || area === 'test-design' || area === 'web' || area === 'spring' || area === 'mail' || area === 'webforms','wf-reading':area==='webforms'}]}>{entry.kind === 'webforms' ? <WebFormsContent id={entry.id} /> : entry.kind === 'mail' ? <MailContent id={entry.id} /> : entry.kind === 'spring' ? <SpringContent id={entry.id} /> : entry.kind === 'web' ? <WebContent id={entry.id} /> : entry.kind === 'test-design' ? <TestContent id={entry.id} /> : entry.kind === 'git' ? <GitContent id={entry.id} /> : foundation ? <NetworkFoundation id={entry.id} /> : securityLesson ? <SecurityContent id={entry.id} /> : Content ? <Content /> : <NetworkContent id={entry.id} kind={entry.kind} />}</article>
     <section class="completion"><div><h2>この章を振り返る</h2><p>{entry.kind === 'mission' ? '自分の考えと参考回答を比べたら、完了を記録しましょう。' : '内容を自分の言葉で説明できたら、完了を記録しましょう。'}</p></div><button class="button" id="mark-complete" type="button" aria-pressed="false">この章を完了にする</button></section>
     <nav class="pager" aria-label="前後の章">{prev ? <a href={href(prev.path)}><small>← 前の章</small><strong>{prev.label}</strong></a> : <span></span>}{next ? <a href={href(next.path)}><small>次の章 →</small><strong>{next.label}</strong></a> : <a href={href(`/${area}/`)}><small>教材の目次へ →</small><strong>{areaLabel(area)}の一覧</strong></a>}</nav>
     {area !== 'security' && area !== 'git' && area !== 'test-design' && area !== 'web' && area !== 'spring' && area !== 'mail' && area !== 'webforms' && <aside class="related"><h2>関連する教材</h2>{area === 'java' ? <><a href={href('/java/downloads/')}>教材ダウンロード →</a><a href={href('/java/lessons/troubleshooting/')}>つまずき集 →</a><a href={href('/java/lessons/glossary/')}>用語集 →</a></> : <><a href={href('/network/exercises/')}>ミッションで確かめる →</a><a href={href('/network/azure/')}>Azure・構成設計 →</a></>}</aside>}

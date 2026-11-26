@@ -1,0 +1,9 @@
+---
+import type {Section} from '../content/webforms/types';
+const {section:s}=Astro.props as {section:Section};
+---
+{s.paragraphs.map(p=><p>{p}</p>)}
+{s.diagram&&<figure class="wf-diagram"><pre>{s.diagram.join('\n')}</pre><figcaption>{s.title}：本文で説明した役割と対応させて読んでください。</figcaption></figure>}
+{s.code&&<><p class="wf-code-label"><strong>{s.file||'コードの抜粋'}</strong>{s.focus&&<span>注目：{s.focus}</span>}</p><pre><code>{s.code}</code></pre></>}
+{s.output&&<aside class="wf-result"><strong>確かめる結果</strong><p>{s.output}</p></aside>}
+{s.rows&&<div class="wf-scroll" role="region" aria-label={`${s.title}の比較`} tabindex="0"><table><caption>{s.title}の整理</caption><tbody>{s.rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}

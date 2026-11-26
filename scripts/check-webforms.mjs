@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import {webformsLessons} from '../src/content/webforms/course.ts';
-import {webformsMissions} from '../src/content/webforms/missions.ts';
+import {legacyLessons as webformsLessons,legacyMissions as webformsMissions} from '../src/content/webforms/legacy.ts';
+
 import {labs} from '../src/content/webforms/labs.ts';
 import {sources} from '../src/content/webforms/sources.ts';
 import {trace,defaultConfig} from '../src/lib/webforms-model.ts';
@@ -26,7 +26,7 @@ for(const [i,l] of webformsLessons.entries()){
   questions++;assert.equal(q.correct,answerKey[i][n]);assert.equal(q.choices.length,4);assert.equal(q.explanations.length,4);assert.ok(!unique.has(q.question));unique.add(q.question);
   q.choices.forEach((choice,k)=>{branches++;assert.ok(html.includes(choice));assert.ok(html.includes(q.explanations[k]));assert.ok(q.explanations[k].length>=10);assert.equal(grade(k,q.correct,4),k===answerKey[i][n]);});
  }
- assert.ok(html.includes('各判断の根拠'));assert.ok(html.includes('data-wf-lab='));assert.ok(html.includes(`data-lesson="${l.id}"`));
+ assert.ok(html.includes('各判断の根拠'));assert.ok(html.includes('旧版の内容と学習記録'));assert.ok(html.includes(`data-lesson="${l.id}"`));
  assert.ok(html.includes(`data-recall="${l.id}:prediction"`));assert.ok(html.includes(`webforms:${l.id}`));
 }
 assert.equal(questions,60);assert.equal(branches,240);
@@ -64,5 +64,5 @@ let protectedFiles=0;const before=new URL('../.local/webforms-phase10/existing-h
 if(fs.existsSync(before))for(const [file,expected] of Object.entries(JSON.parse(fs.readFileSync(before,'utf8')))){assert.equal(crypto.createHash('sha256').update(read(file)).digest('hex'),expected,'Legacy source changed '+file);protectedFiles++;}
 const oldSearch=new URL('../.local/webforms-phase10/search-before.json',import.meta.url);
 if(fs.existsSync(oldSearch)){const normalize=(docs,prefix)=>docs.map(d=>({...d,url:d.url.slice(prefix.length),text:d.area==='java'?d.text.replaceAll(']('+prefix,'](/'):d.text}));const old=JSON.parse(fs.readFileSync(oldSearch,'utf8')),prefix=old[0].url.match(/^(.*?)(?:mail|network|spring|web)\//)?.[1]||'/';assert.deepEqual(normalize(index.filter(d=>d.area!=='webforms'),base),normalize(old,prefix),'Existing search payload unchanged');}
-const result={status:'PASS',base,lessons:15,units:5,questions,branches,missions:5,labs:5,traceConfigurations:fixtures.length,checkpointValues:checkpoints,protectedFiles,scope:'Independent expected events/states, rendered content, search, v1 records. Not full Framework 4.8 HTTP execution.'};
+const result={legacyArchive:true,status:'PASS',base,lessons:15,units:5,questions,branches,missions:5,labs:5,traceConfigurations:fixtures.length,checkpointValues:checkpoints,protectedFiles,scope:'Independent expected events/states, rendered content, search, v1 records. Not full Framework 4.8 HTTP execution.'};
 fs.mkdirSync(new URL('../.local/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../.local/webforms-check-result.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

@@ -25,6 +25,7 @@
     "check:spring": "node scripts/check-spring.mjs",
     "check:mail": "node scripts/check-mail.mjs",
     "check:webforms": "node scripts/check-webforms.mjs",
+    "check:webforms-rebuild": "node scripts/check-webforms-phase11.mjs",
     "check:ui": "node scripts/check-ui.mjs"
   },
   "dependencies": {

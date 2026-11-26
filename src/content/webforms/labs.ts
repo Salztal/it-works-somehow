@@ -9,3 +9,6 @@ export const labs:Lab[]=[
  {id:'navigation',title:'画面遷移・リダイレクト追跡ラボ',description:'要求ID・URL・POST本文・Sessionを境界で比較する。',lessons:['wf12','wf15'],sources:['redirect','transfer','session'],assumptions:'POSTから302を受けた通常ブラウザがGETへ進むケースと、同一アプリ内ASPXへのTransferを比較。Transferは元のハンドラーを終了。ViewStateを任意の別ページへ復元せず、本文保持のみ表示。認可の再実行やPreviousPageの型付けは模型の対象外。',fields:[{name:'method',label:'遷移方法',options:[['redirect','Response.Redirect（302）'],['transfer','Server.Transfer']]},{name:'preserve',label:'TransferのpreserveForm',options:[['true','true（Form/QueryStringを保持）'],['false','false（Form/QueryStringをクリア）']]},{name:'session',label:'Sessionへ値を保存',options:[['yes','保存し同一セッションが継続'],['no','保存しない']]}]}
 ];
 export const getLab=(kind:string)=>{const lab=labs.find(l=>l.id===kind);if(!lab)throw Error('未知のWeb Formsラボ '+kind);return lab;};
+// First full use follows the concepts needed to interpret all fields.
+const connections:Record<LabKind,string[]>={lifecycle:['wf11-28','wf11-40','wf11-42'],master:['wf11-39','wf11-41'],basepage:['wf11-43','wf11-44','wf11-45','wf11-46'],state:['wf11-31','wf11-35','wf11-36','wf11-37'],navigation:['wf11-47','wf11-48']};
+for(const lab of labs)lab.lessons=connections[lab.id];
