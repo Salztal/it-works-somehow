@@ -71,4 +71,20 @@ duplicate: Derived.before > Base.before > Page_Load > Page_Load > Base.after > D
 
 ## 公開後の確認
 
-対象Commit・Actions・ブラウザ確認の結果は確認後に追記する。PCとモバイル幅、5ラボ、問題回答、調査票、完了記録、再開、検索、新旧カテゴリへの導線を対象にする。
+実装Commit：[396a5ac04cbb741fc2f6bad36d52d0feedf93770](https://github.com/Salztal/it-works-somehow/commit/396a5ac04cbb741fc2f6bad36d52d0feedf93770)をmainへ通常Push済み。
+
+[Actions #11](https://github.com/Salztal/it-works-somehow/actions/runs/45828108418)のcheck・build・deployは全てSuccess（計1分21秒）。公開先は[VB.NET / ASP.NET Web Forms](https://salztal.github.io/it-works-somehow/webforms/)。既存workflow由来のNode.js 20 action互換警告とupload-pages-artifactのinclude-hidden-files入力警告があるが、全ジョブと公開は成功。今回これらの既存設定の更新は行わない。
+
+Push後、ChatGPT内のChromiumブラウザで次を確認した：
+
+- まずローカルのPush済み成果物で5ラボを実操作。Pageの次段階・最後まで・初回/POST切替・リセット、Masterの上書き有/無、BasePageの一重/二重購読・MyBase省略、ViewState有/無・Load/Initバインド、Redirect/Transfer・preserveFormを比較。模型の期待値に対応した表示を確認。
+- 公開先でも5ラボ全てを最後まで操作。Page.Unload、TitleInput.PreRender、Page.PreRender、Summary.Load等の終点へ到達し、JSエラーログなし。
+- WF10の誤答と正答の両方で解説を確認。選択肢をシャッフルした再読込み後も正答・選択状態を維持。
+- WF10の完了とメモ、M5の調査票を保存し、再読込み後に復元。進捗1/20とTOPのM5からの学習再開を確認。
+- UIから事前に書き出したJSONを再読込みし、確認用変更を元へ戻した。従来の学習再開とWeb Forms 0/20への復帰を確認。既存利用者の記録は公開物・Gitへ含めない。
+- 公開検索のMyBaseで8件を表示し、講義・ミッション・ラボ・一次資料ページを検索可能なことを確認。
+- TOPの9カテゴリ、講座目次の20教材、25資料と10配布ファイルの導線を確認。
+- 公開先の新34ページ・サンプル10ファイル・既存8カテゴリの合計52URLが全てHTTP 200で応答。
+- 実CSS幅1440pxのTOP、390pxの講座目次/ラボ、325pxの講義/教材メニューを画像とDOMで確認。確認時のdocumentElement.scrollWidthはそれぞれ1427 / 377 / 312pxで、ページ全体の横はみ出しなし。コードは内部スクロールとして収まり、325pxのメニューにも9カテゴリを表示。
+
+viewport指定値と実CSS幅は端末の表示倍率で異なるため、実測したinnerWidthで記録した。ブラウザの一時viewport指定は最後に解除。確認ログ・バックアップはローカルだけに保持する。
