@@ -169,4 +169,3 @@ Unit 1〜8でブラウザ・JS・非同期・型・道具・Reactの前提を確
 - [R14.16 サーバー画面から移行して動作が変わる](https://salztal.github.io/it-works-somehow/react/unit-14/rf-trouble-migration/) — TROUBLESHOOTING。再現条件・観測・根拠・修正・回帰を一つの調査票にする。前提：rf-trouble-db-mismatch。
 
 演習：[RM14 根拠を付けた障害報告](https://salztal.github.io/it-works-somehow/react/unit-14/rf-m14/)。16症例から二件を選び、再現条件、観測、候補、修正比較、副作用、回帰を別々に書く。
-

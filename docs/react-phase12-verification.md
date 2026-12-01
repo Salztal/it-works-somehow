@@ -7,7 +7,7 @@
 - `node scripts/verify.mjs`：PASS。Astro/TypeScriptは0 errors / 0 warnings / 0 hints。ビルド、内部リンク・アンカー・重複ID・全検索・配布物・既存全カテゴリ・実Git検査を実行。
 - `node scripts/check-react.mjs`：14 Unit・92講義・92問・184選択肢分岐・14演習を検査。本文/コード/期待結果/理由/誤り/練習の描画、前提の先行、Unit末の演習配置、安定ID、検索登録を確認。
 - 静的サイトは507ページ、独立Reactサンプルの入口を含めてHTML 508件。検索は533件（既存421＋React112）。リンク・資源参照は全件機械検査。
-- `/`と`/it-works-somehow/`の二系統は`node scripts/check-base.mjs`で検査する。最終結果は下の公開記録へ追記。
+- `/`と`/it-works-somehow/`の二系統は`node scripts/check-base.mjs`でPASS。配下パスでは558生成ファイルのHTTP応答をバイト単位で照合し、404も確認。
 
 ## B. 教材内容の検証と修正
 
@@ -33,7 +33,16 @@ JS構文→非同期→型→道具→Reactの依存順を確認。コードの�
 
 ## D. 画面検証
 
-ローカルの接続ブラウザはlocalhostへ到達できず、Chrome操作もツール側で許可されなかった。独立Chromiumからの接続もローカル配信環境の制約で失敗。ユーザーの追加指示により、公開後のGitHub Pages上で確認する。PC/390px/325px、横幅、キーボード、学習記録の保存と再読込み、4模型と3実Reactラボの比較/リセット、Console相当のJS例外を対象にする。最終結果は下へ追記する。
+ローカルの接続ブラウザはlocalhostへ到達できず、Chrome操作もツール側で許可されなかった。ユーザーの追加指示に従い、公開後のGitHub Pages上で独立Chromium 159.0.8154.6を使って確認しPASS。既存ブラウザのプロファイルや学習記録には触れていない。
+
+- PC 1440px、390pxと325pxで目次・講義・障害事例・模型・サンプルページの横方向のはみ出しを確認。スクリーンショットの文字・入力・ボタンも目視確認。
+- 新旧混在の合成v1記録で、旧完了/旧回答/旧メモを保持しながらReactの回答/予想/メモ/完了を保存。再読込み後も一致。
+- 4つの模型の条件比較とリセット、実Reactの置換/更新関数・keyの入力保持・Effectの依存変更とリセットを確認。
+- キーボードの本文スキップ、検索「更新キュー」、既存9カテゴリの表示と10カテゴリの共通ナビゲーションを確認。
+- JavaScriptの未処理例外は0件。実スマートフォンではなく幅を模擬した検査。
+- 最初のブラウザ検査ではEffect反映前に即時判定して失敗したため、テスト側を表示反映待ちに修正。再実行で全項目PASS。教材ランタイムの変更は不要だった。
+
+再現：`QA_ORIGIN=https://salztal.github.io`、`QA_BASE=/it-works-somehow/`を設定し、`node scripts/check-react-browser.mjs`。Playwrightのブラウザは事前に導入する。結果とスクリーンショットはGit管理外の`.local/phase12/`。
 
 ## E. 回帰検証
 
@@ -43,7 +52,9 @@ JS構文→非同期→型→道具→Reactの依存順を確認。コードの�
 
 ## 公開記録
 
-Commit・Push・GitHub Actions・公開後の画面確認は、結果確定後にこの節へ追記する。
+実装Commit：[b87a0c84f6642a8da0fc41020e0a50dae2da7c5d](https://github.com/Salztal/it-works-somehow/commit/b87a0c84f6642a8da0fc41020e0a50dae2da7c5d)。mainへ通常Push済み。
+
+[GitHub Actions 46653842442](https://github.com/Salztal/it-works-somehow/actions/runs/46653842442)はcheck/build/deployすべてsuccess。CI上でもReactの型/lint/テスト、Java 17でSpring実HTTPテスト、全回帰・両base pathを確認してからPagesへ公開した。公開先の実ブラウザ検査も上記のとおりPASS。検証記録とブラウザテストの待機修正は後続Commitで保存する。
 
 ## 残る範囲
 
