@@ -1,6 +1,6 @@
 # React＋TypeScriptとSpring Boot：書籍ノート
 
-公開可能な架空の書籍のみを使用。Reactの実ランタイムでstate更新キュー、key、Effectを操作し、入力・一覧・REST CRUDを学ぶ独立サンプルです。
+公開可能な架空の書籍のみを使用。Reactの実ランタイムで局所変数とstate、更新キュー、key、Effect、非同期競合、楽観的更新を操作し、入力・一覧・REST CRUDを学ぶ独立サンプルです。
 
 ## 環境と採用版
 
@@ -41,6 +41,11 @@ MavenはApache Maven公式の配布物を使用してください。既にイン
 3. Effectを開始→名前変更→取り外し。開発ルートStrict Modeでは初回setup/cleanup/setupを観察。productionと区別。
 4. 書名を追加→編集→削除。NetworkでPOST 201、PUT 200、DELETE 204を確認。204をJSON解析しません。
 5. 空白を画面から拒否。APIへ直接空白/81文字を送っても400。API停止時は0件表示ではなく失敗を表示。再起動後に再取得できます。
+6. 局所変数を二回増やす。ログは1→2、表示は0。親再描画後は局所変数が初期化され、stateは保持されます。R7.4のPropsも親の再描画番号で観測できます。
+7. 競合でBを開始→B成功→A成功。ガードなしは海へ戻り、ありは山のまま。古いAの失敗も比較します。変更/リセットで実験全体を初期化します。
+8. 楽観的更新で送信→成功/保存前拒否/保存後応答喪失を手動完了。拒否は仮行のみ削除、応答喪失はunknownとして再送を抑止し、操作IDで照合します。先に成功した行は消しません。
+
+6〜8は実Reactですが、競合と楽観的更新の通信は手動完了Promiseであり実HTTPではありません。`LocalStateLab.tsx`、`RaceLab.tsx`、`OptimisticLab.tsx`が完全なコードです。通常CRUDのapi.tsと混同しないでください。局所変数実験のログ欄はDOM参照で観測し、ログを出すこと自体による再renderを避けています。
 
 ## productionの同梱相当の配信
 
@@ -51,13 +56,13 @@ cd ../backend
 mvn spring-boot:run "-Dspring-boot.run.arguments=--spring.web.resources.static-locations=file:../frontend/dist/"
 ```
 
-`http://127.0.0.1:8080/` を開き、UIと/apiが同じオリジンになることを確認します。Vite previewは静的UI確認用で、開発プロキシに依存するAPI経路を代替しません。productionのStrict Modeには開発時の追加Effect確認がありません。
+`http://127.0.0.1:8080/` を開き、UIと/apiが同じオリジンになることを確認します。Vite previewは確認用です。Vite 8のpreview.proxyは既定でserver.proxyを継承するため、この設定のpreviewでは/api中継が動き得ます。distに中継機能が入るわけではなく、静的hostの本番API経路は別に設定します。productionのStrict Modeには開発時の追加Effect確認がありません。
 
 ## 契約と制約
 
 GET /api/booksとGET /api/books/{id}は200のJSON。POSTはtitleを受け201とLocation。PUTはtitleを置換し200。DELETEは204。存在しないIDは404。titleはtrim後1〜80文字。idはサーバー採番です。フロントもunknownから外部値を検査します。
 
-メモリ保存・ループバック専用・認証なしの最小例です。実DB、ページング、楽観的更新、冪等キー、セッション認証とCSRFは実装範囲外。外部公開用の完成アプリではありません。認証は教材Unit 12の別の設計例で学び、CORSやクライアント検証を保護の代替にしません。実サーバーに接続しない公開ラボはURLに `?labs=1` を付けてAPI要求を省略できます。
+メモリ保存・ループバック専用・認証なしの最小CRUD例です。実DB、ページング、実APIでの楽観的更新と冪等キー、セッション認証とCSRFは実装範囲外。楽観的更新の単独ラボは手動Promiseと架空保存アダプターだけを使います。外部公開用の完成アプリではありません。認証は教材Unit 12の別の設計例で学び、CORSやクライアント検証を保護の代替にしません。実サーバーに接続しない公開ラボはURLに `?labs=1` を付けてAPI要求を省略できます。
 
 ## 一次資料
 

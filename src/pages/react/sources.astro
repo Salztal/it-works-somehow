@@ -5,7 +5,7 @@ import {href} from '../../lib/catalog';
 ---
 <Shell title="Reactの一次資料・採用版・検証範囲" area="react"><div class="prose react-course"><h1>一次資料・採用版・検証範囲</h1><p>確認日：{checked}。実験的APIは新規の必須事項にしません。版の更新時はコードとテストも一緒に見直します。</p>
 <h2>採用バージョンと理由</h2><ul><li>サイト本体：既存のAstro 7.4.7・TypeScript 5.9.3を維持。React統合プラグインは追加していません。</li><li>独立サンプル：React/React DOM 19.3.1、Vite 8.4.0、plugin-react 6.3.0。公式Learnの19系の説明を実ランタイムで検証。</li><li>TypeScript 5.9.3：typescript-eslint 8.74.0が対応する範囲で固定。公開済みの7系を必須にせず、サイトと同じ検査版を採用。</li><li>Vitest 5.1.2・Testing Library React 16.3.3・jsdom 31.0.1・ESLint 10.16.0・Hooksプラグイン7.1.1。DOM上の利用者操作と同期の後始末を検査。</li><li>Spring Boot 3.5.16：既存Spring教材とJava 17の基準に合わせた3系。Java 17〜25、Maven 3.6.3以上。Spring Security 6.5資料を認証設計の基準にし、最小CRUD例の依存には含めません。</li><li>Node.js 22.23.4以上。lockfileで正確な依存を固定。React RouterとTanStack Queryは選択肢として説明し、必須依存へ加えていません。</li></ul>
-<h2>模型・実測・未検証の区別</h2><p>4つの概念模型は限定した入力と状態遷移の説明です。React内部の実装や通信の全仕様を再現しません。実Reactの3操作教材と自動テストを別に用意します。Springの最小例は実HTTPで検証し、認証・CSRF・DB・本格的ページング・リバースプロキシの実構築は対象外です。</p>
-<p>採用環境の実測結果・画面確認・公開結果・未検証事項は、リポジトリのdocs/react-phase12-verification.mdへ記録します。</p>
+<h2>模型・実測・未検証の区別</h2><p>4つの概念模型は限定した入力と状態遷移の説明です。React内部の実装や通信の全仕様を再現しません。実Reactの6操作教材と自動テストを別に用意します。競合と楽観的更新は手動完了Promiseであり、実APIの取消・DB・冪等性を保証しません。Springの最小例は実HTTPで検証し、認証・CSRF・DB・本格的ページング・リバースプロキシの実構築は対象外です。</p>
+<p>採用環境の実測結果・画面確認・公開結果・未検証事項は、リポジトリのdocs/react-phase121-verification.mdへ記録します。以前のPhase12記録も残しています。初学者による理解度テストは未実施です。</p>
 <h2>公式資料</h2><ol>{Object.values(sources).map(s=><li><a href={s.url}>{s.title}</a><p>{s.scope}</p></li>)}</ol>
 <p><a href={href('/react/samples/')}>実行サンプル</a> · <a href={href('/react/')}>全講義一覧</a></p></div></Shell>

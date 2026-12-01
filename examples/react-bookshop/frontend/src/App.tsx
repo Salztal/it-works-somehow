@@ -2,6 +2,9 @@ import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {api} from './api';
 import {validateTitle,type Book} from './domain';
 import {QueueLab,KeyLab,EffectLab} from './Labs';
+import {LocalStateLab} from './LocalStateLab';
+import {OptimisticLab} from './OptimisticLab';
+import {RaceLab} from './RaceLab';
 export function BookApp(){
  const [books,setBooks]=useState<Book[]>([]),[title,setTitle]=useState(''),[editing,setEditing]=useState<number|null>(null);
  const [status,setStatus]=useState('loading'),[error,setError]=useState('');
@@ -30,4 +33,8 @@ export function BookApp(){
  <ul>{books.map(b=><li key={b.id}>{b.title} <button disabled={status==='saving'} onClick={()=>{setEditing(b.id);setTitle(b.title);}}>編集</button><button disabled={status==='saving'} onClick={()=>remove(b.id)}>削除</button></li>)}</ul>
  <p>成功後に再取得する方式です。メモリ保存のためサーバー停止で初期化されます。認証・CSRF・DB・冪等キーはこの最小サンプルには含めません。</p></section>;
 }
-export default function App(){return <main><h1>実Reactと書籍ノート</h1><p>React 19.3.1。実ランタイムの操作と、ローカルAPI連携を別に観察します。</p><QueueLab/><KeyLab/><EffectLab/>{!new URLSearchParams(location.search).has('labs')&&<BookApp/>}</main>;}
+export default function App(){
+ const params=new URLSearchParams(location.search),focus=params.get('focus');
+ useEffect(()=>{if(focus&&['local-state','queue','key','effect','race','optimistic'].includes(focus))document.getElementById(focus)?.scrollIntoView();},[focus]);
+ return <main><h1>実Reactと書籍ノート</h1><p>React 19.3.1。実ランタイムの操作と、ローカルAPI連携を別に観察します。</p><LocalStateLab/><QueueLab/><KeyLab/><EffectLab/><RaceLab/><OptimisticLab/>{!params.has('labs')&&<BookApp/>}</main>;
+}

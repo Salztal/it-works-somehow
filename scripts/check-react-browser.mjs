@@ -13,7 +13,7 @@ try{
  // Dedicated fresh context only: seed a synthetic mixed v1 backup, never touch the user's browser records.
  const old={version:1,completed:{'webforms:wf01':true},answers:{'wf01:0':2},recall:{'wf01:prediction':'合成した旧回答'},notes:{'webforms:wf01':'合成した旧メモ'},last:'webforms:wf01'};
  await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key:'technical-notes:v1:'+base,value:old});
- await page.goto(url('react/unit-8/rf-queue/'));await page.locator('#react-note').fill('検証用メモ');await page.locator('#react-prediction').fill('更新関数なら3');await page.locator('[data-choice="0"]').click();await page.locator('#mark-complete').click();await page.reload();
+ await page.goto(url('react/unit-8/rf-queue/'));await page.locator('#react-note').fill('検証用メモ');await page.locator('#react-prediction').fill('更新関数なら3');await page.locator('.quiz').first().locator('[data-choice="0"]').click();await page.locator('#mark-complete').click();await page.reload();
  assert.equal(await page.locator('#react-note').inputValue(),'検証用メモ');assert.equal(await page.locator('#react-prediction').inputValue(),'更新関数なら3');assert.equal(await page.locator('#mark-complete').getAttribute('aria-pressed'),'true');
  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),'technical-notes:v1:'+base);assert.equal(saved.completed['webforms:wf01'],true);assert.equal(saved.answers['wf01:0'],2);assert.equal(saved.notes['webforms:wf01'],'合成した旧メモ');checks.push('mixed v1 answers/notes/recall/completion reload');await shot('lesson-desktop');
  for(const width of [390,325]){

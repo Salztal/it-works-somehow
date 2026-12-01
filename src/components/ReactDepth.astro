@@ -1,0 +1,12 @@
+---
+import type {Depth} from '../content/react/depth-types';
+import {href} from '../lib/catalog';
+import {sources} from '../content/react/sources';
+const {depth}=Astro.props as {depth?:Depth};
+---
+{depth?.sections.map(section=><section class="react-depth"><h2>{section.title}</h2>{section.paragraphs.map(p=><p>{p}</p>)}
+ {section.example&&<><p><strong>{section.example.kind}</strong> · {section.example.file}</p><p>{section.example.environment}</p><pre><code>{section.example.code}</code></pre><details><summary>予想後に結果と理由を確認</summary><p>{section.example.expected}</p><p>{section.example.why}</p></details></>}
+ {section.table&&<div class="table-scroll" tabindex="0" role="region" aria-label={section.title}><table><thead><tr>{section.table.headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{section.table.rows.map(row=><tr>{row.map((v,i)=>i===0?<th scope="row">{v}</th>:<td>{v}</td>)}</tr>)}</tbody></table></div>}
+ </section>)}
+{depth?.lab&&<section><h2>操作して本文と照合する</h2><p>{depth.lab.steps}</p><p><a class="button" href={href(depth.lab.path)}>この実験を開く</a></p><details><summary>操作後に観測を照合</summary><p>{depth.lab.observe}</p></details><p>{depth.lab.limit}</p></section>}
+{depth?.references&&<p>この比較の一次資料：{depth.references.map(key=><a class="wf-inline-link" href={sources[key].url}>{sources[key].title}</a>)}</p>}

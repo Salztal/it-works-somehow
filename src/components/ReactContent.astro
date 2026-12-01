@@ -3,12 +3,14 @@ import {lessons,missions,reactPath,units} from '../content/react/course';
 import {sources,checked} from '../content/react/sources';
 import {href,entries} from '../lib/catalog';
 import TestQuestions from './TestQuestions.astro';
+import ReactDepth from './ReactDepth.astro';
 const {id}=Astro.props as {id:string};
 const lesson=lessons.find(l=>l.id===id),mission=missions.find(m=>m.id===id),item=(lesson||mission)!;
 const all=[...lessons,...missions];
 const relatedAreas=item.unit<=4?['web']:item.unit<=6?['git','java']:item.unit<=10?['test-design']:item.unit<=12?['spring','web','security']:['test-design','webforms','git'];
 const links=relatedAreas.map(area=>entries.find(e=>e.area===area&&!e.archived)!);
 const lab=item.unit===3?'reference':item.unit===4?'order':item.unit===9?'race':item.unit===12?'boundary':undefined;
+const investigation=lesson?.depth?.investigation;
 ---
 <div class="react-course">
 <p><a href={href(`/react/unit-${item.unit}/`)}>Unit {item.unit}：{units[item.unit-1]}</a> · {item.level}</p>
@@ -16,6 +18,14 @@ const lab=item.unit===3?'reference':item.unit===4?'order':item.unit===9?'race':i
 <details><summary>必要な前提知識</summary>{item.prerequisites.length?<ul>{item.prerequisites.map(key=>{const l=all.find(x=>x.id===key)!;return <li><a href={href(reactPath(key))}>{l.number}：{l.title}</a></li>;})}</ul>:<p>他言語やReactの経験は不要です。</p>}</details>
 <h2 id="goals">この講義で理解できること</h2><p>{item.goal}</p>
 {lesson?<>
+ {investigation?<>
+ <h2 id="question">調査開始：まだ原因を決めない</h2><p>{investigation.situation}</p><p>以下は整合させた架空の検証記録です。実APIや実案件のログではありません。</p>
+ <h2 id="mechanism">初期の証拠と候補</h2><pre><code>{investigation.initial}</code></pre><ul>{investigation.candidates.map(c=><li>{c}</li>)}</ul>
+ <p>候補を二つ以上残し、それぞれを区別する追加観測を予想欄へ書いてから開いてください。</p>
+ <h2 id="code">追加情報を取得する</h2><details class="react-evidence"><summary>調査の手掛かりを開く</summary><p>{investigation.request}</p><details><summary>追加のConsole・Network・コード・サーバーログを取得</summary><pre><code>{investigation.evidence}</code></pre><p>どの候補が弱くなりましたか。事実と推測を分けて記録してください。</p><details><summary>根拠・修正・再確認を自分の判断と比較</summary><p>{investigation.conclusion}</p><p>{investigation.fix}</p><p>修正後の確認：{investigation.verify}</p><p>条件を変える：{investigation.variation}</p></details></details></details>
+ <h2 id="pitfalls">原因の決めつけを避ける</h2><p>症状・status・回数だけで原因を確定せず、追加証拠と到達した処理を照合します。修正後は別の原因による同じ症状も確認します。</p>
+ <details><summary>従来の短い事例・基礎確認の背景を読み返す</summary><p>{lesson.opening}</p><p>{lesson.text}</p><pre><code>{lesson.code}</code></pre><p>{lesson.output}</p><p>{lesson.reason}</p><p>{lesson.pitfall}</p></details>
+ </>:<>
  <h2 id="question">最初の疑問・現象</h2><p>{lesson.opening}</p>
  <h2 id="mechanism">用語と仕組み</h2><p>{lesson.text}</p>
  <h2 id="code">最小の例を読む</h2>
@@ -25,6 +35,8 @@ const lab=item.unit===3?'reference':item.unit===4?'order':item.unit===9?'race':i
  <h3>実行結果・期待する動作</h3><p class="notice">{lesson.output}</p>
  <h3>その結果になる理由</h3><p>{lesson.reason}</p>
  <h2 id="pitfalls">よくある間違い</h2><p>{lesson.pitfall}</p>
+ </>}
+ <ReactDepth depth={lesson.depth}/>
  <h2 id="practice">予想して確かめる</h2><p>{lesson.practice}</p>
  {lab&&<p><a class="button secondary" href={href(`/react/lab/#${lab}`)}>対応する操作教材へ</a></p>}
  {item.unit>=7&&item.unit<=10&&<p><a href={href('/react/samples/')}>実Reactのstate・key・Effectを動かすサンプル</a></p>}
@@ -34,8 +46,9 @@ const lab=item.unit===3?'reference':item.unit===4?'order':item.unit===9?'race':i
 </>:<>
  <h2 id="question">演習の条件</h2><p>このUnitまでの講義だけで取り組めます。外部サービスや実DBは不要です。</p>
  <h2 id="mechanism">取り組むこと</h2><p>{mission!.assignment}</p>
+ <p>{mission!.workshop.situation}</p><pre><code>{mission!.workshop.material}</code></pre><ol>{mission!.workshop.deliverables.map(task=><li>{task}</li>)}</ol>
  <h2 id="practice">自分の説明を残す</h2><label for="react-answer">入力と条件、予想結果、根拠を書きます</label><textarea id="react-answer" rows="8" data-recall={`${id}:answer`}></textarea>
- <h2 id="answer">参考回答と完了条件</h2><details><summary>自分の説明と比較する</summary><p>{mission!.answer}</p><p>条件・結果・根拠を対応付けて説明できれば完了です。調査演習では、未確定な候補と追加観測、修正後の回帰条件も示してください。</p></details>
+ <h2 id="answer">参考回答と完了条件</h2><details><summary>自分の説明と比較する</summary><p>{mission!.answer}</p><p>{mission!.workshop.review}</p><ul>{mission!.workshop.criteria.map(c=><li>{c}</li>)}</ul><p>条件・結果・根拠を対応付けて説明できれば完了です。調査演習では、未確定な候補と追加観測、修正後の回帰条件も示してください。</p></details>
 </>}
 <h2 id="sources">関連講義と一次資料</h2>
 <ul><li><a href={href('/react/')}>全講義・推奨順序・実務優先ルート</a></li>{links.map(e=><li><a href={href(e.path)}>{e.area}：{e.label}</a></li>)}<li><a href={href('/react/sources/')}>採用バージョン・一次資料・検証範囲</a></li>{lesson&&<li><a href={sources[lesson.source].url}>{sources[lesson.source].title}</a>：{sources[lesson.source].scope}（確認日：{checked}）</li>}</ul>

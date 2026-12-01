@@ -5,8 +5,10 @@ import {href} from '../../lib/catalog';
 <Shell title="実ReactとRESTの実行サンプル" area="react"><div class="prose react-course"><h1>実ReactとRESTの実行サンプル</h1>
 <p>state・key・Effectは実際のReact 19.3.1で動作します。下はproductionビルドです。開発ルートStrict Modeの追加Effect確認は、ダウンロードしたサンプルのdevで比較します。</p>
 <p><a class="button" href={href('/downloads/react-bookshop.zip')}>README・ソース・lockfileをダウンロード</a></p>
-<p>Node.js 22.23.4以上、Java 17〜25、Maven 3.6.3以上。ZIPを展開してREADMEの起動・停止・確認手順に従います。JS基礎、TS境界検証、3つの実React操作教材、一覧フォーム、Spring Boot REST CRUDを収録しています。</p>
-<iframe class="react-frame" src={href('/samples/react-runtime/index.html?labs=1')} title="実Reactの更新キュー・key・Effectの3実験" loading="lazy"></iframe>
+<p>Node.js 22.23.4以上、Java 17〜25、Maven 3.6.3以上。ZIPを展開してREADMEの起動・停止・確認手順に従います。JS基礎、TS境界検証、6つの実React操作教材、一覧フォーム、Spring Boot REST CRUDを収録しています。</p>
+<ul><li>R7.4・R8.2：局所変数とstate。二回加算→親再描画で保持を比較。</li><li>R8.4：更新キュー。リセットして置換と関数を比較。</li><li>R7.6・R8.7：key。メモを編集して反転。</li><li>R9.1〜3：Effect。開始→名前変更→取り外し。</li><li>R9.7：競合。B→Aで完了し、古い結果の採用有無を比較。</li><li>R11.7：楽観的更新。拒否と応答喪失を完了して照合。</li></ul>
+<p>競合と楽観的更新は実React＋手動完了Promiseです。実HTTP・DB・サーバー側冪等性の実装とは区別します。各実験にリセットがあります。</p>
+<iframe class="react-frame" src={href('/samples/react-runtime/index.html?labs=1')} title="実Reactの局所変数・state・key・Effect・競合・楽観的更新の6実験" loading="lazy"></iframe>
 <p><a href={href('/samples/react-runtime/index.html?labs=1')}>実Reactの操作教材を広い画面で開く</a></p>
 <h2>REST連携の確認</h2><ol><li>frontendでnpm ci、npm run check、npm run lint、npm test、npm run dev。</li><li>別ターミナルのbackendでmvn test、mvn spring-boot:run。</li><li>5173のUIで追加・編集・削除し、Networkの201・200・204を確認。</li><li>空白の拒否とAPI停止のエラーを確認。Ctrl+Cで停止。</li></ol>
 <p>公開サイトのGitHub PagesでSpring Bootを起動することはできません。REST操作はローカル専用です。サンプルはメモリ保存・認証なし・ループバック限定。認証・CSRFはUnit 12で別に扱います。</p>

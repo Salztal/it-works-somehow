@@ -1,6 +1,6 @@
 # 技術学習ノート
 
-Phase 12で第10カテゴリ「React・フロントエンド技術」を追加しました。14 Unit・92講義（BASIC 45 / ADVANCED 31 / TROUBLESHOOTING 16）・92問・14演習・7操作教材です。[全講義と推奨ルート](docs/react-phase12-curriculum.md)、[監査・設計](docs/react-phase12-design.md)、[一次資料と採用版](docs/react-phase12-sources.md)、[検証・公開記録](docs/react-phase12-verification.md)を参照してください。以下の過去Phaseの集計は当時の記録です。
+Phase 12.1で第10カテゴリ「React・フロントエンド技術」の全92講義を監査し、82講義と14演習を深化しました。14 Unit・92講義（BASIC 45 / ADVANCED 31 / TROUBLESHOOTING 16）を維持し、既存92問の回答を保持したまま33問の判断問題を追加。操作教材は4概念模型＋6実React実験です。[全92講義の監査](docs/react-phase121-audit.md)、[改修・検証・公開記録](docs/react-phase121-verification.md)、[一次資料照合](docs/react-phase121-sources.md)を参照してください。以下の過去Phaseの集計は当時の記録です。
 
 実Reactは[独立サンプル](examples/react-bookshop/README.md)としてビルドし、サイト本体のAstro依存は維持しています。初回は次の追加準備が必要です。
 

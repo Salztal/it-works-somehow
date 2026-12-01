@@ -28,7 +28,8 @@
     "check:webforms-rebuild": "node scripts/check-webforms-phase11.mjs",
     "check:ui": "node scripts/check-ui.mjs",
     "check:react": "node scripts/check-react.mjs",
-    "check:react-runtime": "node scripts/check-react-runtime.mjs"
+    "check:react-runtime": "node scripts/check-react-runtime.mjs",
+    "check:react-depth": "node scripts/check-react-depth.mjs"
   },
   "dependencies": {
     "astro": "7.4.7"

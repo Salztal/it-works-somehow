@@ -11,7 +11,7 @@ const {section}=Astro.props as {section?:string};
 <h2 id="route">推奨学習順序</h2><p>初学者はUnit 1〜14を順に読み、各Unit末で説明を残してください。BASICは仕組み、ADVANCEDは実装と設計理由、TROUBLESHOOTINGは停止した原因を扱います。</p>
 <h3>React＋Spring Boot連携を優先するルート</h3><p>Unit 1〜8で前提を学び、Unit 9のEffect・依存・Strict Mode・競合、Unit 10のフォーム・検証・通信状態へ進み、Unit 11の契約・CRUD・開発プロキシでサンプルを動かします。Cookie認証を扱う前にUnit 12、公開前にUnit 13を読みます。既習のUnitは確認問題と演習で説明できる場合に短縮できます。</p>
 <p>useReducer・Context・ルーター・キャッシュライブラリは必要になった段階で深められます。未習のJavaScriptを飛ばすルートにはしていません。</p>
-<h2>教材の選び方</h2><p><a href={href('/react/lab/')}>4つの概念模型</a>と<a href={href('/react/samples/')}>実Reactの3つの操作教材、一覧フォーム、RESTサンプル</a>を使います。模型の結果をReactの内部実装の保証として扱いません。</p>
+<h2>教材の選び方</h2><p><a href={href('/react/lab/')}>4つの概念模型</a>と<a href={href('/react/samples/')}>実Reactの6つの操作教材、一覧フォーム、RESTサンプル</a>を使います。模型の結果をReactの内部実装の保証として扱いません。</p>
 </>}
 {units.map((title,i)=>(!section||section===`unit-${i+1}`||section==='troubleshooting'&&i===13)&&<section><h2>Unit {i+1}：{title}</h2><ol class="git-course-list">{flow.filter(l=>l.unit===i+1).map(l=><li><a href={href(reactPath(l.id))} data-progress-key={`react:${l.id}`}><span>{l.number} · {l.level}</span><strong>{l.title}</strong><small>{l.goal}</small><span class="done-indicator" aria-label="完了"></span></a></li>)}</ol></section>)}
 </div>

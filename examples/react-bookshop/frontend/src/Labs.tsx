@@ -1,7 +1,7 @@
 import {useState,useEffect} from 'react';
 export function QueueLab(){
  const [count,setCount]=useState(0);
- return <section aria-label="更新キュー実験"><h2>実React：state更新キュー</h2>
+ return <section id="queue" aria-label="更新キュー実験"><h2>実React：state更新キュー</h2>
  <p>最初にリセット。次に方式を一つ選んで結果を比較します。同じイベント内の三回更新です。</p>
  <output aria-label="現在のカウント">{count}</output><div>
  <button onClick={()=>{setCount(count+1);setCount(count+1);setCount(count+1);}}>値の置換で+1を3回</button>
@@ -22,7 +22,7 @@ function KeyRun(){
  <button onClick={()=>setReverse(v=>!v)}>並びを反転</button>
  <p>添字では位置に状態が対応し、本のラベルだけが移ることがあります。IDでは本と入力の対応を保ちます。</p></>;
 }
-export function KeyLab(){const [run,setRun]=useState(0);return <section aria-label="key実験"><h2>実React：keyと入力の保持</h2><KeyRun key={run}/><button onClick={()=>setRun(n=>n+1)}>key実験をリセット</button></section>;}
+export function KeyLab(){const [run,setRun]=useState(0);return <section id="key" aria-label="key実験"><h2>実React：keyと入力の保持</h2><KeyRun key={run}/><button onClick={()=>setRun(n=>n+1)}>key実験をリセット</button></section>;}
 function Subscription({name,log}:{name:string;log:(line:string)=>void}){
  useEffect(()=>{log(`setup ${name}`);return ()=>log(`cleanup ${name}`);},[name,log]);
  return <p>同期中：{name}</p>;
@@ -37,4 +37,4 @@ function EffectRun(){
  <output aria-label="Effectの記録">{lines.length?lines.join('\n'):'初期状態：未接続'}</output>
  <p>観察は各setupと対応するcleanupで行います。</p></section>;
 }
-export function EffectLab(){const [run,setRun]=useState(0);return <><EffectRun key={run}/><button onClick={()=>setRun(n=>n+1)}>Effect実験をリセット</button></>;}
+export function EffectLab(){const [run,setRun]=useState(0);return <div id="effect"><EffectRun key={run}/><button onClick={()=>setRun(n=>n+1)}>Effect実験をリセット</button></div>;}

@@ -1,0 +1,2391 @@
+{
+  "commit": "204f7be",
+  "lessons": [
+    {
+      "id": "rf-web-roles",
+      "slug": "web-roles",
+      "number": "R1.1",
+      "path": "/react/unit-1/rf-web-roles/",
+      "quiz": [
+        {
+          "question": "最終価格を確定する担当は？",
+          "correct": 0,
+          "choices": [
+            "サーバー",
+            "ブラウザの表示だけ"
+          ],
+          "explanations": [
+            "改変できない登録情報と業務規則で判断します。",
+            "ブラウザ上の値は変更できるため根拠にできません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "フロントエンドは利用者が操作する画面です。バックエンドはリクエストを受けて業務処理や保存を行います。ブラウザの表示は利用者自身が変更できるため、画面の値だけを信用して請求しません。",
+        "code": "ブラウザ → 書籍IDと冊数を送信\nサーバー → 登録価格と在庫を確認\nサーバー → 確定した合計を返信\nブラウザ → 合計を表示",
+        "reason": "画面の表示と、サーバーが管理する事実は別の場所にあります。APIは両者の境界です。APIとはプログラム同士が約束した方法で処理を依頼する窓口です。"
+      }
+    },
+    {
+      "id": "rf-html-css",
+      "slug": "html-css",
+      "number": "R1.2",
+      "path": "/react/unit-1/rf-html-css/",
+      "quiz": [
+        {
+          "question": "このコードのボタンを押すと？",
+          "correct": 1,
+          "choices": [
+            "書籍が自動保存される",
+            "追加処理はまだ起きない"
+          ],
+          "explanations": [
+            "HTMLとCSSには保存処理を書いていません。",
+            "表示と振る舞いを分けて定義しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "HTMLの要素は内容の役割を表します。開始タグと終了タグが文字を囲み、属性が補足します。CSSはセレクターで要素を選び装飾します。buttonはキーボード操作の意味も備えます。",
+        "code": "<style>button { color: navy; }</style>\n<h1>書籍ノート</h1>\n<button type=\"button\">追加</button>",
+        "reason": "CSSは色を指定するだけで、クリック後の処理は定義していません。h1は主題を、buttonは操作を示します。"
+      }
+    },
+    {
+      "id": "rf-dom",
+      "slug": "dom",
+      "number": "R1.3",
+      "path": "/react/unit-1/rf-dom/",
+      "quiz": [
+        {
+          "question": "変更後の文字を確認する場所は？",
+          "correct": 0,
+          "choices": [
+            "Elementsの現在のDOM",
+            "サーバーの元ファイルだけ"
+          ],
+          "explanations": [
+            "実行後の木を観測できます。",
+            "ブラウザ内の変更が元ファイルに保存されるわけではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "DOMは読み込んだ文書をメモリ上の要素の木として扱う仕組みです。ブラウザはDOMとCSSを使い配置や描画を行います。以下は後のJavaScript講義に先立つ観察例です。querySelectorは要素を探し、textContentは文字を設定します。",
+        "code": "<p id=\"message\">読込前</p>\n<script>\n document.querySelector(\"#message\").textContent = \"準備完了\";\n</script>",
+        "reason": "JavaScriptはブラウザ内のDOMを変更します。Elementsでは現在のDOM、NetworkのResponseでは取得した文書を観察できます。"
+      }
+    },
+    {
+      "id": "rf-http-devtools",
+      "slug": "http-devtools",
+      "number": "R1.4",
+      "path": "/react/unit-1/rf-http-devtools/",
+      "quiz": [
+        {
+          "question": "この例で先に調べる対象は？",
+          "correct": 1,
+          "choices": [
+            "DBの接続数だけ",
+            "main.jsのURLと配信先"
+          ],
+          "explanations": [
+            "DBへ到達する前に資源取得が失敗しています。",
+            "404の要求と配信ファイルを突き合わせます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "URLは取得先を指定します。HTTPのrequestは要求、responseは応答です。DevToolsをF12等で開き、Networkを選んでから再読込みします。Statusは応答の状態、Responseは本文、Initiatorは要求のきっかけです。ConsoleはJavaScriptのエラーを表示します。",
+        "code": "GET /books → 200 text/html\nGET /main.js → 404\nConsole: Failed to load resource",
+        "reason": "一つの画面でも複数の要求が発生します。文書の成功はスクリプトの成功を保証しません。GETは資源を取得するHTTPメソッド、404は対象が見つからない応答です。"
+      }
+    },
+    {
+      "id": "rf-rendering",
+      "slug": "rendering",
+      "number": "R1.5",
+      "path": "/react/unit-1/rf-rendering/",
+      "quiz": [
+        {
+          "question": "Reactの役割として正確なのは？",
+          "correct": 0,
+          "choices": [
+            "UIを構成するライブラリ",
+            "SPA専用のHTTPサーバー"
+          ],
+          "explanations": [
+            "描画方式は構成によって選べます。",
+            "HTTPサーバーやSPA方式を強制しません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "SSRはサーバーでHTMLを作り、CSRはブラウザのJavaScriptで表示を組み立てます。SPAは文書全体の取得を減らして画面を切り替える構成です。ReactはUIライブラリであり、SSRにも部分的な画面にも使えます。Thymeleafなどのテンプレートはサーバーで値をHTMLへ埋め込みます。",
+        "code": "テンプレート: request → serverがHTMLを生成 → browser\nCSRのSPA: HTMLとJS → browserがAPIを取得 → 表示",
+        "reason": "HTML生成の場所と、遷移で文書を取り直すかどうかは別の軸です。Reactの採用だけでは配信方式は決まりません。"
+      }
+    },
+    {
+      "id": "rf-values",
+      "slug": "values",
+      "number": "R2.1",
+      "path": "/react/unit-2/rf-values/",
+      "quiz": [
+        {
+          "question": "title + 1の結果は？",
+          "correct": 0,
+          "choices": [
+            "\"21\"",
+            "3"
+          ],
+          "explanations": [
+            "文字列との+はこの例では連結です。",
+            "titleは数値ではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "変数は値に付ける名前です。constは再代入しない束縛、letは再代入できる束縛です。numberは数値、stringは文字列、booleanはtrue/falseを表します。console.logはConsoleへ値を出す関数です。",
+        "code": "const count = 2;\nconst title = \"2\";\nlet total = count + 1;\nconsole.log(total, title + 1);",
+        "reason": "+は値の型により連結にも使われます。引用符で囲った値は文字列です。"
+      }
+    },
+    {
+      "id": "rf-comparison",
+      "slug": "comparison",
+      "number": "R2.2",
+      "path": "/react/unit-2/rf-comparison/",
+      "quiz": [
+        {
+          "question": "2 === \"2\"は？",
+          "correct": 1,
+          "choices": [
+            "true",
+            "false"
+          ],
+          "explanations": [
+            "===は文字列を数値へ変換して比べません。",
+            "型が異なるため一致しません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "=は代入、===は型も含めた等価比較です。!==はその否定、&&は左がtruthyのとき右を評価します。比較結果をbooleanとして読むところから始めます。",
+        "code": "const count = 2;\nconsole.log(count === 2);\nconsole.log(count === \"2\");\nconsole.log(count > 0 && count < 5);",
+        "reason": "厳密な比較では数値2と文字列\"2\"を同一にしません。二つの大小条件はこの例では両方trueです。"
+      }
+    },
+    {
+      "id": "rf-branch",
+      "slug": "branch",
+      "number": "R2.3",
+      "path": "/react/unit-2/rf-branch/",
+      "quiz": [
+        {
+          "question": "stock=1なら何を表示する？",
+          "correct": 0,
+          "choices": [
+            "購入可",
+            "在庫なし"
+          ],
+          "explanations": [
+            "1 > 0はtrueです。",
+            "elseは条件がfalseの場合です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "ifは条件がtruthyのときにブロックを実行します。elseはそれ以外です。波括弧で処理の範囲を表します。ここでは比較結果true/falseのみを条件に使います。",
+        "code": "const stock = 0;\nif (stock > 0) {\n console.log(\"購入可\");\n} else {\n console.log(\"在庫なし\");\n}",
+        "reason": "0 > 0はfalseなのでelse側だけを実行します。"
+      }
+    },
+    {
+      "id": "rf-loop",
+      "slug": "loop",
+      "number": "R2.4",
+      "path": "/react/unit-2/rf-loop/",
+      "quiz": [
+        {
+          "question": "前半の本体の実行回数は？",
+          "correct": 1,
+          "choices": [
+            "4回",
+            "3回"
+          ],
+          "explanations": [
+            "3では条件がfalseです。",
+            "0、1、2で実行します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "forは初期化→条件→本体→更新を繰り返します。配列は順番のある値の集まりで、角括弧で作れます。for…ofは各要素を順に取り出します。",
+        "code": "for (let i = 0; i < 3; i = i + 1) {\n console.log(i);\n}\nfor (const title of [\"海\", \"山\"]) {\n console.log(title);\n}",
+        "reason": "i=3では条件がfalseです。3そのものを本体で出力しません。"
+      }
+    },
+    {
+      "id": "rf-nullish",
+      "slug": "nullish",
+      "number": "R2.5",
+      "path": "/react/unit-2/rf-nullish/",
+      "quiz": [
+        {
+          "question": "0 ?? 10の結果は？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "10"
+          ],
+          "explanations": [
+            "??はnullishな値だけを置き換えます。",
+            "0はnullishではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "undefinedは値が未設定のとき、nullは空を明示するときによく使います。0や空文字も条件ではfalsyです。??はnullとundefinedだけに代替値を使い、||はfalsy全体に代替値を使います。",
+        "code": "const count = 0;\nconsole.log(count || 10);\nconsole.log(count ?? 10);\nconsole.log(null ?? \"未入力\");",
+        "reason": "0はfalsyですが、nullでもundefinedでもありません。"
+      }
+    },
+    {
+      "id": "rf-functions",
+      "slug": "functions",
+      "number": "R3.1",
+      "path": "/react/unit-3/rf-functions/",
+      "quiz": [
+        {
+          "question": "関数の結果を呼出側へ渡す文は？",
+          "correct": 0,
+          "choices": [
+            "return",
+            "const"
+          ],
+          "explanations": [
+            "returnが戻り値を決めます。",
+            "constは束縛を作ります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "関数は処理を名前でまとめます。引数は入力、returnは戻り値です。const/letの名前は宣言したブロックの内側で使えます。呼出側と関数内部の同名変数は別の束縛です。",
+        "code": "function price(count) {\n const unit = 500;\n return count * unit;\n}\nconsole.log(price(2));",
+        "reason": "countに2が入り、掛け算の結果を呼出側へ返します。unitは関数の外へ公開していません。"
+      }
+    },
+    {
+      "id": "rf-arrows",
+      "slug": "arrows",
+      "number": "R3.2",
+      "path": "/react/unit-3/rf-arrows/",
+      "quiz": [
+        {
+          "question": "n => { n * 2; }の戻り値は？",
+          "correct": 1,
+          "choices": [
+            "nの2倍",
+            "undefined"
+          ],
+          "explanations": [
+            "式を波括弧で囲むと明示的returnが必要です。",
+            "ブロック内にreturnがありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "関数も値です。受け取った関数を後で呼ぶとき、渡す関数をコールバックと呼びます。アロー関数は短く関数を表せます。式だけならその値を返し、波括弧ならreturnを明記します。",
+        "code": "const twice = n => n * 2;\nfunction apply(fn, value) { return fn(value); }\nconsole.log(apply(twice, 3));\nconsole.log(apply(n => n + 1, 3));",
+        "reason": "fnは関数を指し、fn(value)で実行します。twiceを渡す段階と呼び出す段階は別です。"
+      }
+    },
+    {
+      "id": "rf-objects",
+      "slug": "objects",
+      "number": "R3.3",
+      "path": "/react/unit-3/rf-objects/",
+      "quiz": [
+        {
+          "question": "先頭要素を取り出す添字は？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "1"
+          ],
+          "explanations": [
+            "JavaScriptの配列は0始まりです。",
+            "1は二番目を示します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "オブジェクトはプロパティという名前付きの値をまとめます。配列は順番を持ち、添字は0から始まります。配列の要素にオブジェクトを置くと、一冊の情報をひとまとまりで扱えます。",
+        "code": "const books = [{ id: 1, title: \"海\", price: 500 }];\nconsole.log(books[0].title);\nconsole.log(books.length);",
+        "reason": "books[0]が先頭のオブジェクト、.titleがその書名です。lengthは要素数です。"
+      }
+    },
+    {
+      "id": "rf-destructure",
+      "slug": "destructure",
+      "number": "R3.4",
+      "path": "/react/unit-3/rf-destructure/",
+      "quiz": [
+        {
+          "question": "元のbook.titleは？",
+          "correct": 1,
+          "choices": [
+            "山",
+            "海"
+          ],
+          "explanations": [
+            "元のプロパティへ代入していません。",
+            "新しいオブジェクトに別のtitleを設定しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "分割代入は配列やオブジェクトから値を名前へ取り出します。...はここではプロパティを展開します。後から同じ名前を書くと上書きされます。コピーは浅く、入れ子のオブジェクトは共有し得ます。",
+        "code": "const book = { id: 1, title: \"海\" };\nconst { title } = book;\nconst next = { ...book, title: \"山\" };\nconsole.log(title, next.title, book.title);",
+        "reason": "nextは新しい外側のオブジェクトです。書名は文字列なのでこの例で元のbookは変わりません。"
+      }
+    },
+    {
+      "id": "rf-collections",
+      "slug": "collections",
+      "number": "R3.5",
+      "path": "/react/unit-3/rf-collections/",
+      "quiz": [
+        {
+          "question": "一致がないfindの結果は？",
+          "correct": 0,
+          "choices": [
+            "undefined",
+            "空配列"
+          ],
+          "explanations": [
+            "一件を返すAPIの不在値です。",
+            "配列を返すfilterと異なります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "mapは各要素を変換した新しい配列、filterは条件を満たす要素の新しい配列、findは最初に一致する要素かundefinedを返します。渡す関数を各要素に適用します。",
+        "code": "const nums = [1, 2, 3];\nconsole.log(nums.map(n => n * 2));\nconsole.log(nums.filter(n => n > 1));\nconsole.log(nums.find(n => n > 1));",
+        "reason": "mapとfilterは配列を返し、findは一件を返します。ただしコールバック内でオブジェクトを変更すると元にも影響し得ます。"
+      }
+    },
+    {
+      "id": "rf-references",
+      "slug": "references",
+      "number": "R3.6",
+      "path": "/react/unit-3/rf-references/",
+      "quiz": [
+        {
+          "question": "a === bは？",
+          "correct": 1,
+          "choices": [
+            "false",
+            "true"
+          ],
+          "explanations": [
+            "代入だけでは複製しません。",
+            "代入で同じ配列を参照しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "constは変数の再代入を禁止しますが、オブジェクトの中身を凍結しません。代入で同じオブジェクトへの参照を共有できます。pushは元の配列を変える破壊的操作です。",
+        "code": "const a = [1];\nconst b = a;\nb.push(2);\nconst c = [...a, 3];\nconsole.log(a, c, a === b, a === c);",
+        "reason": "aとbは同じ配列です。cは新しい配列であり、配列の===は要素の一致ではなく同一性を比べます。"
+      }
+    },
+    {
+      "id": "rf-modules",
+      "slug": "modules",
+      "number": "R3.7",
+      "path": "/react/unit-3/rf-modules/",
+      "quiz": [
+        {
+          "question": "名前付きunitのimport構文は？",
+          "correct": 0,
+          "choices": [
+            "import { unit } from \"./price.mjs\"",
+            "import unit from \"./price.mjs\""
+          ],
+          "explanations": [
+            "波括弧が公開された名前に対応します。",
+            "default exportではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "exportした値をimportで取り込みます。名前付きexportは波括弧を使い、default exportは取り込み側で名前を付けます。ブラウザでローカルモジュールを使う場合はHTTP配信とtype=\"module\"を用います。",
+        "code": "// price.mjs\nexport const unit = 500;\n// main.mjs\nimport { unit } from \"./price.mjs\";\nconsole.log(unit * 2);",
+        "reason": "./は現在のファイルからの相対位置です。unitは公開名と同じ名前で取り込みます。"
+      }
+    },
+    {
+      "id": "rf-events",
+      "slug": "events",
+      "number": "R4.1",
+      "path": "/react/unit-4/rf-events/",
+      "quiz": [
+        {
+          "question": "この例の関数本体が動くのは？",
+          "correct": 0,
+          "choices": [
+            "クリックされたとき",
+            "登録する瞬間だけ"
+          ],
+          "explanations": [
+            "イベント発生時にコールバックを呼びます。",
+            "関数を定義して渡すだけでは本体は実行しません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "イベントはクリック等の出来事です。addEventListenerは、出来事が起きたときに呼ぶ関数を登録します。querySelectorで要素を探し、存在しなければnullなので確認します。",
+        "code": "<button id=\"add\">追加</button>\n<script>\n const button = document.querySelector(\"#add\");\n if (button) button.addEventListener(\"click\", () => {\n  console.log(\"クリック\");\n });\n</script>",
+        "reason": "関数の値を渡しています。その場で呼び出した結果を渡しているわけではありません。"
+      }
+    },
+    {
+      "id": "rf-event-loop",
+      "slug": "event-loop",
+      "number": "R4.2",
+      "path": "/react/unit-4/rf-event-loop/",
+      "quiz": [
+        {
+          "question": "Bの次は？",
+          "correct": 1,
+          "choices": [
+            "T",
+            "P"
+          ],
+          "explanations": [
+            "タイマーは同期処理やmicrotaskを追い越しません。",
+            "Promiseの反応を先に処理します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "現在実行中のJavaScriptは通常、途中でタイマーへ割り込まれません。Promiseの反応はmicrotaskとして現在の処理後に実行され、タイマーのtaskより先に処理されます。ここでは同じ文書で一回実行する単純な例を扱います。",
+        "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"T\"), 0);\nPromise.resolve().then(() => console.log(\"P\"));\nconsole.log(\"B\");",
+        "reason": "同期のAとBを終え、microtaskのPを処理し、その後タイマーのtaskでTを出力します。0msは正確な実行時刻の保証ではありません。"
+      }
+    },
+    {
+      "id": "rf-promise",
+      "slug": "promise",
+      "number": "R4.3",
+      "path": "/react/unit-4/rf-promise/",
+      "quiz": [
+        {
+          "question": "最初に出る文字は？",
+          "correct": 0,
+          "choices": [
+            "先に進む",
+            "2"
+          ],
+          "explanations": [
+            "runの後続はawaitで待機します。",
+            "awaitは呼出元の同期処理を止めません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Promiseは将来の成功または失敗を表します。async関数はPromiseを返します。awaitはその関数の後続処理を待機させますが、JavaScript全体を同期的に停止させません。try/catchで失敗を処理できます。",
+        "code": "async function run() {\n try {\n  const value = await Promise.resolve(2);\n  console.log(value);\n } catch (error) { console.log(\"失敗\"); }\n}\nrun();\nconsole.log(\"先に進む\");",
+        "reason": "完了済みPromiseのawaitでも後続は現在の同期処理の後になります。catchは待っているPromiseの拒否も受け取ります。"
+      }
+    },
+    {
+      "id": "rf-fetch-json",
+      "slug": "fetch-json",
+      "number": "R4.4",
+      "path": "/react/unit-4/rf-fetch-json/",
+      "quiz": [
+        {
+          "question": "500を業務上の失敗にするには？",
+          "correct": 1,
+          "choices": [
+            "fetchは必ずrejectするので何もしない",
+            "okやstatusを確認する"
+          ],
+          "explanations": [
+            "HTTPエラーだけではfetchは通常rejectしません。",
+            "HTTP応答自体は受信できている場合があります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "fetchはResponseを返すPromiseを作ります。404や500でも通常はresolveするため、okまたはstatusを確認します。JSONはオブジェクト等を文字で表す交換形式で、json()で本文を解析します。通信できない場合や解析失敗は別に扱います。",
+        "code": "async function load(url) {\n const response = await fetch(url);\n if (!response.ok) throw new Error(`HTTP ${response.status}`);\n return await response.json();\n}\nconsole.log(await load(\"data:application/json,%7B%22id%22%3A1%7D\"));",
+        "reason": "本文は文字なので解析が必要です。throwは失敗を明示して呼出側のcatchへ渡します。"
+      }
+    },
+    {
+      "id": "rf-ts-basics",
+      "slug": "ts-basics",
+      "number": "R5.1",
+      "path": "/react/unit-5/rf-ts-basics/",
+      "quiz": [
+        {
+          "question": "型注釈は通常、生成JSに残る？",
+          "correct": 0,
+          "choices": [
+            "残らない",
+            "実行時の自動検証として残る"
+          ],
+          "explanations": [
+            "コンパイル時の検査に使われます。",
+            "外部値の検証コードは別途必要です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "TypeScriptはJavaScriptへ型の記述と検査を加えます。型は主に実行前に使われ、生成されるJavaScriptから取り除かれます。初期値から型を判断することを型推論と呼びます。",
+        "code": "let count = 2;\ncount = 3;\n// count = \"3\"; // 型エラー\nconst title: string = \"海\";\nconsole.log(count, title);",
+        "reason": "countはnumberとして推論されます。検査を無視したJavaScriptに実行時の型チェックは追加されません。"
+      }
+    },
+    {
+      "id": "rf-object-types",
+      "slug": "object-types",
+      "number": "R5.2",
+      "path": "/react/unit-5/rf-object-types/",
+      "quiz": [
+        {
+          "question": "book.noteの読み取りには何の可能性がある？",
+          "correct": 1,
+          "choices": [
+            "常に空文字",
+            "undefined"
+          ],
+          "explanations": [
+            "未設定を空文字へ自動変換しません。",
+            "省略可能なプロパティです。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "type aliasは型に名前を付けます。interfaceはオブジェクトの形などを宣言します。ここでは同じ形を表せます。?付きプロパティは省略可能で、読むとundefinedの可能性があります。",
+        "code": "type Book = { id: number; title: string; note?: string };\ninterface Shelf { name: string; books: Book[] }\nconst book: Book = { id: 1, title: \"海\" };\nconsole.log(book.note ?? \"メモなし\");",
+        "reason": "noteを省略しても契約を満たします。??でundefinedの場合の表示を選びます。"
+      }
+    },
+    {
+      "id": "rf-union",
+      "slug": "union",
+      "number": "R5.3",
+      "path": "/react/unit-5/rf-union/",
+      "quiz": [
+        {
+          "question": "error枝で読むべき値は？",
+          "correct": 0,
+          "choices": [
+            "message",
+            "title"
+          ],
+          "explanations": [
+            "errorの契約に定義されています。",
+            "titleはok枝だけのプロパティです。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "unionは複数の型のいずれかです。literal typeは特定の値だけを許します。判別用プロパティを条件で調べると、TypeScriptがその枝で型を絞ります。これをnarrowingと呼びます。",
+        "code": "type Result = { kind: \"ok\"; title: string }\n | { kind: \"error\"; message: string };\nfunction label(result: Result) {\n if (result.kind === \"ok\") return result.title;\n return result.message;\n}\nconsole.log(label({ kind: \"error\", message: \"失敗\" }));",
+        "reason": "kindを比較した後は対応するプロパティを安全に読めます。単に全プロパティをoptionalにするより不可能な組合せを減らせます。"
+      }
+    },
+    {
+      "id": "rf-unknown",
+      "slug": "unknown",
+      "number": "R5.4",
+      "path": "/react/unit-5/rf-unknown/",
+      "quiz": [
+        {
+          "question": "asの効果は？",
+          "correct": 1,
+          "choices": [
+            "実行時のJSON検証",
+            "型検査器への主張"
+          ],
+          "explanations": [
+            "実行時の検証コードは生成されません。",
+            "値の正しさを開発者が引き受ける記述です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "unknownは内容が不明な値で、使う前に確認を求めます。anyは多くの検査を回避します。asは検査器への主張であり、値の変換や実行時検証をしません。typeofは実行時に基本型を調べます。",
+        "code": "const value: unknown = \"海\";\nif (typeof value === \"string\") {\n console.log(value.toUpperCase());\n}\n// value.title は型検査で拒否される",
+        "reason": "unknownを具体的な型へ絞って使っています。型アサーションを加えても、入力そのものは変わりません。"
+      }
+    },
+    {
+      "id": "rf-generics",
+      "slug": "generics",
+      "number": "R5.5",
+      "path": "/react/unit-5/rf-generics/",
+      "quiz": [
+        {
+          "question": "空配列の結果に必要な型は？",
+          "correct": 0,
+          "choices": [
+            "undefined",
+            "必ずT"
+          ],
+          "explanations": [
+            "要素が存在しない場合を表します。",
+            "型引数は要素の存在を保証しません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "genericsは型を引数のように扱い、入出力の関係を保ちます。Tは特別な型名ではなく、この関数で選ばれる型の仮名です。T[]はTの配列です。",
+        "code": "function first<T>(items: T[]): T | undefined {\n return items[0];\n}\nconst title = first([\"海\", \"山\"]);\nconsole.log(title ?? \"なし\", first<number>([]));",
+        "reason": "空配列には先頭がないため、戻り値にもundefinedを含めます。型引数は通常推論できます。"
+      }
+    },
+    {
+      "id": "rf-api-types",
+      "slug": "api-types",
+      "number": "R5.6",
+      "path": "/react/unit-5/rf-api-types/",
+      "quiz": [
+        {
+          "question": "titleが欠けた入力は？",
+          "correct": 1,
+          "choices": [
+            "空文字が補われる",
+            "例外で拒否"
+          ],
+          "explanations": [
+            "型宣言による補完処理はありません。",
+            "条件に合わない値はthrowします。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "通信相手の値は型検査の外から来ます。unknownで受け、オブジェクトか、nullでないか、必要なプロパティの型を順に確認します。以下のinはプロパティが存在するかを調べます。",
+        "code": "type Book = { id: number; title: string };\nfunction parseBook(value: unknown): Book {\n if (typeof value !== \"object\" || value === null\n  || !(\"id\" in value) || typeof value.id !== \"number\"\n  || !(\"title\" in value) || typeof value.title !== \"string\") {\n  throw new Error(\"書籍の形式が不正\");\n }\n return { id: value.id, title: value.title };\n}",
+        "reason": "検査と、受理した値からの組み立てを境界で行います。実務では長さ・整数・許可範囲等、契約に応じた検証を追加します。"
+      }
+    },
+    {
+      "id": "rf-node-npm",
+      "slug": "node-npm",
+      "number": "R6.1",
+      "path": "/react/unit-6/rf-node-npm/",
+      "quiz": [
+        {
+          "question": "静的CSRの本番JSが動く場所は？",
+          "correct": 0,
+          "choices": [
+            "ブラウザ",
+            "必ずNodeサーバー内"
+          ],
+          "explanations": [
+            "ビルド済みJSをブラウザが実行します。",
+            "ビルド道具と実行場所を混同しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Node.jsはブラウザ外でJavaScriptを動かす実行環境です。npmはパッケージの導入やscriptsの起動に使います。ViteはNode上でビルドしますが、できた静的ファイルはNodeのない配信先でも提供できます。",
+        "code": "node --version\nnpm --version\nnpm create vite@latest book-ui -- --template react-ts",
+        "reason": "開発道具の実行環境と、配信されるJavaScriptの実行環境を分けています。Vite公式のNode要件と各テンプレートのenginesに従います。"
+      }
+    },
+    {
+      "id": "rf-package-lock",
+      "slug": "package-lock",
+      "number": "R6.2",
+      "path": "/react/unit-6/rf-package-lock/",
+      "quiz": [
+        {
+          "question": "lockfileと一致する導入は？",
+          "correct": 1,
+          "choices": [
+            "lockfileを毎回削除",
+            "npm ci"
+          ],
+          "explanations": [
+            "再現性の根拠を失います。",
+            "固定された依存関係から再現します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "package.jsonは依存とコマンドを宣言します。dependenciesはアプリが使うもの、devDependenciesは開発・検査道具です。静的フロントエンドでは両方ともビルド時に必要な場合があります。lockfileは解決した版と整合性を記録します。",
+        "code": "{\n \"scripts\": {\"check\":\"tsc --noEmit\", \"build\":\"tsc --noEmit && vite build\"},\n \"dependencies\": {\"react\":\"19.3.1\", \"react-dom\":\"19.3.1\"}\n}",
+        "reason": "npm ciは既存package-lock.jsonと整合する導入を行います。依存を変更するときはnpm installでlockfileも更新してレビューします。"
+      }
+    },
+    {
+      "id": "rf-vite-hmr",
+      "slug": "vite-hmr",
+      "number": "R6.3",
+      "path": "/react/unit-6/rf-vite-hmr/",
+      "quiz": [
+        {
+          "question": "HMRは何を支援する？",
+          "correct": 0,
+          "choices": [
+            "開発中の変更反映",
+            "本番DBの同期"
+          ],
+          "explanations": [
+            "ソース変更を画面へ反映する道具です。",
+            "データ同期機能ではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "開発サーバーは編集中のコードを配信します。HMRは変更部分を更新する仕組みです。Reactの開発用更新では状態を保つ場合もありますが、コードによってリセットされます。確認したい初期状態には再読込みや明示的リセットを使います。",
+        "code": "npm ci\nnpm run dev -- --host 127.0.0.1\n# 表示されたURLを開く\n# 終了はCtrl+C",
+        "reason": "開発サーバーは編集の反映を支援する道具です。本番の安全性や配信性能を確認するには別にbuildが必要です。"
+      }
+    },
+    {
+      "id": "rf-tsconfig",
+      "slug": "tsconfig",
+      "number": "R6.4",
+      "path": "/react/unit-6/rf-tsconfig/",
+      "quiz": [
+        {
+          "question": "この構成で型検査を行う道具は？",
+          "correct": 1,
+          "choices": [
+            "HMRだけ",
+            "tsc"
+          ],
+          "explanations": [
+            "更新機能は型検査を代替しません。",
+            "TypeScriptコンパイラーが検査します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Viteのコード変換とTypeScriptの型検査は別工程です。strictは厳しい検査群、noEmitは出力せず検査、jsxはJSX変換の方式、moduleResolutionはimport解決を指定します。サンプルでは型検査をbuildより先に実行します。",
+        "code": "{ \"compilerOptions\": {\n \"strict\": true, \"noEmit\": true,\n \"jsx\": \"react-jsx\",\n \"module\": \"ESNext\", \"moduleResolution\": \"Bundler\"\n} }",
+        "reason": "画面へ配信できることと、宣言した型に合うことは別です。型検査、lint、テストは異なる観点を受け持ちます。"
+      }
+    },
+    {
+      "id": "rf-build-env",
+      "slug": "build-env",
+      "number": "R6.5",
+      "path": "/react/unit-6/rf-build-env/",
+      "quiz": [
+        {
+          "question": "VITE_に入れてよいものは？",
+          "correct": 0,
+          "choices": [
+            "公開APIの接続先",
+            "DBの秘密パスワード"
+          ],
+          "explanations": [
+            "利用者に見えてもよい設定です。",
+            "配信JSから読まれる可能性があります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "bundleはimport関係を解決して配信可能なJS等をまとめたものです。画像等のアセットはimportやpublicから扱います。VITE_付き環境変数はフロントのコードへ埋め込まれ得る公開設定です。秘密鍵やDBパスワードは置きません。",
+        "code": "const apiBase = import.meta.env.VITE_API_BASE ?? \"/api\";\nconsole.log(apiBase);\n// 公開URL等だけを設定する",
+        "reason": "Viteはビルド時に値を置き換えます。開発プロキシは後のREST講義で設定します。"
+      }
+    },
+    {
+      "id": "rf-react-root",
+      "slug": "react-root",
+      "number": "R7.1",
+      "path": "/react/unit-7/rf-react-root/",
+      "quiz": [
+        {
+          "question": "root要素がないときのこのコードは？",
+          "correct": 0,
+          "choices": [
+            "明示的な例外になる",
+            "自動でrootを追加する"
+          ],
+          "explanations": [
+            "nullを検査してthrowしています。",
+            "要素を作る処理はありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Reactは状態からUIを宣言するライブラリです。コンポーネントは表示の部品を計算します。React DOMのrootへ描画を依頼するとReactが必要なDOM更新を行います。サイト全体の移行は必要なく一部の領域にも使えます。",
+        "code": "import { createRoot } from \"react-dom/client\";\nconst node = document.getElementById(\"root\");\nif (!node) throw new Error(\"rootがありません\");\ncreateRoot(node).render(<p>書籍ノート</p>);",
+        "reason": "TSXはTypeScriptにJSX記法を加えたファイルです。createRootはクライアントでReactの表示領域を作ります。既存SSRを引き継ぐhydrateRootとは目的が異なります。"
+      }
+    },
+    {
+      "id": "rf-jsx",
+      "slug": "jsx",
+      "number": "R7.2",
+      "path": "/react/unit-7/rf-jsx/",
+      "quiz": [
+        {
+          "question": "文字列の値を本文へ埋め込む記法は？",
+          "correct": 1,
+          "choices": [
+            "\"title\"",
+            "{title}"
+          ],
+          "explanations": [
+            "そのまま文字を表示します。",
+            "波括弧内の式を評価します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "JSXはUIを記述するJavaScriptの構文拡張です。{ }で式を埋め込みます。通常はclassNameでCSSクラスを指定し、要素を閉じます。ここでconst titleはコンポーネント外の値です。",
+        "code": "const title = \"海\";\nexport default function Title() {\n return <p className=\"book\">書名：{title}</p>;\n}",
+        "reason": "titleという文字ではなく式の評価結果が入ります。文字列は通常テキストとして扱われます。任意のHTMLを注入するAPIを安易に使いません。"
+      }
+    },
+    {
+      "id": "rf-component",
+      "slug": "component",
+      "number": "R7.3",
+      "path": "/react/unit-7/rf-component/",
+      "quiz": [
+        {
+          "question": "独自部品の名前の先頭は？",
+          "correct": 0,
+          "choices": [
+            "大文字",
+            "必ず小文字"
+          ],
+          "explanations": [
+            "JSXが独自部品として識別します。",
+            "小文字はDOM要素として扱われます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "関数コンポーネントはUIを返す関数です。名前を大文字から始めるとJSX内で部品として使えます。小文字はHTMLの要素として扱われます。表示を小さな責務へ分け、直接関数呼出しで描画しません。",
+        "code": "function Header() { return <h2>書籍ノート</h2>; }\nexport default function App() {\n return <section><Header /><p>一覧</p></section>;\n}",
+        "reason": "Appの中でHeaderを部品として配置しています。関数は表示の計算を担当し、render中に保存や通信を開始しません。"
+      }
+    },
+    {
+      "id": "rf-props",
+      "slug": "props",
+      "number": "R7.4",
+      "path": "/react/unit-7/rf-props/",
+      "quiz": [
+        {
+          "question": "Propsの流れは？",
+          "correct": 1,
+          "choices": [
+            "自動的な双方向共有",
+            "親から子"
+          ],
+          "explanations": [
+            "変更通知は別に設計します。",
+            "入力として親から渡されます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Propsは親が子へ渡す入力です。子は渡された値を読み、変更したい場合は後で学ぶイベントで親へ依頼します。分割代入とオブジェクト型を使うと、必要な入力を明示できます。",
+        "code": "type Props = { title: string };\nfunction BookTitle({ title }: Props) {\n return <p>{title}</p>;\n}\nexport default function App() { return <BookTitle title=\"海\" />; }",
+        "reason": "親のJSX属性からPropsのtitleへ渡り、その値で表示を計算します。Propsはそのrenderのスナップショットです。"
+      }
+    },
+    {
+      "id": "rf-conditional",
+      "slug": "conditional",
+      "number": "R7.5",
+      "path": "/react/unit-7/rf-conditional/",
+      "quiz": [
+        {
+          "question": "0の余計な表示を避ける条件は？",
+          "correct": 0,
+          "choices": [
+            "count > 0 &&",
+            "count &&"
+          ],
+          "explanations": [
+            "boolean比較で判定します。",
+            "0自体が表示結果になり得ます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "JSXの中でもJavaScriptの式を使います。条件 ? A : Bは条件に応じた値を返します。nullは何も表示しません。&&の左に数値0を置くと結果の0が表示され得るので、booleanへ明示的に比較します。",
+        "code": "export default function Stock({ count }: {count:number}) {\n return <section>\n  {count > 0 ? <p>在庫あり</p> : <p>在庫なし</p>}\n  {count > 0 && <button>購入</button>}\n </section>;\n}",
+        "reason": "count > 0はbooleanなので、falseは表示されません。count &&ではcountが0のとき0が式の結果になります。"
+      }
+    },
+    {
+      "id": "rf-list-key",
+      "slug": "list-key",
+      "number": "R7.6",
+      "path": "/react/unit-7/rf-list-key/",
+      "quiz": [
+        {
+          "question": "並べ替え可能な書籍一覧に適したkeyは？",
+          "correct": 1,
+          "choices": [
+            "毎回生成する乱数",
+            "安定した書籍ID"
+          ],
+          "explanations": [
+            "毎回違う要素として扱われ得ます。",
+            "データの同一性を保ちます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "mapで配列をJSXの配列へ変換できます。keyは同じ親の兄弟間で項目を識別する手掛かりです。データの安定したIDを使います。keyは通常のPropsとして子へ渡りません。必要ならidも別に渡します。",
+        "code": "const books = [{id:1,title:\"海\"}, {id:2,title:\"山\"}];\nexport default function List() {\n return <ul>{books.map(book =>\n  <li key={book.id}>{book.title}</li>\n )}</ul>;\n}",
+        "reason": "並べ替え後もデータのIDと対応できます。stateを含む行の保持・リセットは後で実Reactラボで調べます。"
+      }
+    },
+    {
+      "id": "rf-handlers",
+      "slug": "handlers",
+      "number": "R8.1",
+      "path": "/react/unit-8/rf-handlers/",
+      "quiz": [
+        {
+          "question": "渡すべきものは？",
+          "correct": 0,
+          "choices": [
+            "関数値",
+            "保存処理を即実行した戻り値"
+          ],
+          "explanations": [
+            "Reactがクリック時に呼びます。",
+            "renderのたびに実行する原因です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "onClickにはクリック時に呼ぶ関数を渡します。save()はその場での関数呼出しです。イベントハンドラは操作の結果として動きます。renderは同じ入力から同じ表示を計算することに集中させます。",
+        "code": "export default function Button() {\n function handleClick() { console.log(\"追加\"); }\n return <button onClick={handleClick}>追加</button>;\n}",
+        "reason": "handleClickという関数値を渡し、Reactがイベント時に呼びます。"
+      }
+    },
+    {
+      "id": "rf-use-state",
+      "slug": "use-state",
+      "number": "R8.2",
+      "path": "/react/unit-8/rf-use-state/",
+      "quiz": [
+        {
+          "question": "Reactへ表示更新を依頼するのは？",
+          "correct": 1,
+          "choices": [
+            "ローカル変数への代入だけ",
+            "setCount"
+          ],
+          "explanations": [
+            "Reactに更新を通知していません。",
+            "stateの更新関数を呼びます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "stateはReactがrender間で保持するコンポーネントの記憶です。useStateは現在値と更新関数を返します。ローカル変数への代入だけではReactへ更新を依頼せず、次のrenderで作り直されます。通常のHooksはコンポーネントのトップレベルで呼びます。",
+        "code": "import { useState } from \"react\";\nexport default function Counter() {\n const [count, setCount] = useState(0);\n return <button onClick={() => setCount(count + 1)}>{count}</button>;\n}",
+        "reason": "更新関数が次のrenderを要求し、そのrenderで新しいcountを読みます。現在実行中の変数へ代入する処理ではありません。"
+      }
+    },
+    {
+      "id": "rf-snapshot",
+      "slug": "snapshot",
+      "number": "R8.3",
+      "path": "/react/unit-8/rf-snapshot/",
+      "quiz": [
+        {
+          "question": "このハンドラのConsoleは？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "1"
+          ],
+          "explanations": [
+            "現在のrenderの値を読んでいます。",
+            "次のrenderの値を今の変数へ代入しません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "renderとはコンポーネントを呼んで次のUIを計算することです。各renderのstateは固定のスナップショットです。更新関数を呼んでも、今のハンドラ内のcount変数は変わりません。DOMの反映は別のcommit段階で行われます。",
+        "code": "// count=0のrenderで作られたハンドラ\nfunction handleClick() {\n setCount(count + 1);\n console.log(count);\n}",
+        "reason": "count+1はそのrenderの0を使って計算されます。次のrenderには1が渡ります。再レンダリングしてもDOMが必ず全面変更されるわけではありません。"
+      }
+    },
+    {
+      "id": "rf-queue",
+      "slug": "queue",
+      "number": "R8.4",
+      "path": "/react/unit-8/rf-queue/",
+      "quiz": [
+        {
+          "question": "更新関数三回の初期0からの結果は？",
+          "correct": 1,
+          "choices": [
+            "1",
+            "3"
+          ],
+          "explanations": [
+            "同じ値の置換三回と混同しています。",
+            "前のキュー結果を順に使います。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "同じハンドラのcountは変わりません。setCount(count+1)を三回呼ぶと、この例では同じ値への置換が並びます。setCount(n => n+1)はキューの直前の値から計算する更新関数です。Reactは更新をまとめて処理できますが、利用者の別々のクリックを一つとして扱う説明にはしません。",
+        "code": "// 初期count=0\nsetCount(count + 1);\nsetCount(count + 1);\nsetCount(count + 1);\n// 比較：setCount(n => n + 1)を三回",
+        "reason": "置換は全て0+1、更新関数は0→1→2→3と前の結果を使います。更新関数は純粋にし、副作用を入れません。"
+      }
+    },
+    {
+      "id": "rf-immutable-state",
+      "slug": "immutable-state",
+      "number": "R8.5",
+      "path": "/react/unit-8/rf-immutable-state/",
+      "quiz": [
+        {
+          "question": "変更行のオブジェクトも作り直す理由は？",
+          "correct": 0,
+          "choices": [
+            "過去と共有した値を壊さないため",
+            "配列は必ず深くコピーされるため"
+          ],
+          "explanations": [
+            "必要な階層を独立させます。",
+            "スプレッドは浅いコピーです。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "state内のオブジェクトは読み取り専用として扱います。Reactは同じ値かをObject.is等で比較して更新を省略する場合があります。新しい配列やオブジェクトを作ることで、変更を表現し過去のスナップショットも守ります。",
+        "code": "// booksはBook[]のstate\nsetBooks(previous => [...previous, { id: 3, title: \"川\" }]);\n// 書名変更\nsetBooks(previous => previous.map(book =>\n book.id === 1 ? { ...book, title: \"森\" } : book\n));",
+        "reason": "変える階層を新しく作ります。浅いコピー後に入れ子を直接変更すると、過去の参照を壊すことがあります。"
+      }
+    },
+    {
+      "id": "rf-lift-state",
+      "slug": "lift-state",
+      "number": "R8.6",
+      "path": "/react/unit-8/rf-lift-state/",
+      "quiz": [
+        {
+          "question": "この例の状態の根拠は？",
+          "correct": 1,
+          "choices": [
+            "子の独立したコピー",
+            "親のquery"
+          ],
+          "explanations": [
+            "子にuseStateを置いていません。",
+            "値をPropsで渡し、変更を親へ通知しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "同じ情報を共有する部品の最も近い共通の親へstateを置きます。値はPropsで下へ、変更要求は関数Propsで上へ伝えます。二重にコピーしたstateを同期するより、根拠を一つにします。",
+        "code": "import { useState } from \"react\";\nfunction Input({value,onChange}:{value:string;onChange:(s:string)=>void}) {\n return <input aria-label=\"検索\" value={value} onChange={e=>onChange(e.target.value)} />;\n}\nexport default function Search() {\n const [query,setQuery]=useState(\"\");\n return <><Input value={query} onChange={setQuery}/><p>{query}</p></>;\n}",
+        "reason": "親のqueryが唯一の状態です。子は入力イベントの値を親へ渡します。eはイベント引数、targetは操作された要素です。"
+      }
+    },
+    {
+      "id": "rf-identity",
+      "slug": "identity",
+      "number": "R8.7",
+      "path": "/react/unit-8/rf-identity/",
+      "quiz": [
+        {
+          "question": "key変更でEditorのstateは？",
+          "correct": 0,
+          "choices": [
+            "リセットされる",
+            "必ず保持される"
+          ],
+          "explanations": [
+            "別の同一性として扱います。",
+            "同じ型だけでは保持条件を満たしません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Reactはツリー内の位置、コンポーネントの型、keyなどで同一性を判断します。同じ場所の同じ型・keyなら状態を保てます。keyを変えると別のものとして作り直すため、入力を意図的にリセットする用途にも使えます。",
+        "code": "// Editorは内部にuseStateで入力を保持する部品\n<Editor key={selectedBookId} />\n// selectedBookId: 1 → 2",
+        "reason": "keyは一覧専用ではなく兄弟間の識別にも使えます。見た目や関数名だけでは保持条件を決められません。"
+      }
+    },
+    {
+      "id": "rf-effect",
+      "slug": "effect",
+      "number": "R9.1",
+      "path": "/react/unit-9/rf-effect/",
+      "quiz": [
+        {
+          "question": "絞り込み結果がPropsだけから求まるなら？",
+          "correct": 0,
+          "choices": [
+            "render中に計算する",
+            "必ずEffectで別stateへ保存"
+          ],
+          "explanations": [
+            "導出値を重複管理しません。",
+            "同期対象の外部システムがありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "EffectはブラウザAPI、接続、外部ウィジェット等とReactを同期する場所です。render中は表示を計算し、利用者の操作はハンドラで扱います。Propsやstateから計算できる値を別stateへ写すEffectは通常不要です。",
+        "code": "import { useEffect } from \"react\";\nexport default function TitleSync({title}:{title:string}) {\n useEffect(() => { document.title = title; }, [title]);\n return <p>{title}</p>;\n}",
+        "reason": "document.titleはReact外のブラウザ状態です。依存のtitleが変わると同期をやり直します。フィルター済み一覧はrenderでfilterして計算できます。"
+      }
+    },
+    {
+      "id": "rf-dependencies",
+      "slug": "dependencies",
+      "number": "R9.2",
+      "path": "/react/unit-9/rf-dependencies/",
+      "quiz": [
+        {
+          "question": "依存変更時の順序は？",
+          "correct": 1,
+          "choices": [
+            "setupだけ追加",
+            "古いcleanup→新しいsetup"
+          ],
+          "explanations": [
+            "古い処理を残すと重複します。",
+            "前の同期を終了してから次を始めます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Effectが読むリアクティブな値は依存に含めます。依存を省略して黙らせると古い値を参照する原因になります。返したcleanupは次の同期の前とアンマウント時に呼ばれます。依存はObject.isで比較されます。",
+        "code": "import { useEffect } from \"react\";\nexport default function Timer({name}:{name:string}) {\n useEffect(() => {\n  const id = setInterval(() => console.log(name), 1000);\n  return () => clearInterval(id);\n }, [name]);\n return <p>{name}</p>;\n}",
+        "reason": "cleanupはそのsetupで作ったidを閉じ込めています。オブジェクトや関数を毎render新しく作ると依存が変わる場合があります。"
+      }
+    },
+    {
+      "id": "rf-strict-mode",
+      "slug": "strict-mode",
+      "number": "R9.3",
+      "path": "/react/unit-9/rf-strict-mode/",
+      "quiz": [
+        {
+          "question": "重複接続が見つかったら優先する修正は？",
+          "correct": 0,
+          "choices": [
+            "対応するcleanupを設計する",
+            "全Effectを一回だけに隠す"
+          ],
+          "explanations": [
+            "繰返し同期に耐える必要があります。",
+            "再マウント時の漏れが残ります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "ルートにStrict Modeを置いた開発環境では、Effectの追加setup/cleanupで後始末を確認します。純粋であるべき関数も追加で呼び、問題を発見しやすくします。正確な回数は配置や環境に依存するため、二回という数だけで原因を断定しません。",
+        "code": "import { StrictMode } from \"react\";\n// rootはcreateRootの結果\nroot.render(<StrictMode><App /></StrictMode>);",
+        "reason": "再マウントに耐えるcleanupを設計するための検査です。データ登録はEffectへ置かず操作イベント等に対応させます。"
+      }
+    },
+    {
+      "id": "rf-ref",
+      "slug": "ref",
+      "number": "R9.4",
+      "path": "/react/unit-9/rf-ref/",
+      "quiz": [
+        {
+          "question": "ref.current変更はrenderを要求する？",
+          "correct": 1,
+          "choices": [
+            "必ず要求する",
+            "要求しない"
+          ],
+          "explanations": [
+            "useStateとは役割が異なります。",
+            "更新通知の機能はありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "useRefはrender間で同じrefオブジェクトを保持します。currentを書き換えてもrenderを要求しません。DOMのフォーカス等に使えます。画面に表示するデータはstate、タイマーIDなど表示を直接決めない値はrefが候補です。",
+        "code": "import { useRef } from \"react\";\nexport default function Focus() {\n const input = useRef<HTMLInputElement>(null);\n return <><input ref={input} aria-label=\"書名\"/>\n <button onClick={() => input.current?.focus()}>入力へ</button></>;\n}",
+        "reason": "DOMへの参照はcommit後に設定されます。イベントから使用し、render中の読み書きに表示計算を依存させません。"
+      }
+    },
+    {
+      "id": "rf-reducer",
+      "slug": "reducer",
+      "number": "R9.5",
+      "path": "/react/unit-9/rf-reducer/",
+      "quiz": [
+        {
+          "question": "reducerが担当するのは？",
+          "correct": 0,
+          "choices": [
+            "次の状態の計算",
+            "サーバーへの保存そのもの"
+          ],
+          "explanations": [
+            "入力から次状態を純粋に求めます。",
+            "副作用は計算の外に分けます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Reducerは現在の状態とactionから次状態を返す関数です。useReducerは状態とdispatchを返します。actionは何が起きたかを表します。サーバー通信や乱数等の副作用はreducerの外へ置きます。",
+        "code": "import { useReducer } from \"react\";\ntype Action = { type: \"add\" } | { type: \"reset\" };\nfunction reducer(count:number, action:Action) {\n return action.type === \"add\" ? count + 1 : 0;\n}\nexport default function Counter() {\n const [count, dispatch] = useReducer(reducer, 0);\n return <button onClick={()=>dispatch({type:\"add\"})}>{count}</button>;\n}",
+        "reason": "更新規則を独立した関数としてテストできます。単純な状態にはuseStateの方が読みやすい場合もあります。"
+      }
+    },
+    {
+      "id": "rf-context",
+      "slug": "context",
+      "number": "R9.6",
+      "path": "/react/unit-9/rf-context/",
+      "quiz": [
+        {
+          "question": "Custom Hookで共有するものは？",
+          "correct": 1,
+          "choices": [
+            "常に同一のstate実体",
+            "状態を扱うロジック"
+          ],
+          "explanations": [
+            "共有する置き場所を別に決める必要があります。",
+            "各呼出しは独立した状態を持ち得ます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Contextは深い子孫へ値を配布する仕組みです。Custom Hookはuseで始まる関数で状態や同期のロジックを再利用します。独立に呼び出したHookのstateは通常独立です。共有するには親やProvider等に状態を置きます。",
+        "code": "import { useState } from \"react\";\nexport function useCount() {\n const [count, setCount] = useState(0);\n return { count, add: () => setCount(n => n + 1) };\n}\n// 二つの部品が呼ぶと、それぞれ別のcount",
+        "reason": "Hookは処理の再利用であり、グローバルな一つの状態の作成ではありません。Contextの値が変わると読む子も更新対象になります。"
+      }
+    },
+    {
+      "id": "rf-server-state",
+      "slug": "server-state",
+      "number": "R9.7",
+      "path": "/react/unit-9/rf-server-state/",
+      "quiz": [
+        {
+          "question": "abortで保証できないものは？",
+          "correct": 0,
+          "choices": [
+            "サーバー処理の取消",
+            "ブラウザ側の取得中断要求"
+          ],
+          "explanations": [
+            "処理が既に完了している可能性があります。",
+            "AbortControllerが指定された取得へ中断を要求します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "入力中の文字はUIのローカル状態、保存済み一覧はサーバー由来の状態です。応答順は開始順と一致しません。Effectのcleanupで古い結果の反映を無効にし、AbortControllerで不要な取得を中断できます。中断はサーバーの処理取消を保証しません。",
+        "code": "useEffect(() => {\n const controller = new AbortController();\n let ignore = false;\n fetch(`/api/books?q=${encodeURIComponent(query)}`, {signal:controller.signal})\n  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })\n  .then(value => { if (!ignore) setData(value); })\n  .catch(error => { if (!ignore) setError(String(error)); });\n return () => { ignore = true; controller.abort(); };\n}, [query]);",
+        "reason": "cleanupは古いクロージャーのignoreを変更します。競合模型で最新要求だけを採用する考えを観察できます。共有キャッシュが必要ならTanStack Query等を検討しますが、依存・再試行・鮮度の学習コストがあります。"
+      }
+    },
+    {
+      "id": "rf-forms",
+      "slug": "forms",
+      "number": "R10.1",
+      "path": "/react/unit-10/rf-forms/",
+      "quiz": [
+        {
+          "question": "controlled入力の値の根拠は？",
+          "correct": 0,
+          "choices": [
+            "Reactのstate等",
+            "defaultValueだけ"
+          ],
+          "explanations": [
+            "valueを毎render渡しています。",
+            "defaultValueは初期値です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "controlled入力はvalueとonChangeをstateへ結びます。uncontrolled入力はDOM側で値を保持し、defaultValueで初期値を与える等の方法です。途中でundefinedから文字列へ変えると方式が変わるため、文字列stateは空文字から始めます。",
+        "code": "import { useState } from \"react\";\nexport default function BookForm() {\n const [title, setTitle] = useState(\"\");\n return <label>書名<input value={title}\n  onChange={e=>setTitle(e.target.value)}/></label>;\n}",
+        "reason": "Reactがvalueを表示へ反映し、入力イベントで次のstateを依頼する循環です。defaultValueは以後の値を制御しません。"
+      }
+    },
+    {
+      "id": "rf-validation",
+      "slug": "validation",
+      "number": "R10.2",
+      "path": "/react/unit-10/rf-validation/",
+      "quiz": [
+        {
+          "question": "安全性のため必須の検証は？",
+          "correct": 1,
+          "choices": [
+            "画面だけでよい",
+            "サーバー側でも行う"
+          ],
+          "explanations": [
+            "利用者が回避可能です。",
+            "APIへ直接送信できるためです。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "クライアント側の検証は早く間違いを伝えます。サーバー側は改変された要求にも対応して検証します。送信中・成功・失敗を分け、再試行可能なエラーは入力を残します。formのsubmitではpreventDefaultで通常の文書送信を止められます。",
+        "code": "export function validateTitle(title: string) {\n if (title.trim().length === 0) return \"書名を入力してください\";\n if (title.trim().length > 80) return \"80文字以内です\";\n return null;\n}",
+        "reason": "ブラウザ検証を迂回した要求もサーバーへ送れます。UIの送信ボタン無効化は操作支援で、サーバー側の二重処理防止とは別です。"
+      }
+    },
+    {
+      "id": "rf-search-list",
+      "slug": "search-list",
+      "number": "R10.3",
+      "path": "/react/unit-10/rf-search-list/",
+      "quiz": [
+        {
+          "question": "成功0件の分類は？",
+          "correct": 0,
+          "choices": [
+            "readyで空配列",
+            "必ずerror"
+          ],
+          "explanations": [
+            "結果が空でも成功は成立します。",
+            "不在と通信失敗は別です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "データが未取得、読込中、成功0件、成功あり、失敗は違う状態です。unionで排他的に表すと表示漏れを減らせます。ローカル一覧の絞り込みは既存配列からfilterで導出します。",
+        "code": "type LoadState<T> =\n | {kind:\"loading\"}\n | {kind:\"error\"; message:string}\n | {kind:\"ready\"; data:T};\nconst state: LoadState<string[]> = {kind:\"ready\",data:[]};\nconsole.log(state.kind, state.data.length);",
+        "reason": "0件も正常な成功です。条件の組合せが矛盾する複数booleanより、状態遷移を読みやすくできます。"
+      }
+    },
+    {
+      "id": "rf-routing",
+      "slug": "routing",
+      "number": "R10.4",
+      "path": "/react/unit-10/rf-routing/",
+      "quiz": [
+        {
+          "question": "URL直接アクセスの確認が必要な理由は？",
+          "correct": 1,
+          "choices": [
+            "Reactが必ず自動配信するため",
+            "配信サーバーへ文書要求が行くため"
+          ],
+          "explanations": [
+            "ルーターは配信サーバーを設定しません。",
+            "クライアント内の遷移とは入口が違います。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "ルーティングはURLと表示を対応付けます。リンクにはaを使い、共有レイアウトへナビゲーションを置きます。単一画面ならルーター不要です。履歴・戻る・深いURLが必要ならReact Router等を選び、配信側のfallbackも設計します。",
+        "code": "/books       → 共通レイアウト + 一覧\n/books/1     → 共通レイアウト + 詳細\n存在しないID → データの不在を表示\n未知のURL    → 画面の不在を表示",
+        "reason": "SPA内の遷移とサーバーへの直接アクセスは別です。React Routerのdeclarative構成ではBrowserRouter/Routes/Route等を導入できますが、ここではライブラリを必須にしません。"
+      }
+    },
+    {
+      "id": "rf-accessibility",
+      "slug": "accessibility",
+      "number": "R10.5",
+      "path": "/react/unit-10/rf-accessibility/",
+      "quiz": [
+        {
+          "question": "表示性能の改善前に必要なのは？",
+          "correct": 0,
+          "choices": [
+            "待ち時間等を測定する",
+            "全てmemoにする"
+          ],
+          "explanations": [
+            "問題の場所と影響を確認します。",
+            "比較や依存管理のコストもあります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "入力にlabel、操作にbutton、遷移にaを使い、フォーカスが見えるようにします。CSSは小さな責務のクラスへ分け、狭い幅でも内容が欠けないようにします。再render回数だけで遅さを決めず、操作の待ち時間とProfiler等で測定します。",
+        "code": ".book-form { display: grid; gap: 0.75rem; }\n.book-form input { min-width: 0; max-width: 100%; }\nbutton:focus-visible, input:focus-visible {\n outline: 3px solid #176b73; outline-offset: 3px;\n}",
+        "reason": "意味を持つHTMLとCSSを組み合わせます。memo/useMemo等の最適化は依存や比較のコストも増やすため、測定した問題に対して検討します。"
+      }
+    },
+    {
+      "id": "rf-spring-boundary",
+      "slug": "spring-boundary",
+      "number": "R11.1",
+      "path": "/react/unit-11/rf-spring-boundary/",
+      "quiz": [
+        {
+          "question": "JSONを返す役割は？",
+          "correct": 0,
+          "choices": [
+            "RestController等の応答本文処理",
+            "必ずThymeleaf"
+          ],
+          "explanations": [
+            "戻り値を本文へ変換します。",
+            "テンプレート生成とは異なる役割です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Spring BootはJavaでサーバーアプリを作る土台です。Spring MVCの@Controllerはテンプレートの名前を返してHTMLを生成する構成に使えます。@RestControllerは戻り値を応答本文へ変換します。ReactはJSONを受けて表示し、業務規則・権限・保存はサーバーが担当します。",
+        "code": "@RestController\n@RequestMapping(\"/api/books\")\nclass BookController {\n record Book(long id, String title) {}\n @GetMapping\n List<Book> list() { return List.of(new Book(1, \"海\")); }\n}",
+        "reason": "@はJavaのアノテーションで、処理の役割やURL対応を宣言します。recordはデータをまとめる型、Listは一覧、longは整数、newは値の生成です。Javaを学び込まず応答の契約を読めます。"
+      }
+    },
+    {
+      "id": "rf-dto-contract",
+      "slug": "dto-contract",
+      "number": "R11.2",
+      "path": "/react/unit-11/rf-dto-contract/",
+      "quiz": [
+        {
+          "question": "作成時にidを確定する担当は？",
+          "correct": 1,
+          "choices": [
+            "必ず入力欄",
+            "この契約ではサーバー"
+          ],
+          "explanations": [
+            "この要求にはidを含めません。",
+            "採番の責務を契約に定義しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "DTOは境界で渡すデータの形です。要求と応答の項目、型、必須性、制約を決めます。Entityは保存の都合を持つため、不要な項目や関連を公開しないDTOへ変換する構成が候補です。TypeScriptの型だけでサーバーの入力検証を代替しません。",
+        "code": "{ \"id\": 1, \"title\": \"海\" }\n// 応答: idは正の整数、titleは文字列\n// 作成要求: {\"title\":\"海\"}\n// titleはtrim後1〜80文字。idはサーバーが採番。",
+        "reason": "JSONにコメント構文はありません。契約を文章と実行時検証にも反映し、未知の値は境界で確認します。"
+      }
+    },
+    {
+      "id": "rf-get-status",
+      "slug": "get-status",
+      "number": "R11.3",
+      "path": "/react/unit-11/rf-get-status/",
+      "quiz": [
+        {
+          "question": "500を0件として表示すると？",
+          "correct": 0,
+          "choices": [
+            "障害が隠れる",
+            "正しい成功表示になる"
+          ],
+          "explanations": [
+            "利用者が空データと誤認します。",
+            "失敗と成功0件は別状態です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "200は成功、201は作成、204は本文なし、400は要求の不正、404は対象不在、401は認証が必要等、403は禁止、500はサーバー内の失敗を表します。APIの設計により使い分け、本文のエラー契約も確認します。",
+        "code": "export async function getBooks() {\n const response = await fetch(\"/api/books\");\n if (!response.ok) throw new Error(`HTTP ${response.status}`);\n const value: unknown = await response.json();\n return value; // 呼出境界でBook[]を検証する\n}",
+        "reason": "fetchの通信失敗と、到着したHTTPエラーを分離しています。内部の例外詳細や個人情報をそのまま利用者へ出しません。"
+      }
+    },
+    {
+      "id": "rf-crud",
+      "slug": "crud",
+      "number": "R11.4",
+      "path": "/react/unit-11/rf-crud/",
+      "quiz": [
+        {
+          "question": "204の本文にjson()を呼ぶ必要は？",
+          "correct": 1,
+          "choices": [
+            "必ずある",
+            "ない"
+          ],
+          "explanations": [
+            "空本文の解析は失敗します。",
+            "本文なしの契約です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "POSTで作成、PUTで対象の表現の置換、DELETEで削除する契約を例にします。更新の意味はAPIと合わせます。204には本文がないためjson()を呼びません。入力エラーは項目とメッセージ等、決めた形で返します。",
+        "code": "export async function removeBook(id:number) {\n const response = await fetch(`/api/books/${id}`, {method:\"DELETE\"});\n if (!response.ok) throw new Error(`HTTP ${response.status}`);\n if (response.status === 204) return;\n throw new Error(\"契約外の削除応答\");\n}",
+        "reason": "POST/PUTのJSON送信にはContent-Type: application/jsonとJSON.stringifyを使います。サーバーも長さ等を検証し、状態に合う応答を返します。"
+      }
+    },
+    {
+      "id": "rf-pagination",
+      "slug": "pagination",
+      "number": "R11.5",
+      "path": "/react/unit-11/rf-pagination/",
+      "quiz": [
+        {
+          "question": "sort項目の許可検証は？",
+          "correct": 0,
+          "choices": [
+            "サーバーでも必要",
+            "UIの選択肢だけで十分"
+          ],
+          "explanations": [
+            "直接要求が送れるためです。",
+            "画面の選択肢は境界の検証ではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "大量のデータを全件配信せず、範囲と検索条件を要求します。pageの起点、sizeの上限、許可するsort項目を契約にします。並び順が同じ値の場合のID等の副キーも決めます。更新中のデータではoffset方式で重複・欠落が起こり得ます。",
+        "code": "const params = new URLSearchParams({\n q: \"海\", page: \"0\", size: \"20\", sort: \"title,id\"\n});\nconsole.log(`/api/books?${params}`);",
+        "reason": "URLSearchParamsで手作業の文字連結を避けます。サーバーはsize上限とsort許可リストを検証し、不正な項目をDBクエリーへ流しません。"
+      }
+    },
+    {
+      "id": "rf-proxy",
+      "slug": "proxy",
+      "number": "R11.6",
+      "path": "/react/unit-11/rf-proxy/",
+      "quiz": [
+        {
+          "question": "server.proxyが動く範囲は？",
+          "correct": 1,
+          "choices": [
+            "配信された全ブラウザ",
+            "この設定ではVite開発サーバー"
+          ],
+          "explanations": [
+            "bundleにHTTPプロキシは同梱されません。",
+            "開発用サーバー機能です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "オリジンはscheme・host・portの組です。Viteのserver.proxyは開発サーバーが特定のパスを別サーバーへ中継します。ブラウザから見た宛先を同一にできますが、本番bundleへプロキシサーバーが入るわけではありません。",
+        "code": "import { defineConfig } from \"vite\";\nexport default defineConfig({\n server: { host:\"127.0.0.1\", proxy:{\n  \"/api\": \"http://127.0.0.1:8080\"\n }}\n});",
+        "reason": "ブラウザが直接8080へ送る構成と、中継を経る構成は通信経路が異なります。NetworkのRequest URLとサーバーのアクセスログを両方見ます。"
+      }
+    },
+    {
+      "id": "rf-optimistic",
+      "slug": "optimistic",
+      "number": "R11.7",
+      "path": "/react/unit-11/rf-optimistic/",
+      "quiz": [
+        {
+          "question": "通信タイムアウトで確定できることは？",
+          "correct": 0,
+          "choices": [
+            "登録結果が不明な場合がある",
+            "必ず未登録"
+          ],
+          "explanations": [
+            "サーバー完了後に応答だけ失われることもあります。",
+            "通信結果だけでは保存結果を断定できません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "楽観的更新は成功を想定して先にUIへ反映します。失敗時の取り消し、再取得、競合中の他の更新を設計します。初学者の最小サンプルは成功応答後に一覧を再取得する保守的な方式にします。ボタン無効化とサーバーの冪等性は別の対策です。",
+        "code": "待機 → 送信中（連打を抑止）\n成功 → サーバーの確定IDで一覧を再取得\n失敗 → 入力を保持して理由を表示\n結果不明 → 再送前に照合する",
+        "reason": "通信失敗は未登録の証拠とは限りません。実務では冪等キー等の契約をサーバーと相談します。サンプルは二重登録を完全に防ぐ実装ではありません。"
+      }
+    },
+    {
+      "id": "rf-cors",
+      "slug": "cors",
+      "number": "R12.1",
+      "path": "/react/unit-12/rf-cors/",
+      "quiz": [
+        {
+          "question": "CORSの主な役割は？",
+          "correct": 0,
+          "choices": [
+            "ブラウザへの応答公開の制御",
+            "利用者の本人確認"
+          ],
+          "explanations": [
+            "異なるオリジンの読み取り条件です。",
+            "本人確認は認証の担当です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "CORSは別オリジンの応答をブラウザのスクリプトへ公開する条件です。JSONのPOST等ではOPTIONSプリフライトでメソッドやヘッダーを確認します。単純な要求は送信されてから応答の読み取りが拒否される場合もあります。CORSは認証やCSRF対策の代替ではありません。",
+        "code": "OPTIONS /api/books\nOrigin: https://ui.example\nAccess-Control-Request-Method: POST\nAccess-Control-Request-Headers: content-type\n\n# 応答で許可origin・method・headersを確認",
+        "reason": "ブラウザの同一オリジン制約を緩和する仕組みです。curl等に同じブラウザ制約はありません。資格情報付きではワイルドカードoriginを使えません。"
+      }
+    },
+    {
+      "id": "rf-cookies",
+      "slug": "cookies",
+      "number": "R12.2",
+      "path": "/react/unit-12/rf-cookies/",
+      "quiz": [
+        {
+          "question": "HttpOnly Cookieは？",
+          "correct": 1,
+          "choices": [
+            "HTTPにも絶対送信されない",
+            "JSから読めなくても条件次第で送信される"
+          ],
+          "explanations": [
+            "Cookie送信そのものの禁止ではありません。",
+            "スクリプトによる読み取りを制限します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Cookieはブラウザが条件に従って保持・送信する値です。Sessionはサーバー側の認証状態等で、Session IDをCookieで結ぶ構成があります。fetchの既定credentialsはsame-originです。別オリジンではincludeに加えてCORSの資格情報許可やCookieの属性も関係します。",
+        "code": "const response = await fetch(\"https://api.example/api/me\", {\n credentials: \"include\"\n});\nconsole.log(response.status);",
+        "reason": "same-siteとsame-originは違う概念です。クロスサイトCookieにSameSite=Noneを使う場合はSecureが必要で、第三者Cookie制限もあり得ます。HttpOnlyはJSから読めなくする属性で、HTTP送信を禁止する属性ではありません。"
+      }
+    },
+    {
+      "id": "rf-authentication",
+      "slug": "authentication",
+      "number": "R12.3",
+      "path": "/react/unit-12/rf-authentication/",
+      "quiz": [
+        {
+          "question": "403だけで原因を断定できる？",
+          "correct": 0,
+          "choices": [
+            "できない",
+            "必ず権限不足"
+          ],
+          "explanations": [
+            "CSRF等の失敗も候補です。",
+            "設定とログを確認する必要があります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "認証は誰か、認可は何を許すかの判断です。API契約では401を未認証、403を権限不足やCSRF失敗等に使えます。Spring Securityの設定によってリダイレクトや403になる構成もあるため、常にstatusだけで断定しません。画面のログイン表示は権限の証拠ではありません。",
+        "code": "GET /api/me       → 401（API契約）\nログイン後GET      → 200\n権限なしDELETE     → 403\n許可originなし     → ブラウザが本文を公開しない場合あり",
+        "reason": "サーバーのエラー応答にCORSヘッダーがなければ、ブラウザから本文が読めないこともあります。CORS設定と認証失敗を両方観測します。"
+      }
+    },
+    {
+      "id": "rf-csrf",
+      "slug": "csrf",
+      "number": "R12.4",
+      "path": "/react/unit-12/rf-csrf/",
+      "quiz": [
+        {
+          "question": "POSTだけ403で確認する候補は？",
+          "correct": 1,
+          "choices": [
+            "Reactのkeyだけ",
+            "CSRFトークンとSecurityログ"
+          ],
+          "explanations": [
+            "HTTPでの拒否を説明しません。",
+            "更新要求の保護条件に合っています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "CSRFはブラウザが自動送信する資格情報等を悪用して意図しない操作をさせる攻撃です。Spring Securityでは通常、状態を変えるメソッドにトークン検証があります。SPAはサーバーが公開するトークンとヘッダー名を取得し、変更要求へ付ける構成が使えます。",
+        "code": "const r = await fetch(\"/api/csrf\");\nif (!r.ok) throw new Error(`HTTP ${r.status}`);\nconst csrf = await r.json(); // {headerName, token}を境界で検証する\nawait fetch(\"/api/books\", {\n method:\"POST\", headers:{\"Content-Type\":\"application/json\",[csrf.headerName]:csrf.token},\n body: JSON.stringify({title:\"海\"})\n});",
+        "reason": "トークンの扱いはSpring Securityの版、deferred token、BREACH対策、リポジトリとハンドラー設定で変わります。公式のSPA構成に従い、単にCSRFを無効化して直したことにしません。"
+      }
+    },
+    {
+      "id": "rf-security-order",
+      "slug": "security-order",
+      "number": "R12.5",
+      "path": "/react/unit-12/rf-security-order/",
+      "quiz": [
+        {
+          "question": "プリフライトの認証拒否への対応は？",
+          "correct": 0,
+          "choices": [
+            "公式のCORS統合と処理順を確認",
+            "全APIの保護を無効化"
+          ],
+          "explanations": [
+            "事前許可と本体の保護を両立させます。",
+            "別の境界まで失います。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "通常、プリフライトには資格情報を載せません。Spring Securityと統合するときはCORSを認証より先に扱います。本体の認証・認可・入力検証は省きません。UIの制約、ブラウザ制約、Security Filter、業務規則を層ごとに確認します。",
+        "code": "OPTIONS → CORSの事前許可\n本体要求 → 認証 → CSRF等の保護 → 認可 → Controller\nController → 入力検証 → 業務処理 → 応答",
+        "reason": "Spring Security公式のCORS統合設定を使い、許可するorigin・method・headerを必要な範囲で定義します。実際のFilter順は採用版と構成で確認します。"
+      }
+    },
+    {
+      "id": "rf-structure",
+      "slug": "structure",
+      "number": "R13.1",
+      "path": "/react/unit-13/rf-structure/",
+      "quiz": [
+        {
+          "question": "外部JSONの検証に適した場所は？",
+          "correct": 0,
+          "choices": [
+            "APIとの境界",
+            "全表示部品へ重複配置"
+          ],
+          "explanations": [
+            "不正な外部値を入口で止めます。",
+            "判定が分散して差異を生みます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "API呼出しと入力検証を境界にまとめ、画面は表示と操作に集中させます。小さなアプリで過剰な抽象層は不要です。共有型を使っても実行時契約は別に検査します。フロントの型をバックエンドの永続化Entityへ密結合させません。",
+        "code": "src/\n api/books.ts     # 通信と境界の検証\n features/books/  # 画面と状態\n components/      # 複数機能で使う部品\n domain/book.ts   # 画面が使う型",
+        "reason": "依存方向を小さく保つとテストの置換も明確です。共通化は同じ形というだけでなく、同じ理由で変わるかを見ます。"
+      }
+    },
+    {
+      "id": "rf-unit-test",
+      "slug": "unit-test",
+      "number": "R13.2",
+      "path": "/react/unit-13/rf-unit-test/",
+      "quiz": [
+        {
+          "question": "期待値の根拠は？",
+          "correct": 1,
+          "choices": [
+            "実装の戻り値そのもの",
+            "仕様で決めた結果"
+          ],
+          "explanations": [
+            "常に自己一致し、不具合を検出できません。",
+            "実装から独立した基準が必要です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "単体テストは小さな処理を隔離して確認します。期待値は仕様から独立に決めます。正常値だけでなく空白・上限・欠損等を扱います。テストが通っても全仕様を証明したことにはなりません。",
+        "code": "import { expect, test } from \"vitest\";\nimport { validateTitle } from \"./validate\";\ntest(\"空白だけは拒否\", () => {\n expect(validateTitle(\"  \")).toBe(\"書名を入力してください\");\n});",
+        "reason": "実装関数を使って期待値を計算していません。境界の誤りが残る入力も検討します。"
+      }
+    },
+    {
+      "id": "rf-component-test",
+      "slug": "component-test",
+      "number": "R13.3",
+      "path": "/react/unit-13/rf-component-test/",
+      "quiz": [
+        {
+          "question": "Mockテストだけでは保証できないものは？",
+          "correct": 0,
+          "choices": [
+            "実サーバーとの通信契約",
+            "指定した応答時の画面表示"
+          ],
+          "explanations": [
+            "本物へ通信していません。",
+            "Mockの応答に対する画面は確認できます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "コンポーネントテストでは意味のある名前で入力やボタンを見つけ、操作して表示を調べます。通信をMockへ置換すると成功・失敗・逆順応答を再現できます。Mockの成功は実サーバーとの契約一致を保証しないので実通信も分けて確認します。",
+        "code": "render(<QueueLab />);\nfireEvent.click(screen.getByRole(\"button\", {name:\"更新関数で+3\"}));\nexpect(screen.getByLabelText(\"現在のカウント\").textContent).toBe(\"3\");",
+        "reason": "内部実装名だけに依存しないため、振る舞いを保つ改修に強くなります。実DOMやブラウザ固有の挙動はブラウザでも確認します。"
+      }
+    },
+    {
+      "id": "rf-e2e-lint",
+      "slug": "e2e-lint",
+      "number": "R13.4",
+      "path": "/react/unit-13/rf-e2e-lint/",
+      "quiz": [
+        {
+          "question": "lintで十分に確認できないものは？",
+          "correct": 1,
+          "choices": [
+            "Hooksの呼出場所などのルール",
+            "実APIでの登録フロー"
+          ],
+          "explanations": [
+            "ルール検査で検出できる場合があります。",
+            "起動と操作による統合確認が必要です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "型検査は宣言した型、lintは構文やルール、単体テストは局所の仕様、E2Eは実際の入口から操作する流れを確認します。Playwright等で実ブラウザを使えます。E2Eは起動・データ準備・実行時間のコストがあり、全てをE2Eへ寄せません。",
+        "code": "npm run check   # TypeScript\nnpm run lint    # ESLint / Hooksルール\nnpm test        # 関数とReactの動作\nnpm run build   # 検査と静的出力",
+        "reason": "各検査の検出範囲が違います。Hooksの依存配列の警告を無条件に抑制しません。"
+      }
+    },
+    {
+      "id": "rf-production",
+      "slug": "production",
+      "number": "R13.5",
+      "path": "/react/unit-13/rf-production/",
+      "quiz": [
+        {
+          "question": "配下パス配信で確認する設定は？",
+          "correct": 0,
+          "choices": [
+            "baseと資源URL",
+            "Reactの表示名だけ"
+          ],
+          "explanations": [
+            "HTMLから資源へ到達する必要があります。",
+            "配信URLを決めません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Vite buildは通常distへHTML/JS/CSS等を出力します。HTTP配信で動作を確認します。GitHub Pagesの配下パス等ではbaseを合わせます。環境変数の埋込み、アセット名、開発依存への偶然の依存もproductionで確認します。",
+        "code": "npm run build\nnpm run preview -- --host 127.0.0.1\n# 表示されたURLを開く。停止はCtrl+C。",
+        "reason": "ファイル直開きとはURLとモジュール読込条件が違います。静的配信でもAPIは別途稼働している必要があります。"
+      }
+    },
+    {
+      "id": "rf-hosting",
+      "slug": "hosting",
+      "number": "R13.6",
+      "path": "/react/unit-13/rf-hosting/",
+      "quiz": [
+        {
+          "question": "本番のブラウザでlocalhostは？",
+          "correct": 1,
+          "choices": [
+            "自動的に開発者のAPIサーバー",
+            "利用者の端末"
+          ],
+          "explanations": [
+            "開発者の端末を指す特別な名前ではありません。",
+            "URLはブラウザから解決されます。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Springの静的資源へbundleを同梱する方式と、静的ホスティングから別APIへ接続する方式があります。Nginx等のリバースプロキシで/apiをサーバーへ中継する構成もあります。ブラウザのlocalhostは利用者自身なので本番APIの接続先には使えません。",
+        "code": "https://app.example/       → 静的UI\nhttps://app.example/api/   → reverse proxy → Spring\n# 別配信なら https://api.example/ とCORS/Cookieを設計",
+        "reason": "本番でブラウザから見えるURLを基準に設計します。内部ホスト名や秘密をbundleへ含めません。CSP、X-Content-Type-Options、frame-ancestors等は配信方式と必要な資源に合わせ、HTTPSも確認します。"
+      }
+    },
+    {
+      "id": "rf-fallback-migration",
+      "slug": "fallback-migration",
+      "number": "R13.7",
+      "path": "/react/unit-13/rf-fallback-migration/",
+      "quiz": [
+        {
+          "question": "fallbackから除外すべき代表は？",
+          "correct": 0,
+          "choices": [
+            "APIとアセット",
+            "全ての深い画面URL"
+          ],
+          "explanations": [
+            "誤応答をHTMLで隠さないためです。",
+            "画面の深いURLには入口HTMLが必要な構成があります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "Browser History方式のSPAは深いURLへの直接要求でも入口HTMLが必要です。APIやアセットの404までHTMLへ書き換えるとJSON解析やMIMEエラーを生みます。GitHub Pagesには任意のrewrite設定がないため、ハッシュ方式や静的ページ生成等を比較します。",
+        "code": "/legacy/* → 旧サーバー画面\n/books/*  → 新しいUIの入口HTML（必要な場合）\n/api/*    → JSON API。失敗はAPIのステータス\n/assets/* → 静的資源。欠損は404",
+        "reason": "Web Forms等のサーバー画面はpostbackやサーバー側イベントのライフサイクルを持ちます。Reactではその状態の保持先とイベントの担当を明示的に移し、画面の見た目だけで同等性を判断しません。"
+      }
+    },
+    {
+      "id": "rf-trouble-blank",
+      "slug": "trouble-blank",
+      "number": "R14.1",
+      "path": "/react/unit-14/rf-trouble-blank/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "資源のURLとbase、デプロイされたファイルを確認する",
+            "DBだけを再起動する"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "表示の実行前に資源取得が失敗しています。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に資源のURLとbase、デプロイされたファイルを確認する。APIの500も候補だが、この証拠では先に資源欠損を直す。",
+        "code": "GET /assets/main.js → 404\nConsole: Failed to load resource",
+        "reason": "修正候補：配下パスを合わせて再ビルド・配信する。副作用と代替案も比較します。完了条件：入口・深いURL・全JS/CSSの200とMIMEを確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-no-update",
+      "slug": "trouble-no-update",
+      "number": "R14.2",
+      "path": "/react/unit-14/rf-trouble-no-update/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "setTimeoutだけ加える",
+            "変更前後の参照と、直接変更した箇所を確認する"
+          ],
+          "explanations": [
+            "同じ参照の直接変更という原因は残ります。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に変更前後の参照と、直接変更した箇所を確認する。ハンドラ未登録も候補だが、今回はログから呼出し済み。",
+        "code": "items.push(newItem);\nsetItems(items);\nconsole.log(Object.is(items, previous)); // true",
+        "reason": "修正候補：新しい配列を作り更新関数へ渡す。副作用と代替案も比較します。完了条件：元配列の不変性、追加表示、連続追加を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-stale",
+      "slug": "trouble-stale",
+      "number": "R14.3",
+      "path": "/react/unit-14/rf-trouble-stale/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "ハンドラのスナップショットと次の表示を分けて観測する",
+            "setCountをawaitする"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "更新関数はPromiseを返さず、今の変数も変えません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にハンドラのスナップショットと次の表示を分けて観測する。APIキャッシュも候補だが、この短い例には通信がない。",
+        "code": "setCount(count + 1);\nconsole.log(count); // 0\n次の画面: 1",
+        "reason": "修正候補：次値の計算を明示し、連続更新には更新関数を検討する。副作用と代替案も比較します。完了条件：一回/連続クリックの画面とログの意味を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-double-api",
+      "slug": "trouble-double-api",
+      "number": "R14.4",
+      "path": "/react/unit-14/rf-trouble-double-api/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "Strict Modeだけを無効にする",
+            "開発設定、Initiator、setup/cleanupを確認する"
+          ],
+          "explanations": [
+            "再マウント時の後始末不足を隠すことがあります。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に開発設定、Initiator、setup/cleanupを確認する。二重クリックや再試行も候補。二回という数だけで決めない。",
+        "code": "setup GET A → cleanup → setup GET B\n本番buildでは追加確認なし",
+        "reason": "修正候補：不要要求を中断・無効化し、登録は操作イベントに置く。副作用と代替案も比較します。完了条件：開発と本番、再マウント、成功/失敗の重複反映を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-effect-loop",
+      "slug": "trouble-effect-loop",
+      "number": "R14.5",
+      "path": "/react/unit-14/rf-trouble-effect-loop/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "依存の同一性とEffect内の更新を確認する",
+            "依存配列を空にして警告を消す"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "必要な変更も同期されなくなる可能性があります。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に依存の同一性とEffect内の更新を確認する。依存なしEffectや本当の外部更新も候補。",
+        "code": "const options = {sort:\"title\"};\nuseEffect(() => { setView({sort:options.sort}); }, [options]);",
+        "reason": "修正候補：導出値ならrender計算へ移す。同期なら必要な依存を安定させる。副作用と代替案も比較します。完了条件：無関係なrenderとsort変更で必要な同期だけ起きるか確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-key-swap",
+      "slug": "trouble-key-swap",
+      "number": "R14.6",
+      "path": "/react/unit-14/rf-trouble-key-swap/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "乱数keyへ変える",
+            "データID・key・各行の入力stateを対応付ける"
+          ],
+          "explanations": [
+            "毎回リセットされ、保持の問題を別の形にします。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にデータID・key・各行の入力stateを対応付ける。サーバーの誤データも候補だが、APIのIDは正しい。",
+        "code": "元: key=0 海 / key=1 山\n逆順: key=0 山 / key=1 海",
+        "reason": "修正候補：安定したデータIDをkeyへ使う。副作用と代替案も比較します。完了条件：編集後の並替え・削除・追加で同じ本の入力が残るか確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-race",
+      "slug": "trouble-race",
+      "number": "R14.7",
+      "path": "/react/unit-14/rf-trouble-race/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "要求ID・検索条件・完了順・反映順を確認する",
+            "全要求を固定時間待つ"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "通信時間は保証されず再発します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に要求ID・検索条件・完了順・反映順を確認する。キャッシュ鮮度も候補だが、この証拠は逆順の上書き。",
+        "code": "start A → start B → finish B → finish A\n画面: A",
+        "reason": "修正候補：古い要求結果を無効化し、必要なら中断する。副作用と代替案も比較します。完了条件：A遅延/B遅延・中断・失敗・画面離脱を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-renders",
+      "slug": "trouble-renders",
+      "number": "R14.8",
+      "path": "/react/unit-14/rf-trouble-renders/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "全コンポーネントを即座にmemoにする",
+            "Profilerと操作の待ち時間、実際のDOM変化を調べる"
+          ],
+          "explanations": [
+            "効果と比較コストが不明で、必要な設計改善を隠します。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にProfilerと操作の待ち時間、実際のDOM変化を調べる。render回数だけでは性能問題と断定しない。",
+        "code": "入力1文字 → 親render → 子render\nDOM変更は一部のみ",
+        "reason": "修正候補：遅い計算や状態の配置を直し、必要ならメモ化を比較する。副作用と代替案も比較します。完了条件：代表データ量と端末で待ち時間・正しい更新を再測定。"
+      }
+    },
+    {
+      "id": "rf-trouble-cors-block",
+      "slug": "trouble-cors-block",
+      "number": "R14.9",
+      "path": "/react/unit-14/rf-trouble-cors-block/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "Origin、要求method/headers、プリフライト応答を確認する",
+            "no-corsで応答JSONを読む"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "opaque応答になり、JSONを読める対策ではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にOrigin、要求method/headers、プリフライト応答を確認する。本体の401/403も別に確認。CORS成功は認証成功ではない。",
+        "code": "OPTIONS 204\nAccess-Control-Allow-Origin: https://ui.example\nAccess-Control-Allow-Headers: （content-typeなし）",
+        "reason": "修正候補：必要なorigin・method・headerをサーバーで限定許可する。副作用と代替案も比較します。完了条件：許可/不許可originと資格情報あり/なし、本体応答を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-prod-build",
+      "slug": "trouble-prod-build",
+      "number": "R14.10",
+      "path": "/react/unit-14/rf-trouble-prod-build/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "as anyで全て回避する",
+            "buildの最初のエラーと型検査対象を確認する"
+          ],
+          "explanations": [
+            "値の不一致を隠して実行時へ持ち越します。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にbuildの最初のエラーと型検査対象を確認する。baseや環境設定は配信後の別候補。今回はbuild前に停止。",
+        "code": "dev: 画面表示可\ncheck: Type string is not assignable to type number",
+        "reason": "修正候補：入力の文字列を検証して数値化するか、正しい型へ設計する。副作用と代替案も比較します。完了条件：型検査・build・本番HTTP配信と無効入力を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-refresh-404",
+      "slug": "trouble-refresh-404",
+      "number": "R14.11",
+      "path": "/react/unit-14/rf-trouble-refresh-404/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "文書要求のstatusと配信側のルート規則を確認する",
+            "全パスを無条件200のHTMLへする"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "API失敗やアセット欠損まで隠します。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に文書要求のstatusと配信側のルート規則を確認する。APIの対象不在とは分ける。",
+        "code": "内部遷移: OK\nGET /details/1 → 404",
+        "reason": "修正候補：配信機能に合うfallback、hashルート、静的生成を比較する。副作用と代替案も比較します。完了条件：直接URL・更新・戻るとAPI/assetの真の404を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-api-status",
+      "slug": "trouble-api-status",
+      "number": "R14.12",
+      "path": "/react/unit-14/rf-trouble-api-status/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "全ステータスを成功0件として表示する",
+            "個別の要求・Cookie・エラー契約・requestIdのサーバーログを照合する"
+          ],
+          "explanations": [
+            "原因と影響を利用者から隠します。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に個別の要求・Cookie・エラー契約・requestIdのサーバーログを照合する。全てをCORS設定変更で直そうとしない。",
+        "code": "GET /api/me 401\nDELETE /api/books/1 403\nPOST /api/books 500 requestId=sample-1",
+        "reason": "修正候補：認証回復、権限判定、例外修正を原因ごとに分ける。副作用と代替案も比較します。完了条件：未認証/権限不足/正常/サーバー例外で表示とログを確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-post-403",
+      "slug": "trouble-post-403",
+      "number": "R14.13",
+      "path": "/react/unit-14/rf-trouble-post-403/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "トークンの取得・送信header・Sessionと認証後更新を確認する",
+            "CSRFを全て無効化する"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "Cookie認証の変更要求を守る条件を失います。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にトークンの取得・送信header・Sessionと認証後更新を確認する。業務権限の403も候補だがログがCSRF欠落を示す。",
+        "code": "GET /api/books → 200\nPOST /api/books → 403\nSecurity: MissingCsrfToken",
+        "reason": "修正候補：公式のSPA向けトークン連携を実装する。副作用と代替案も比較します。完了条件：欠落/無効/正常トークン、ログイン・ログアウト後を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-cookie-missing",
+      "slug": "trouble-cookie-missing",
+      "number": "R14.14",
+      "path": "/react/unit-14/rf-trouble-cookie-missing/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "HttpOnlyを無条件に外す",
+            "credentialsとCookie属性・ブラウザのblocked理由を確認する"
+          ],
+          "explanations": [
+            "JS読取りと送信条件を混同し保護を弱めます。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にcredentialsとCookie属性・ブラウザのblocked理由を確認する。includeだけでもSameSiteや第三者Cookie制限は残る。",
+        "code": "Request URL: https://api.example/api/me\nCookie: なし\nfetch options: credentials省略",
+        "reason": "修正候補：必要なinclude、明示originと資格情報CORS、Cookie属性を整合させる。副作用と代替案も比較します。完了条件：同一/別origin、期限切れ、Secure/SameSite条件を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-db-mismatch",
+      "slug": "trouble-db-mismatch",
+      "number": "R14.15",
+      "path": "/react/unit-14/rf-trouble-db-mismatch/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "確定ID・保存応答・再取得・楽観的更新の履歴を確認する",
+            "画面にあるから保存済みと扱う"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "画面の先行表示は保存の証拠ではありません。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に確定ID・保存応答・再取得・楽観的更新の履歴を確認する。キャッシュや別環境のDBも候補。DBへ直接アクセスせずAPIとログを照合する。",
+        "code": "UI: 仮ID=-1 海\nPOST: 400 title invalid\n再GET: 新しい行なし",
+        "reason": "修正候補：失敗時の反映を戻すか、成功後に再取得する方式へ変える。副作用と代替案も比較します。完了条件：成功/拒否/タイムアウト/同時更新時の確定状態を確認。"
+      }
+    },
+    {
+      "id": "rf-trouble-migration",
+      "slug": "trouble-migration",
+      "number": "R14.16",
+      "path": "/react/unit-14/rf-trouble-migration/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "全イベント名だけReactへ置き換える",
+            "イベントの担当・検証時点・状態の置き場を比較する"
+          ],
+          "explanations": [
+            "サーバー側の責務が自動では移りません。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        }
+      ],
+      "body": {
+        "text": "これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次にイベントの担当・検証時点・状態の置き場を比較する。見た目が同じでもライフサイクルが異なる。",
+        "code": "旧: 入力 → POST → 検証 → 表示\n新: 入力 → state更新 → 表示（API未呼出し）",
+        "reason": "修正候補：保存と検証のAPI契約を作り、画面の操作へ明示的に対応させる。副作用と代替案も比較します。完了条件：入力保持・検証・認証期限・戻る・二重送信・直接URLを確認。"
+      }
+    }
+  ],
+  "missions": [
+    {
+      "id": "rf-m01",
+      "path": "/react/unit-1/rf-m01/",
+      "assignment": "書籍画面のHTML・CSS・JS・DOM・HTTPの担当と、main.jsが404の場合の最初の調査を説明する。",
+      "answer": "表示の意味はHTML、見た目はCSS、振る舞いはJS、実行後の木はDOM。Networkでmain.jsのURLと配信先を照合し、Consoleも確認する。Reactは必ずSPAという説明にはしない。"
+    },
+    {
+      "id": "rf-m02",
+      "path": "/react/unit-2/rf-m02/",
+      "assignment": "stock=-1、0、1に対しstock>0の分岐を書く。0 || 10と0 ?? 10も比較する。",
+      "answer": "stock>0はfalse、false、true。||はfalsyな0を10へ変えるが??は0を保持する。数値と文字列の比較も型を区別する。"
+    },
+    {
+      "id": "rf-m03",
+      "path": "/react/unit-3/rf-m03/",
+      "assignment": "id=1の書名を変え、価格500以上をfilterし、書名一覧をmapで作る。元の配列は変えない。",
+      "answer": "mapで該当行だけ{...book,title:...}を作り、新しい配列を返す。filter→mapで抽出と表示用変換を分ける。findの不在はundefinedである。"
+    },
+    {
+      "id": "rf-m04",
+      "path": "/react/unit-4/rf-m04/",
+      "assignment": "A、B、PromiseのP、timerのTの出力順と理由を書く。fetchで500とJSON不正を別々に扱う方針も書く。",
+      "answer": "A→B→P→T。現在の同期処理後にmicrotask、次にtimerのtask。HTTPのok確認と本文解析の失敗を分け、0msの正確な時刻は保証しない。"
+    },
+    {
+      "id": "rf-m05",
+      "path": "/react/unit-5/rf-m05/",
+      "assignment": "unknownのnull、{id:1}、{id:1,title:\"海\"}をparseBookへ渡す結果を予想する。asだけでは何が足りないか説明する。",
+      "answer": "最初の二つは拒否、三つ目は受理。asは実行時の検査を生成しない。受理条件は実行時コードへ書き、整数や文字数等の契約も必要に応じ追加する。"
+    },
+    {
+      "id": "rf-m06",
+      "path": "/react/unit-6/rf-m06/",
+      "assignment": "package.json、lockfile、npm ci、check、dev、buildの役割と、VITE_へ秘密を置けない理由を説明する。",
+      "answer": "lockfileからciで導入し、型検査とdevの更新確認を分ける。buildは配信物を作る。VITE_は配信コードへ埋め込まれる公開設定である。"
+    },
+    {
+      "id": "rf-m07",
+      "path": "/react/unit-7/rf-m07/",
+      "assignment": "BookTitleへtitleをPropsで渡し、booksをmapで表示する。0件表示とkeyの選択理由を示す。",
+      "answer": "Propsを書き換えず表示する。0件は条件をbooleanで比較する。兄弟間で安定したbook.idをkeyとし、乱数を使わない。"
+    },
+    {
+      "id": "rf-m08",
+      "path": "/react/unit-8/rf-m08/",
+      "assignment": "初期0で置換三回と更新関数三回を比較。入力行のkeyを変更した場合の保持を予想する。",
+      "answer": "独立に初期化して置換三回は1、更新関数三回は3。key変更は新しい同一性としてstateをリセットする。ローカル変数への代入だけでは更新を依頼しない。"
+    },
+    {
+      "id": "rf-m09",
+      "path": "/react/unit-9/rf-m09/",
+      "assignment": "タイマーのname変更と取り外しでsetup/cleanupを並べる。検索A/Bの逆順応答の採用条件も示す。",
+      "answer": "古いcleanup→新しいsetup、取り外しでcleanup。開発ルートStrict Modeの追加確認を区別する。古い検索結果は無効化し、中断はサーバーの取消保証ではないと記す。"
+    },
+    {
+      "id": "rf-m10",
+      "path": "/react/unit-10/rf-m10/",
+      "assignment": "空白・80文字・81文字、loading・0件・失敗、キーボード操作と直接URLの確認表を作る。",
+      "answer": "画面の検証は利用者を支援し、サーバーでも検証する。0件は正常成功。labelとフォーカス、戻ると直接URLを確認する。ルーターは要件に応じ選ぶ。"
+    },
+    {
+      "id": "rf-m11",
+      "path": "/react/unit-11/rf-m11/",
+      "assignment": "作成→取得→更新→削除の要求と応答を定義し、開発proxyと本番の経路を別々に描く。",
+      "answer": "POST JSONで201、GETで200、PUTで置換、DELETEで204とする例。空本文を解析しない。idはサーバー採番。Vite proxyはdev専用で本番中継を別に設定する。"
+    },
+    {
+      "id": "rf-m12",
+      "path": "/react/unit-12/rf-m12/",
+      "assignment": "OPTIONSの許可不足、Cookieなし、トークン欠落、権限不足を別々の証拠で区別する。",
+      "answer": "Origin・method・headersを事前要求で確認。Cookieはcredentialsと属性、CSRFはtoken/headerとSecurityログ、権限は認証主体と規則を照合。CORSは認証/CSRFを代替しない。"
+    },
+    {
+      "id": "rf-m13",
+      "path": "/react/unit-13/rf-m13/",
+      "assignment": "型・lint・単体・コンポーネント・実通信の役割を分け、深いURLとAPIの404、旧画面の入力保持の回帰条件を書く。",
+      "answer": "build成功だけで品質保証しない。fallbackからAPI/assetsを除外。本番宛先にlocalhostを使わない。旧画面との認証・検証時点・戻る・状態の対応を比較する。"
+    },
+    {
+      "id": "rf-m14",
+      "path": "/react/unit-14/rf-m14/",
+      "assignment": "16症例から二件を選び、再現条件、観測、候補、修正比較、副作用、回帰を別々に書く。",
+      "answer": "観測事実と推測を分け、候補を絞る証拠を示す。証拠が足りない原因は断定しない。修正で弱めた保護や別の挙動がないか確認する。"
+    }
+  ]
+}

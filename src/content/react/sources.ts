@@ -1,4 +1,10 @@
 export const sources:Record<string,{title:string;url:string;scope:string}>={
+ render:{title:'React Render and Commit',url:'https://react.dev/learn/render-and-commit',scope:'更新依頼・表示計算・DOM反映とブラウザ描画の区別'},
+ snapshot:{title:'React State as a Snapshot',url:'https://react.dev/learn/state-as-a-snapshot',scope:'現在のrenderとイベントclosureが読む値'},
+ strict:{title:'React StrictMode Reference',url:'https://react.dev/reference/react/StrictMode',scope:'開発追加検査、rootと部分適用の条件'},
+ preview:{title:'Vite Preview Options',url:'https://vite.dev/config/preview-options.html',scope:'Vite 8のpreview.proxyは既定でserver.proxyを継承'},
+ cookie:{title:'MDN HTTP Cookies',url:'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies',scope:'Cookie属性、送信とJS読取り、SameSite'},
+ architecture:{title:'Spring Security 6.5 Servlet Architecture',url:'https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html',scope:'FilterChain選択と実Filter順、Controller到達の調査'},
  web:{title:'MDN Webの学習',url:'https://developer.mozilla.org/en-US/docs/Learn_web_development',scope:'HTML・CSS・ブラウザ・アクセシビリティ'},
  js:{title:'MDN JavaScript Guide',url:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide',scope:'値・関数・集合・モジュール'},
  async:{title:'MDN Promiseの利用',url:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises',scope:'Promiseと非同期の順序'},
