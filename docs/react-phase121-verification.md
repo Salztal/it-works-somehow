@@ -64,7 +64,11 @@
 
 ## 公開記録
 
-最終Commit・Push・Actions・公開後の結果をここへ追記する。
+実装Commit：[db79c6e](https://github.com/Salztal/it-works-somehow/commit/db79c6e)。ローカルmainに作成済み。
+
+`git push origin main`は自動承認レビューで拒否された。理由は、default branchへのPushが公開を起動する共有リモート変更であり、この具体的な公開操作へのtrustedなユーザー承認を確認できない、というもの。リモートmainは開始時点の204f7beのまま。ユーザーへPush・公開の明示承認を依頼しており、承認前に別経路で迂回しない。
+
+このため、この時点ではPhase12.1のGitHub Actions実行・公開後ブラウザ検査は未実施。前PhaseのActions成功を今回の成功として扱わない。許可が得られた後にPush、対象CommitのActionsと公開後の二つのブラウザ検査を実施し、結果を追記する。
 
 ## 未検証と残る課題
 
