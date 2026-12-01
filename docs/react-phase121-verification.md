@@ -64,11 +64,18 @@
 
 ## 公開記録
 
-実装Commit：[db79c6e](https://github.com/Salztal/it-works-somehow/commit/db79c6e)。ローカルmainに作成済み。
+実装Commit：[db79c6e](https://github.com/Salztal/it-works-somehow/commit/db79c6e)。検証記録を含む[57be681](https://github.com/Salztal/it-works-somehow/commit/57be6810ba6e753b18745ad993e75741888eda76)までmainへ通常Push済み。
 
-`git push origin main`は自動承認レビューで拒否された。理由は、default branchへのPushが公開を起動する共有リモート変更であり、この具体的な公開操作へのtrustedなユーザー承認を確認できない、というもの。リモートmainは開始時点の204f7beのまま。ユーザーへPush・公開の明示承認を依頼しており、承認前に別経路で迂回しない。
+初回Pushは自動承認レビューで公開操作への明示承認不足として拒否された。その後ユーザーの「公開してください」という承認を受け、迂回せず同じgit push origin mainを再実行して成功。
 
-このため、この時点ではPhase12.1のGitHub Actions実行・公開後ブラウザ検査は未実施。前PhaseのActions成功を今回の成功として扱わない。許可が得られた後にPush、対象CommitのActionsと公開後の二つのブラウザ検査を実施し、結果を追記する。
+[GitHub Actions 46664154772](https://github.com/Salztal/it-works-somehow/actions/runs/46664154772)は対象SHA=57be6810ba6e753b18745ad993e75741888eda76でcheck/build/deployの全ジョブがsuccess。CIでもReactの型/lint/10テスト、Java17のSpring実HTTPテスト、全カテゴリ回帰、新教材の検査、両base pathを通過して公開された。
+
+公開先：[React・フロントエンド技術](https://salztal.github.io/it-works-somehow/react/)。QA_ORIGIN=https://salztal.github.io、QA_BASE=/it-works-somehow/で次を実行し、両方PASS。
+
+- node scripts/check-react-depth-browser.mjs：段階証拠と解説の開示、旧問題/追加問題の保存・再読込み、局所変数/state/Props、実Effect競合と古い失敗の無効化、楽観的更新の拒否/応答喪失/照合、390/325pxの代表7画面、深めた本文の検索を確認。
+- node scripts/check-react-browser.mjs：旧4模型・旧3実React実験・混在v1保存・検索・キーボード・既存9カテゴリ・狭幅を回帰確認。
+
+独立Chromium 159.0.8154.6、未処理JavaScript例外0。公開後に取得したスクリーンショットも目視確認。利用者の通常ブラウザの保存データは変更していない。この公開結果の記録を後続のdocs Commitへ保存する。
 
 ## 未検証と残る課題
 
