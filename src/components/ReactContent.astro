@@ -1,0 +1,43 @@
+---
+import {lessons,missions,reactPath,units} from '../content/react/course';
+import {sources,checked} from '../content/react/sources';
+import {href,entries} from '../lib/catalog';
+import TestQuestions from './TestQuestions.astro';
+const {id}=Astro.props as {id:string};
+const lesson=lessons.find(l=>l.id===id),mission=missions.find(m=>m.id===id),item=(lesson||mission)!;
+const all=[...lessons,...missions];
+const relatedAreas=item.unit<=4?['web']:item.unit<=6?['git','java']:item.unit<=10?['test-design']:item.unit<=12?['spring','web','security']:['test-design','webforms','git'];
+const links=relatedAreas.map(area=>entries.find(e=>e.area===area&&!e.archived)!);
+const lab=item.unit===3?'reference':item.unit===4?'order':item.unit===9?'race':item.unit===12?'boundary':undefined;
+---
+<div class="react-course">
+<p><a href={href(`/react/unit-${item.unit}/`)}>Unit {item.unit}：{units[item.unit-1]}</a> · {item.level}</p>
+<p class="notice">予想 → 例の観測 → 理由の説明の順に進めます。実行結果・合成証拠・概念模型を区別します。</p>
+<details><summary>必要な前提知識</summary>{item.prerequisites.length?<ul>{item.prerequisites.map(key=>{const l=all.find(x=>x.id===key)!;return <li><a href={href(reactPath(key))}>{l.number}：{l.title}</a></li>;})}</ul>:<p>他言語やReactの経験は不要です。</p>}</details>
+<h2 id="goals">この講義で理解できること</h2><p>{item.goal}</p>
+{lesson?<>
+ <h2 id="question">最初の疑問・現象</h2><p>{lesson.opening}</p>
+ <h2 id="mechanism">用語と仕組み</h2><p>{lesson.text}</p>
+ <h2 id="code">最小の例を読む</h2>
+ <dl><dt>ファイルと役割</dt><dd>{lesson.file}：{lesson.title}の観察例</dd><dt>環境</dt><dd>{lesson.environment||(/\.tsx/.test(lesson.file)?'配布サンプルのReact＋TypeScript / Vite環境。抜粋は同名の部品内へ組み込みます。':/\.ts/.test(lesson.file)?'TypeScriptサンプルで型検査し、変換後のJavaScriptを実行します。':'HTMLはローカルブラウザ、JSはConsoleまたはNode.js、テキストは読解用の記録です。環境を準備する方法はUnit 6。準備前は出力を予想して読み進められます。')}</dd><dt>注目する箇所</dt><dd>{lesson.focus||lesson.goal}</dd></dl>
+ <pre><code>{lesson.code}</code></pre>
+ {lesson.slug==='context'&&<><h3>Contextで値を配布する最小例</h3><p>同じファイルでProviderに相当する親を置き、読む部品でuseContextを呼びます。ここではReact 19のContext要素による提供構文です。state自体の共有は、この提供する値の置き場で決まります。</p><pre><code>{'import { createContext, useContext } from "react";\nconst Theme = createContext("light");\nfunction Label() { return <p>{useContext(Theme)}</p>; }\nexport default function App() {\n return <Theme value="dark"><Label /></Theme>;\n}'}</code></pre><p>期待結果はdark。Providerの外では既定のlightを読みます。</p></>}
+ <h3>実行結果・期待する動作</h3><p class="notice">{lesson.output}</p>
+ <h3>その結果になる理由</h3><p>{lesson.reason}</p>
+ <h2 id="pitfalls">よくある間違い</h2><p>{lesson.pitfall}</p>
+ <h2 id="practice">予想して確かめる</h2><p>{lesson.practice}</p>
+ {lab&&<p><a class="button secondary" href={href(`/react/lab/#${lab}`)}>対応する操作教材へ</a></p>}
+ {item.unit>=7&&item.unit<=10&&<p><a href={href('/react/samples/')}>実Reactのstate・key・Effectを動かすサンプル</a></p>}
+ <label for="react-prediction">{item.level==='TROUBLESHOOTING'?'再現条件／観測／候補と根拠／修正の比較と副作用／回帰条件':'変える条件／予想／観測結果／理由'}</label><textarea id="react-prediction" rows={item.level==='TROUBLESHOOTING'?9:4} data-recall={`${id}:prediction`}></textarea>
+ <TestQuestions id={id} questions={lesson.quiz} references={[sources[lesson.source]]}/>
+ <p><a href={href(reactPath(missions[item.unit-1].id))}>Unit末演習：{missions[item.unit-1].title}</a></p>
+</>:<>
+ <h2 id="question">演習の条件</h2><p>このUnitまでの講義だけで取り組めます。外部サービスや実DBは不要です。</p>
+ <h2 id="mechanism">取り組むこと</h2><p>{mission!.assignment}</p>
+ <h2 id="practice">自分の説明を残す</h2><label for="react-answer">入力と条件、予想結果、根拠を書きます</label><textarea id="react-answer" rows="8" data-recall={`${id}:answer`}></textarea>
+ <h2 id="answer">参考回答と完了条件</h2><details><summary>自分の説明と比較する</summary><p>{mission!.answer}</p><p>条件・結果・根拠を対応付けて説明できれば完了です。調査演習では、未確定な候補と追加観測、修正後の回帰条件も示してください。</p></details>
+</>}
+<h2 id="sources">関連講義と一次資料</h2>
+<ul><li><a href={href('/react/')}>全講義・推奨順序・実務優先ルート</a></li>{links.map(e=><li><a href={href(e.path)}>{e.area}：{e.label}</a></li>)}<li><a href={href('/react/sources/')}>採用バージョン・一次資料・検証範囲</a></li>{lesson&&<li><a href={sources[lesson.source].url}>{sources[lesson.source].title}</a>：{sources[lesson.source].scope}（確認日：{checked}）</li>}</ul>
+<label for="react-note">学習メモ</label><textarea id="react-note" rows="4" data-note={`react:${id}`}></textarea>
+</div>

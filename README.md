@@ -1,5 +1,20 @@
 # 技術学習ノート
 
+Phase 12で第10カテゴリ「React・フロントエンド技術」を追加しました。14 Unit・92講義（BASIC 45 / ADVANCED 31 / TROUBLESHOOTING 16）・92問・14演習・7操作教材です。[全講義と推奨ルート](docs/react-phase12-curriculum.md)、[監査・設計](docs/react-phase12-design.md)、[一次資料と採用版](docs/react-phase12-sources.md)、[検証・公開記録](docs/react-phase12-verification.md)を参照してください。以下の過去Phaseの集計は当時の記録です。
+
+実Reactは[独立サンプル](examples/react-bookshop/README.md)としてビルドし、サイト本体のAstro依存は維持しています。初回は次の追加準備が必要です。
+
+```powershell
+cd examples/react-bookshop/frontend
+npm ci --ignore-scripts
+cd ../../..
+pnpm verify
+pnpm check:react-runtime
+pnpm check:base
+```
+
+Springサンプルは`examples/react-bookshop/backend`で`mvn test`、`mvn spring-boot:run`。公開前のCIでも実HTTPテストを行います。ブラウザ検査はfrontendで`npx playwright install chromium`を済ませ、ルートから`node scripts/check-react-browser.mjs`。`QA_ORIGIN`と`QA_BASE`で公開先を指定できます。専用の新規ブラウザコンテキストだけを使い、合成v1記録で保存互換性を確認します。
+
 Azure Network BasicsとJava Studyを統合し、Security・Git・テスト設計・HTTP/Webアプリ・Spring・Mail・VB.NET / ASP.NET Web Formsを追加した日本語の静的学習サイトです。Astro / TypeScript / CSSで構築し、バックエンドや外部検索サービスは使いません。移行元のフォルダーは変更していません。
 
 Networkは24レッスン・77問の確認問題・7ミッション（追加ミッションの判断問題12問、自由記述12題）・5語の記述復習。既存6章を維持し、TCP/IPをUnit A〜Fの18章と8種類の操作教材で深めます。Javaは原稿18本、9つの開始コード、完成版、SQL・設定キットを収録しています。Securityは10ユニット・30レッスン（BASIC18 / ADVANCED9 / LUNATIC3）・独自問題90問と10種類の操作教材。Gitは15レッスン・30問・5ミッション（判断10問）・20の状況別QA・11状況の操作教材を収録。テスト設計は5ユニット・15講義・5ミッション・60問と8種類の操作教材、3種類のテンプレートを収録。HTTP・Webアプリは5 Unit・15講義・5ミッション・60問・8操作教材・13症例・12比較です。Spring Boot・業務アプリ設計は4 Unit・15講義・5ミッション・72問・8操作教材・14比較です。Mail・メールサーバーは5 Unit・15講義・5ミッション・60問、8操作教材・15症例・16比較・34語の用語集です。VB.NET / ASP.NET Web Formsは5 Unit・15講義・60問・5ミッション・5種類の操作教材です。生成ページは319、本文検索の対象は362件です。

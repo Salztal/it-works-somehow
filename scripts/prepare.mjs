@@ -3,6 +3,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { method } from '../upstream/java/scripts/lib.mjs';
 const root = path.resolve(import.meta.dirname, '..');
+await import('./prepare-react.mjs');
 await import('./prepare-security.mjs');
 await import('./prepare-git.mjs');
 await import('./prepare-test-design.mjs');

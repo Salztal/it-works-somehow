@@ -2,6 +2,7 @@ import {sections,activeEntries as entries,areaLabel} from './catalog';
 
 // Presentation metadata only. Names and published category URLs come from the catalog.
 const presentation:Record<string,{group:string;order:number;summary:string;practice:string;practiceLabel:string}>={
+ react:{group:'development',order:9,summary:'JavaScriptの入口からReact・API連携・障害調査へ。',practice:'/react/lab/',practiceLabel:'React：状態と通信を予想する'},
  network:{group:'communication',order:0,summary:'通信の仕組みから、TCP/IPの観測・障害調査へ。',practice:'/network/unit-e/n19-dns/#lab',practiceLabel:'Network：DNSの動きを追う'},
  java:{group:'development',order:1,summary:'Javaの基本から、DB連携・Webアプリの実装へ。',practice:'/java/downloads/',practiceLabel:'Java：演習コードを手に入れる'},
  security:{group:'security',order:2,summary:'攻撃と防御、暗号・認証を基礎から確かめる。',practice:'/security/advanced/s07-01/#lab',practiceLabel:'Security：TLSの条件を試す'},

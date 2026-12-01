@@ -1,3 +1,5 @@
+import reactCatalog from '../generated/react-catalog.json';
+import {units as reactUnits} from '../content/react/schema';
 import webformsCatalog from '../generated/webforms-catalog.json';
 import {units as webformsUnits} from '../content/webforms/types';
 import mailCatalog from '../generated/mail-catalog.json';
@@ -16,11 +18,12 @@ import {units as springUnits} from '../content/spring/types';
 import {units as webUnits} from '../content/web/types';
 const levelSection = (level: string) => level === 'BASIC' ? 'basics' : level.toLowerCase();
 export { network };
-export type Entry = { id: string; area: 'network' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms'; section: string; label: string; number: string; path: string; kind: 'network' | 'mission' | 'foundation' | 'network-mission' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms'; description: string; level?: string; archived?: boolean };
+export type Entry = { id: string; area: 'network' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms' | 'react'; section: string; label: string; number: string; path: string; kind: 'network' | 'mission' | 'foundation' | 'network-mission' | 'java' | 'security' | 'git' | 'test-design' | 'web' | 'spring' | 'mail' | 'webforms' | 'react'; description: string; level?: string; archived?: boolean };
 const networkLabels = ['ネットワークの役割', 'IPアドレスとサブネット', 'ゲートウェイとルーティング', 'DNS・ポート・HTTP', 'ファイアウォールとNSG', 'Azureの構成を考える'];
 const legacyNetworkEntries = network.lessons.map((l, i) => ({ id: l.id, area: 'network' as const, section: i < 5 ? 'basics' : 'azure', label: networkLabels[i], number: l.number, path: `/network/${i < 5 ? 'basics' : 'azure'}/${l.id}/`, kind: 'network' as const, description: l.subtitle }));
 export { javaRows };
 export const entries: Entry[] = [
+  ...reactCatalog.map(l=>({id:l.id,area:'react' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'react' as const,description:l.description,level:l.level})),
   ...webformsCatalog.map(l=>({id:l.id,area:'webforms' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'webforms' as const,description:l.description,archived:l.archived})),
   ...mailCatalog.map(l=>({id:l.id,area:'mail' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'mail' as const,description:l.description})),
   ...springCatalog.map(l=>({id:l.id,area:'spring' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'spring' as const,description:l.description})),
@@ -36,6 +39,8 @@ export const entries: Entry[] = [
   ...testCatalog.map(l=>({id:l.id,area:'test-design' as const,section:l.section,label:l.title,number:l.number,path:l.path,kind:'test-design' as const,description:l.description})),
 ];
 export const sections = [
+  {path:'/react/',area:'react',label:'React・フロントエンド技術',description:'ブラウザ・JavaScript・TypeScriptからReact、Spring Boot連携、障害調査まで段階的に学ぶ。'},
+  ...reactUnits.map((u,i)=>({path:`/react/unit-${i+1}/`,area:'react',section:`unit-${i+1}`,label:`Unit ${i+1}：${u}`,description:`React・フロントエンド技術：${u}を予想・観測・説明で学びます。`})),
   {path:'/webforms/',area:'webforms',label:'VB.NET / ASP.NET Web Forms',description:'Visual Studioの入口から既存コードの読解まで。9 Unit・54講義・5ミッション。JavaやC#は前提にしません。'},
   ...webformsUnits.map((u,i)=>({path:`/webforms/unit-${i}/`,area:'webforms',section:`unit-${i}`,label:`Unit ${i}：${u}`,description:`VB.NET / Web Forms：${u}を一つずつの学習目標から学びます。`})),
   {path:'/webforms/legacy/',area:'webforms',section:'legacy',label:'Web Forms旧版と新旧対応表',description:'旧URL・完了・回答・メモを保持し、新教材の対応先を案内します。'},
@@ -70,5 +75,5 @@ export const sections = [
 ];
 export const activeEntries=entries.filter(e=>!e.archived);
 export function href(path: string) { return import.meta.env.BASE_URL.replace(/\/$/, '') + path; }
-export const areaLabel = (area: string) => area === 'webforms' ? 'VB.NET / ASP.NET Web Forms' : area === 'mail' ? 'Mail・メールサーバー' : area === 'spring' ? 'Spring Boot・業務アプリ設計' : area === 'web' ? 'HTTP・Webアプリ' : area === 'network' ? 'ネットワーク' : area === 'security' ? 'Security' : area === 'git' ? 'Git' : area === 'test-design' ? 'テスト設計' : 'Java';
+export const areaLabel = (area: string) => area === 'react' ? 'React・フロントエンド技術' : area === 'webforms' ? 'VB.NET / ASP.NET Web Forms' : area === 'mail' ? 'Mail・メールサーバー' : area === 'spring' ? 'Spring Boot・業務アプリ設計' : area === 'web' ? 'HTTP・Webアプリ' : area === 'network' ? 'ネットワーク' : area === 'security' ? 'Security' : area === 'git' ? 'Git' : area === 'test-design' ? 'テスト設計' : 'Java';
 export const entryKey = (e: Entry) => `${e.area}:${e.id}`;

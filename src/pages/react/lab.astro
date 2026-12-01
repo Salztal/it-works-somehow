@@ -1,0 +1,17 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import {href} from '../../lib/catalog';
+import {labs} from '../../content/react/course';
+---
+<Shell title="React・フロントエンドの操作教材" area="react"><div class="prose react-course"><h1>条件を変えて、結果の理由を説明する</h1>
+<p>最初は条件を選び、結果を予想してから「予想と比較する」を押します。各模型にリセットがあります。以下は限定した概念模型であり、実Reactのスケジューラーや本物のHTTP通信は再現しません。</p>
+<p><a href={href('/react/samples/')}>実ランタイムのstate・key・Effectを確認する3教材</a>も利用できます。</p>
+{labs.map(([id,title])=><section id={id} class="react-lab"><h2>{title}</h2><p>{id==='reference'?'初期値a=[1]。bを共有または浅いコピーで作り、b.push(2)の結果を比較します。Unit 3の参照講義の後に操作します。':id==='order'?'一回の同期処理でAを出力し、タイマーTとPromise反応Pを登録、Bを出力する例です。Unit 4の順序だけを扱います。':id==='race'?'初期画面は未取得。A→Bの順で検索を開始し、完了順と採用条件を変えます。Unit 9の競合を可視化します。':'初期条件は同一オリジン・認証あり・CSRFありのJSON POST。Unit 12で通信公開とサーバー保護を分けます。単純要求や実際のFilter順は扱いません。'}</p>
+<form data-react-model={id}>
+{id==='reference'&&<label>bの作り方<select name="copy"><option value="no">const b = a（共有）</option><option value="yes">const b = [...a]（コピー）</option></select></label>}
+{id==='order'&&<pre><code>{'console.log("A");\nsetTimeout(() => console.log("T"), 0);\nPromise.resolve().then(() => console.log("P"));\nconsole.log("B");'}</code></pre>}
+{id==='race'&&<><label>完了順<select name="finish"><option value="B-first">B→A（逆転）</option><option value="A-first">A→B</option></select></label><label>採用条件<select name="guard"><option value="no">全て上書き</option><option value="yes">最新要求Bだけ採用</option></select></label></>}
+{id==='boundary'&&<>{[['cross','異なるオリジン','no'],['allowed','プリフライトの許可','yes'],['authenticated','認証情報が有効','yes'],['csrf','CSRFトークンが有効','yes']].map(([name,label,initial])=><label>{label}<select name={name}><option value="yes" selected={initial==='yes'}>はい</option><option value="no" selected={initial==='no'}>いいえ</option></select></label>)}</>}
+<button class="button" type="submit">予想と比較する</button><button class="button secondary" type="reset">初期状態へ戻す</button><output aria-live="polite">初期状態：未実行。条件を選び、「予想と比較する」を押します。</output>
+</form></section>)}
+<p><a href={href('/react/')}>全講義へ戻る</a></p></div><script>import '../../lib/react-client';</script></Shell>

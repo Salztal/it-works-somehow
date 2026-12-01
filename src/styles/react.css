@@ -1,0 +1,11 @@
+.react-course { overflow-wrap:anywhere; min-width:0; }
+.react-course pre { max-width:100%; overflow-x:auto; white-space:pre; font-size:.9rem; line-height:1.65; }
+.react-course dl { display:grid; grid-template-columns:minmax(6em,auto) 1fr; gap:.4rem 1rem; }
+.react-course dd { margin:0; min-width:0; }
+.react-lab { border:1px solid var(--line,#c4d0d1); border-radius:12px; padding:1.2rem; margin:1.5rem 0; }
+.react-lab label { display:block; margin:.7rem 0; }
+.react-lab select { max-width:100%; padding:.5rem; }
+.react-lab button { min-height:44px; margin:.3rem .5rem .3rem 0; padding:.5rem .8rem; }
+.react-lab output { display:block; padding:1rem; white-space:pre-wrap; background:#f0f6f5; border-radius:8px; }
+.react-frame { width:100%; height:1050px; border:1px solid #c4d0d1; border-radius:12px; }
+@media(max-width:600px){.react-course dl{display:block}.react-course dt{font-weight:bold;margin-top:1rem}.react-lab{padding:.8rem}}

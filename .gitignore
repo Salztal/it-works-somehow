@@ -18,3 +18,5 @@ db.properties
 *.jar
 *.war
 Thumbs.db
+examples/react-bookshop/backend/target/
+public/samples/react-runtime/

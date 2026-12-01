@@ -22,6 +22,20 @@ jobs:
           node-version: '22.23.4'
       - run: npm install --global pnpm@11.25.0
       - run: pnpm install --frozen-lockfile
+      - name: Install and verify isolated React sample
+        working-directory: examples/react-bookshop/frontend
+        run: |
+          npm ci --ignore-scripts
+          npm run check
+          npm run lint
+          npm test
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test Spring sample over real HTTP
+        working-directory: examples/react-bookshop/backend
+        run: mvn -B test
       - run: pnpm verify
       - run: pnpm check:base
 
@@ -42,6 +56,9 @@ jobs:
       - name: Read actual Pages origin and base path
         id: pages
         uses: actions/configure-pages@v5
+      - name: Install isolated React build dependencies
+        working-directory: examples/react-bookshop/frontend
+        run: npm ci --ignore-scripts
       - name: Build and inspect public output
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
@@ -59,6 +76,7 @@ jobs:
           pnpm check:mail
           pnpm check:webforms
           pnpm check:webforms-rebuild
+          pnpm check:react
           pnpm check:ui
       - uses: actions/upload-pages-artifact@v3
         with:

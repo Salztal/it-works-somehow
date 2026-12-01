@@ -5,10 +5,11 @@ import crypto from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'..'),base=process.env.BASE_PATH||'/';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
-const expected=['network','java','security','git','test-design','web','spring','mail','webforms'].map(id=>base+id+'/');
+const expected=['network','java','security','git','test-design','web','spring','mail','webforms','react'].map(id=>base+id+'/');
 const links=text=>[...text.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);
 const sameLinks=(actual,message)=>assert.deepEqual([...actual].sort(),[...expected].sort(),message);
-const html=walk(path.join(root,'dist')).filter(p=>p.endsWith('.html'));
+// The standalone Vite sample has its own UI; site pages retain the shared navigation contract.
+const html=walk(path.join(root,'dist')).filter(p=>p.endsWith('.html')&&!p.replaceAll('\\','/').includes('/samples/react-runtime/'));
 for(const file of html){
  const text=fs.readFileSync(file,'utf8');
  const nav=text.match(/<nav\b[^>]*aria-label="メインナビゲーション"[^>]*>([\s\S]*?)<\/nav>/)?.[1];assert.ok(nav,file);
@@ -34,7 +35,7 @@ const now=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file
 const indexPath=path.join(root,'.local/ui-phase9/search-baseline.json');let searchUnchanged=null;
 if(fs.existsSync(indexPath)){
  const normalize=(docs,prefix)=>docs.map(d=>({...d,url:d.url.slice(prefix.length),text:d.area==='java'?d.text.replaceAll(']('+prefix,'](/'):d.text}));
- assert.deepEqual(normalize(JSON.parse(read('dist/search.json')).filter(d=>d.area!=='webforms'),base),normalize(JSON.parse(fs.readFileSync(indexPath,'utf8')),'/'),'Search documents and data unchanged');searchUnchanged=true;
+ assert.deepEqual(normalize(JSON.parse(read('dist/search.json')).filter(d=>d.area!=='webforms'&&d.area!=='react'),base),normalize(JSON.parse(fs.readFileSync(indexPath,'utf8')),'/'),'Search documents and data unchanged');searchUnchanged=true;
 }
 const result={status:'PASS',base,pages:html.length,nativeCategoryLinks:expected.length,fixedHeaderUtilities:2,sharedFooterLinks:expected.length,homeOrder:'intro/search/conditional-resume/purposes/courses',protectedFiles,searchUnchanged,scope:'Static UI and local integrity checks. Browser interaction checks are recorded separately.'};
 fs.mkdirSync(path.join(root,'.local'),{recursive:true});fs.writeFileSync(path.join(root,'.local/ui-check-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

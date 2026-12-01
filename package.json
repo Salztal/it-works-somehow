@@ -26,7 +26,9 @@
     "check:mail": "node scripts/check-mail.mjs",
     "check:webforms": "node scripts/check-webforms.mjs",
     "check:webforms-rebuild": "node scripts/check-webforms-phase11.mjs",
-    "check:ui": "node scripts/check-ui.mjs"
+    "check:ui": "node scripts/check-ui.mjs",
+    "check:react": "node scripts/check-react.mjs",
+    "check:react-runtime": "node scripts/check-react-runtime.mjs"
   },
   "dependencies": {
     "astro": "7.4.7"
