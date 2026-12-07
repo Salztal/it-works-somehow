@@ -70,13 +70,15 @@ try{
   for(const route of routes){
    await page.goto(url(route));await page.locator('h1').waitFor();
    // Open new answers too: overflow can otherwise be hidden inside details.
-   for(const summary of await page.locator('.react-practice-answer > summary, #answer + details > summary').all())await summary.click();
+   for(const summary of await page.locator('.react-practice-answer > summary, .react-legacy-response > summary, #answer + details > summary').all())await summary.click();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow ${width} ${route}`);
   }
   await page.getByText('キューをリセット',{exact:true}).click();await page.getByText('5へ置換→+1→9へ置換',{exact:true}).click();
   assert.equal(await page.getByLabel('現在のカウント').innerText(),'9');
   await page.locator('#queue').scrollIntoViewIfNeeded();const screenshot=`${out}/queue-${width}.png`;await page.screenshot({path:screenshot});result.screens.push(screenshot);
  }
+ await page.goto(url('react/unit-2/rf-m02/'));await page.locator('.react-legacy-response > summary').click();await page.locator('#practice').scrollIntoViewIfNeeded();
+ const revisionShot=`${out}/mission-response-325.png`;await page.screenshot({path:revisionShot});result.screens.push(revisionShot);
  await page.setViewportSize({width:1440,height:1000});
  for(const slug of ['values','arrows']){
   const lesson=lessons.find(l=>l.slug===slug);await page.goto(url(reactPath(lesson.id)));
