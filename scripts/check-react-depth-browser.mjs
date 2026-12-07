@@ -16,7 +16,7 @@ try{
  await page.goto(url('react/unit-8/rf-queue/'));
  const old={version:1,completed:{'webforms:wf01':true,'react:rf-queue':true},answers:{'wf01:0':2,'rf-queue:0':1},notes:{'webforms:wf01':'旧メモ','react:rf-queue':'前のReactメモ'},recall:{'rf-queue:prediction':'旧予想'},last:'react:rf-queue'};
  await page.evaluate(({key,old})=>localStorage.setItem(key,JSON.stringify(old)),{key:'technical-notes:v1:'+base,old});await page.reload();
- assert.equal(await page.locator('#react-note').inputValue(),'前のReactメモ');assert.equal(await page.locator('#react-prediction').inputValue(),'旧予想');
+ assert.equal(await page.locator('#react-note').inputValue(),'前のReactメモ');assert.equal(await page.locator('#react-prediction').inputValue(),'');assert.equal(await page.locator('#react-legacy-prediction').inputValue(),'旧予想');
  assert.equal(await page.locator('.quiz').first().locator('[data-choice="1"]').getAttribute('aria-pressed'),'true');
  await page.locator('.quiz').nth(1).locator('[data-choice="2"]').click();await page.reload();
  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),'technical-notes:v1:'+base);

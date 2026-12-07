@@ -28,7 +28,7 @@ for(const [i,l] of lessons.entries()){
  assert.equal(doc?.url,base+reactPath(l.id).slice(1));
  for(const key of ['opening','text','code','output','reason','pitfall','practice'])assert.ok(html.includes(l[key]),'Missing body '+l.id+' '+key);
  for(const anchor of ['goals','question','mechanism','code','pitfalls','practice','quiz','sources'])assert.ok(html.includes(`id="${anchor}"`),l.id+' anchor '+anchor);
- assert.ok(html.includes(`data-note="react:${l.id}"`));assert.ok(html.includes(`data-recall="${l.id}:prediction"`));
+ assert.ok(html.includes(`data-note="react:${l.id}"`));assert.ok(html.includes(`data-recall="${l.id}:prediction"`));assert.ok(html.includes(`data-recall="${l.id}:prediction-phase122"`));
  for(const q of l.quiz){assert.ok(!prompts.has(l.id+q.question));prompts.add(l.id+q.question);assert.equal(q.choices.length,q.explanations.length);assert.ok(q.explanations.every(x=>x.length>8));for(let n=0;n<q.choices.length;n++){assert.equal(grade(n,q.correct,q.choices.length),n===q.correct);branches++;}}
 }
 for(let unit=1;unit<=units.length;unit++){const list=flow.filter(l=>l.unit===unit);assert.equal(list.at(-1).id,missions[unit-1].id);for(const id of missions[unit-1].prerequisites)assert.ok(list.some(x=>x.id===id));}

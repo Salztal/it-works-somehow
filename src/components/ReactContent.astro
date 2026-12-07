@@ -41,14 +41,16 @@ const investigation=lesson?.depth?.investigation;
  {lesson.practiceAnswer&&<details class="react-practice-answer"><summary>予想後に答え合わせ</summary><p style="white-space:pre-wrap">{lesson.practiceAnswer}</p></details>}
  {lab&&<p><a class="button secondary" href={href(`/react/lab/#${lab}`)}>対応する操作教材へ</a></p>}
  {item.unit>=7&&item.unit<=10&&<p><a href={href('/react/samples/')}>実Reactのstate・key・Effectを動かすサンプル</a></p>}
- <label for="react-prediction">{item.level==='TROUBLESHOOTING'?'再現条件／観測／候補と根拠／修正の比較と副作用／回帰条件':'変える条件／予想／観測結果／理由'}</label><textarea id="react-prediction" rows={item.level==='TROUBLESHOOTING'?9:4} data-recall={`${id}:prediction`}></textarea>
+ <label for="react-prediction">{item.level==='TROUBLESHOOTING'?'再現条件／観測／候補と根拠／修正の比較と副作用／回帰条件':'変える条件／予想／観測結果／理由'}（2026-12-07改訂後）</label><textarea id="react-prediction" rows={item.level==='TROUBLESHOOTING'?9:4} data-recall={`${id}:prediction-phase122`}></textarea>
+ <details class="react-legacy-response"><summary>改訂前の課題に保存した予想を読む</summary><p>以前の予想は、当時の入力・コード・課題に対する記録です。今回の課題の回答としては扱いません。保存済みの内容はここに残し、改訂後の予想は上の欄に別に記録します。</p><label for="react-legacy-prediction">改訂前の予想（保存済み・読み取り専用）</label><textarea id="react-legacy-prediction" rows="4" data-recall={`${id}:prediction`} readonly></textarea></details>
  <TestQuestions id={id} questions={lesson.quiz} references={[sources[lesson.source]]}/>
  <p><a href={href(reactPath(missions[item.unit-1].id))}>Unit末演習：{missions[item.unit-1].title}</a></p>
 </>:<>
  <h2 id="question">演習の条件</h2><p>このUnitまでの講義だけで取り組めます。外部サービスや実DBは不要です。</p>
  <h2 id="mechanism">取り組むこと</h2><p>{mission!.assignment}</p>
  <p>{mission!.workshop.situation}</p><pre><code>{mission!.workshop.material}</code></pre><ol>{mission!.workshop.deliverables.map(task=><li>{task}</li>)}</ol>
- <h2 id="practice">自分の説明を残す</h2><label for="react-answer">入力と条件、予想結果、根拠を書きます</label><textarea id="react-answer" rows="8" data-recall={`${id}:answer`}></textarea>
+ <h2 id="practice">自分の説明を残す</h2><label for="react-answer">入力と条件、予想結果、根拠を書きます（2026-12-07改訂後）</label><textarea id="react-answer" rows="8" data-recall={`${id}:answer-phase122`}></textarea>
+ <details class="react-legacy-response"><summary>改訂前の演習に保存した回答を読む</summary><p>以前の回答は、当時の条件に対する記録です。今回の演習の回答としては扱いません。保存済みの内容はここに残し、改訂後の回答は上の欄に別に記録します。</p><label for="react-legacy-answer">改訂前の回答（保存済み・読み取り専用）</label><textarea id="react-legacy-answer" rows="8" data-recall={`${id}:answer`} readonly></textarea></details>
  <h2 id="answer">参考回答と完了条件</h2><details><summary>自分の説明と比較する</summary><p>{mission!.answer}</p><p style="white-space:pre-wrap">{mission!.workshop.review}</p>{mission!.workshop.code&&<pre><code>{mission!.workshop.code}</code></pre>}{mission!.workshop.expected&&<p style="white-space:pre-wrap">期待結果：{mission!.workshop.expected}</p>}<ul>{mission!.workshop.criteria.map(c=><li>{c}</li>)}</ul><p>条件・結果・根拠を対応付けて説明できれば完了です。調査演習では、未確定な候補と追加観測、修正後の回帰条件も示してください。</p></details>
 </>}
 <h2 id="sources">関連講義と一次資料</h2>

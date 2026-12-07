@@ -78,6 +78,7 @@ jobs:
           pnpm check:webforms-rebuild
           pnpm check:react
           pnpm check:react-depth
+          pnpm check:react-acceptance
           pnpm check:ui
       - uses: actions/upload-pages-artifact@v3
         with:
