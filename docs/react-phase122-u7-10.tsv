@@ -1,0 +1,57 @@
+種別	対象ID	URL	問題箇所	問題区分	重要度	具体的な問題・維持根拠	学習上の影響	改修内容	検証方法	技術評価	教育評価	演習評価	結果
+講義	rf-react-root	/react/unit-7/rf-react-root/	本文・practice	前提不足	Medium	JSXを次講義で定義する前にroot例で使用。対応付けの完了条件も曖昧	HTML風記法と通常文字列を区別できない	JSX/TSXとroot/renderを例の前に定義。id改名の予想と復旧を具体化	配布main.tsxとindex.html読解・完全例strict型検査	正確	導入順是正	停止位置と復旧を照合可能	修正済
+講義	rf-jsx	/react/unit-7/rf-jsx/	depth例の失敗結果・practice	解答不足・技術的誤り	Medium	title変更後の答えなし。objectの子の失敗を実行時だけで説明	TypeScriptで先に止まった際に結果を照合できない	書名：山の答えと固定部説明。型検査拒否と実行時拒否を区別	完全例strict型検査。意図した失敗を別判定	失敗段階を是正	既習変数とJSXを対応	変更後の答えを表示	修正済
+講義	rf-component	/react/unit-7/rf-component/	本文・depth・practice	問題なし	—	同じHeaderを二箇所へ配置する目的・出力・state共有でない補足は整合	再利用と配置数を区別できる	本文/例は維持。練習条件を二つのHeaderと一つのpへ明示し既存期待を答え合わせへ再掲	JSX構造読解・完全例strict型検査	正確	単一目標に十分	二見出し/一本文で判定可	問題なし
+講義	rf-props	/react/unit-7/rf-props/	型付き分割引数・depth	説明順序・前提不足	Medium	オブジェクト引数の非分割版がない。必須の説明が未来のstate実験に依存	属性から引数への対応を追えない	props.title版→分割引数版の対応。先に本文の静的伝達を追い実験はUnit8後の任意比較	親指定/属性/引数/pを手で追跡・完全例strict型検査	正確	既習から接続	海/山の答えを明示	修正済
+講義	rf-conditional	/react/unit-7/rf-conditional/	本文・practice	問題なし	—	0と2の描画結果が既に本文にあり、boolean化する理由も明記	余分な0と非表示を区別できる	例と説明は維持。親で渡すcountを指定し同じ期待を答え合わせへ対応	0/2を条件式へ独立代入・完全例strict型検査	正確	必要な比較がある	二条件の期待が既存本文と一致	問題なし
+講義	rf-list-key	/react/unit-7/rf-list-key/	depth・practice	前提不足	Medium	state未習の段階で入力保持実験が主要な説明になっている	keyの基本理解にも後続知識が必須に見える	現時点はID不変と表示順までとし、入力保持はUnit8後へ明記	データ逆順のIDを手計算・完全例strict型検査	正確	先行知識で基本を完結	山ID2/海ID1を明示	修正済
+講義	rf-handlers	/react/unit-8/rf-handlers/	本文・depth・practice	問題なし	—	関数値と即呼出しを区別し、ID引数のある例も期待ログ付き	操作前とクリック時を区別できる	本文/例維持。二方式の比較条件と既存ログを答え合わせへ対応	関数評価順を独立読解・完全例strict型検査	正確	関数値の復習と接続	表示直後0件/押下後1件	問題なし
+講義	rf-use-state	/react/unit-8/rf-use-state/	Hook初出・practice	前提不足・解答不足	Medium	Hooks/トップレベルの定義なし。単一更新例と三回キュー実験の操作条件が混在	初学者が呼出場所や実験結果を取り違える	Hookと二値の分割代入を定義。局所変数/state比較の具体手順とログ/表示を分離	coreDepth失敗例と教材実装読解・独立キュー計算	正確	初出語を定義	0表示/1,2ログとstate2を対応	修正済
+講義	rf-snapshot	/react/unit-8/rf-snapshot/	ハンドラ抜粋の接続・depth	前提不足	Medium	上のCounterから呼ぶとあるが既存onClickはインラインで未接続。closureの意味も説明不足	コードを置くだけでログが出ると誤解	R8.2の部品内へ配置しonClickを変更する手順、closure定義、二列の答え	ハンドラ評価順・完全なCounterとの対応を独立読解	正確	接続条件明記	Console0/画面1を比較	修正済
+講義	rf-queue	/react/unit-8/rf-queue/	本文・depth・practice	問題なし	—	独立初期化した1と3、混在5→6→9に答えと理由がある	置換と加算を区別できる	既存本文/例維持。実験ボタン名とリセットを練習へ明記	固定期待値でキューを独立計算	正確	同じ条件の比較	1/3/9が既存説明と一致	問題なし
+講義	rf-immutable-state	/react/unit-8/rf-immutable-state/	Object.is初出・practice	前提不足・解答不足	Medium	Object.isを未定義で用い、ラボとstateを対応付ける成果物が不明	配列と変更行の参照の違いを確認できない	比較関数を定義。二冊の入力を指定し書名変更だけを計算する練習へ限定	Nodeで元値/新値/配列/行参照を固定期待値照合	正確	変更の経路を追える	海維持/森/未変更行共有	修正済
+講義	rf-lift-state	/react/unit-8/rf-lift-state/	関数Props型・Fragment・practice	前提不足	Medium	型付き関数Props、イベントtarget、Fragmentがコードに重なる	値の上り下りより新記法に理解を阻まれる	各記法を例より前で短く定義。二つの入力とpの答えを対応	完全例strict型検査・親query伝達の独立追跡	正確	構文と責務が明示	両欄とpが海	修正済
+講義	rf-identity	/react/unit-8/rf-identity/	本文・depth・practice	問題なし	—	位置/型/key、Props変更とkey変更が既に区別される	保持とresetの条件を比較できる	本文/表は維持。反転実験とkey変更実験の違いを練習答えへ明示	実KeyLabコード読解・同一性ルールとの照合	正確	比較表が十分	IDは海/添字は山、key変更はreset	問題なし
+講義	rf-effect	/react/unit-9/rf-effect/	practice分類問題	仕様不整合	Medium	API通信という項目だけでは同期取得か購入イベントのPOSTか一意でない	通信なら必ずEffectと誤解する	queryに同期する取得と一回の購入登録を別項目にし理由付き答え	coreDepth分類とReact公式useEffect資料を照合	正確	技術名でなく契機で分類	A同期/Bイベント/C計算	修正済
+講義	rf-dependencies	/react/unit-9/rf-dependencies/	リアクティブ・unmount・practice	前提不足	Medium	リアクティブな値、cleanup、アンマウントが十分定義されない	何を配列に列挙し何を止めるか分からない	変わり得る値、後始末、取り外しを具体語で定義。三操作と順序を対応	React公式useEffect/実EffectLab読解・完全例strict型検査	正確	名称より操作が分かる	setup海/cleanup海/setup山/cleanup山	修正済
+講義	rf-strict-mode	/react/unit-9/rf-strict-mode/	practice環境条件	解答不足	Low	devとproductionの比較が公開版だけでは再現できないことが不明	公開版で追加実行が無いことを自分の失敗と捉える	ローカルdevと公開productionを分け、読解比較しかできない条件も明記	React公式StrictModeと実EffectLab/配布main.tsx読解	正確	観測範囲を限定	両環境の順序と未実測を区別	修正済
+講義	rf-ref	/react/unit-9/rf-ref/	DOM型引数・focus・?.	前提不足	Medium	<HTMLInputElement>、ref属性とfocusの役割が例より前にない	型とDOMの参照設定を混同する	型引数/current/null/ref/focus/?.を使用前に説明。キーボードの確認手順と期待	React公式useRef/完全例strict型検査	正確	DOMを参照する目的明示	Enter後に書名へ入力	修正済
+講義	rf-reducer	/react/unit-9/rf-reducer/	dispatch初出・action列・depth	前提不足・解答不足	Medium	dispatchの意味なし。add/add/resetの答えなし。phaseだけの関数を入力保持まで扱うように説明	state値と操作通知を混同し関数の保証を過大評価	操作を渡す仕組み、1→2→0、phase限定を説明。Console出力をidle errorへ正確化	Node action列独立計算・完全例strict型検査	説明範囲を是正	useStateとの対応を明示	resetは関数直接評価で照合	修正済
+講義	rf-context	/react/unit-9/rf-context/	Provider初出・二Counter実験	前提不足・解答不足	Medium	Providerが未定義。Hook定義だけでは二つの部品を試す完全なコードがない	独立stateと共有ロジックの区別を観測しにくい	提供する親を定義し、useCount.tsを読む完全App.tsxと0/0→1/0を提示	補助useCountを供給したstrict仮想プログラム型検査	正確	Custom Hook比較を先に完結	二箇所のstate独立を照合	修正済
+講義	rf-server-state	/react/unit-9/rf-server-state/	AbortController・URL変換・practice	前提不足	Medium	新APIのsignal/abort/encodeURIComponentが説明なしで重なる	古い応答の採用防止とHTTP中断を混同	各APIとignoreの役割を先に定義。ガード有無と古い成功/失敗の答えを対応	Effect cleanup/Promise経路の独立追跡、公式useEffect資料照合	正確	取消と採用条件を分離	山保持/古い失敗も無効	修正済
+講義	rf-forms	/react/unit-10/rf-forms/	practice	仕様不整合	Medium	リセットで初期値へ戻す課題だが本文にも配布CRUDにもリセットボタンなし	存在しない操作を探し練習が完了できない	onChange有無の比較へ差替え、編集保持と警告の期待を説明	配布BookApp/本文コード読解・完全例strict型検査	正確	入力の根拠に集中	存在する部品だけで比較可	修正済
+講義	rf-validation	/react/unit-10/rf-validation/	practice境界条件	解答不足	Low	80文字/81文字の文字種、trim後かが指定されず結果照合しにくい	見た目の文字数とUTF16長で別回答になる	半角空白と海の80/81個に固定し、返る文字列/nullを明記	Nodeで三入力固定期待値照合・完全例strict型検査	正確	限定した入力で比較	必須エラー/null/上限エラー	修正済
+講義	rf-search-list	/react/unit-10/rf-search-list/	状態説明・Console表記・practice	技術的誤り・仕様不整合	Medium	未取得を別状態と説明するが型はloading/error/readyだけ。Consoleをready / 0と記載	型にない初期状態を作ろうとし実出力と照合不能	初期loadingの三種類モデルへ説明限定。ready 0を実出力表記。表示別の期待	完全例strict型検査・union各枝独立読解	型と説明一致	初期/成功0件/失敗が明確	四表示の図を照合可	修正済
+講義	rf-routing	/react/unit-10/rf-routing/	fallback初出・practice	前提不足・解答不足	Medium	fallback未定義。配布CRUDに詳細URLルーターは無い	動かないURLを配布サンプルの失敗と誤解	入口HTMLへの配信を定義。四操作の設計確認票と実測未実施を明記	配布構成/Network要求経路を独立読解	正確	実装と設計を区別	一覧/詳細/戻る/直接要求の期待	修正済
+講義	rf-accessibility	/react/unit-10/rf-accessibility/	フォーカス・Profiler・practice	前提不足・解答不足	Low	初出の操作/測定用語と狭幅試験の期待が明確でない	枠が見えれば何を確認できたか説明できない	現在の操作先/表示時間測定を定義。Tab/Shift+Tabと325pxの観察条件	CSS/意味HTMLの独立読解。実支援技術検証と区別	正確	操作目的を先に説明	欠けず折り返し/前後移動を判定	修正済
+確認問題	rf-react-root:0	/react/unit-7/rf-react-root/#quiz	問・全二択・解説	問題なし	—	null検査とthrowから明示的例外。自動生成する処理は無い	コードの分岐で正誤を確認できる	意味・選択肢・正解・解説を維持	コード制御経路を独立追跡	正確	既習null判定で解ける	正解一意	問題なし
+確認問題	rf-jsx:0	/react/unit-7/rf-jsx/#quiz	問・全二択・解説	問題なし	—	{title}と文字列titleの差が本文と一致	埋込みと文字の違いを復習	全要素維持	JSX式の位置と表示を照合	正確	本文内知識で解ける	正解一意	問題なし
+確認問題	rf-component:0	/react/unit-7/rf-component/#quiz	問・全二択・解説	問題なし	—	独自部品は大文字、HTML要素は小文字という本文例と一致	Headerの大文字の必要性を確認	全要素維持	Headerとsectionを対照	正確	本文内で説明	正解一意	問題なし
+確認問題	rf-props:0	/react/unit-7/rf-props/#quiz	問・全二択・解説	問題なし	—	親→子が正解。双方向共有には別の変更通知が必要	値の流れを確認	全要素維持	App属性からBookTitle引数を追跡	正確	分割引数の対応を補強済み	正解一意	問題なし
+確認問題	rf-conditional:0	/react/unit-7/rf-conditional/#quiz	問・全二択・解説	問題なし	—	count>0&&はboolean、count&&は0自体を返す	余分な0の理由を確認	全要素維持	0を両式へ独立代入	正確	Unit2論理演算から接続	正解一意	問題なし
+確認問題	rf-list-key:0	/react/unit-7/rf-list-key/#quiz	問・全二択・解説	問題なし	—	安定した書籍IDが正解、毎回乱数は同一性を維持しない	keyの選択理由を確認	全要素維持	データIDと乱数の変更条件を対照	正確	入力stateを知らなくても基本を解ける	正解一意	問題なし
+確認問題	rf-handlers:0	/react/unit-8/rf-handlers/#quiz	問・全二択・解説	問題なし	—	関数値を渡す。即実行の戻り値は意図と異なる	描画と操作時を区別	全要素維持	関数参照/呼出し式を独立評価	正確	既習関数値で解ける	正解一意	問題なし
+確認問題	rf-use-state:0	/react/unit-8/rf-use-state/#quiz	問・全二択・解説	問題なし	—	表示更新依頼はsetCount、局所変数代入だけでは通知しない	保持と再描画依頼を対応	全要素維持	本文setterと局所変数失敗例対照	正確	Hookの定義を補強済み	正解一意	問題なし
+確認問題	rf-use-state:1	/react/unit-8/rf-use-state/#quiz	問・全三択・解説	問題なし	—	ログ1/2と画面0は更新未依頼。毎クリック初期化と二秒遅延を棄却可能	誤った理由を具体的観測で排除	全要素維持	同じハンドラが参照する変数を独立追跡	正確	closure初出補足は親担当へ連携	正解一意	問題なし
+確認問題	rf-snapshot:0	/react/unit-8/rf-snapshot/#quiz	問・全二択・解説	問題なし	—	初期count0のハンドラのログは0。次renderの値ではない	setter直後の値を確認	全要素維持	0で作られたハンドラを追跡	正確	接続手順補強済み	正解一意	問題なし
+確認問題	rf-snapshot:1	/react/unit-8/rf-snapshot/#quiz	問・全三択・解説	問題なし	—	タイマーも同じrenderの0。1やawait setterによる変更を否定	遅延と最新値の混同を防ぐ	全要素維持	setTimeoutに渡したclosureの参照追跡	正確	closure定義を追加済み	正解一意	問題なし
+確認問題	rf-queue:0	/react/unit-8/rf-queue/#quiz	問・全二択・解説	問題なし	—	初期0で更新関数三回は3。1は置換との混同	直前値の利用を確認	全要素維持	Node固定期待0→1→2→3	正確	本文の手順内で解ける	正解一意	問題なし
+確認問題	rf-queue:1	/react/unit-8/rf-queue/#quiz	問・全三択・解説	問題なし	—	5→6→9が正解。6は最後の置換無視、15は加算との混同	混在キューを順序で読む	全要素維持	Node固定期待5→6→9	正確	既習更新二方式を組合せ	正解一意	問題なし
+確認問題	rf-immutable-state:0	/react/unit-8/rf-immutable-state/#quiz	問・全二択・解説	問題なし	—	変更行を作り直すのは共有値を壊さないため。spreadは浅い	階層ごとのコピーを確認	全要素維持	元値/変更行/未変更行の参照をNode照合	正確	Unit3参照と接続	正解一意	問題なし
+確認問題	rf-lift-state:0	/react/unit-8/rf-lift-state/#quiz	問・全二択・解説	問題なし	—	唯一のstateは親query。子にuseStateは無い	所有者をコードから判断	全要素維持	Inputの引数/親useStateを独立追跡	正確	関数Props型を補強済み	正解一意	問題なし
+確認問題	rf-identity:0	/react/unit-8/rf-identity/#quiz	問・全二択・解説	問題なし	—	key変更は別同一性でリセット。同じ型だけで保持保証しない	Propsとkeyの変更を区別	全要素維持	公式state同一性資料と配置例を照合	正確	本文/比較表に根拠	正解一意	問題なし
+確認問題	rf-effect:0	/react/unit-9/rf-effect/#quiz	問・全二択・解説	問題なし	—	Props由来の絞り込みはrenderで計算、外部同期なし	不要な二重stateを避ける	全要素維持	filter例の入力/出力を独立追跡	正確	条件に外部同期なしを明示	正解一意	問題なし
+確認問題	rf-effect:1	/react/unit-9/rf-effect/#quiz	問・全三択・解説	問題なし	—	filterをrenderへ移すのが正解。[]は追従停止、timeoutは遅延だけ	誤修正の理由を理解できる	全要素維持	query変更後の三案を独立比較	正確	既習filter/stateで解ける	正解一意	問題なし
+確認問題	rf-dependencies:0	/react/unit-9/rf-dependencies/#quiz	問・全二択・解説	問題なし	—	依存変更で古いcleanup→新しいsetup。追加だけでは漏れる	開始と後始末を対応	全要素維持	公式useEffect順序とTimer読解	正確	新語を定義済み	正解一意	問題なし
+確認問題	rf-dependencies:1	/react/unit-9/rf-dependencies/#quiz	問・全三択・解説	問題なし	—	nameを読むのに[]なら海のclosureを保持。[]でも初回は登録	空配列を実行禁止と混同しない	全要素維持	タイマー登録関数の参照元を独立追跡	正確	snapshot既習で解ける	正解一意	問題なし
+確認問題	rf-strict-mode:0	/react/unit-9/rf-strict-mode/#quiz	問・全二択・解説	問題なし	—	cleanup設計が正解。一回に隠すだけでは漏れが残る	症状を消すだけの対処を避ける	全要素維持	開始/解除の組を独立計算	正確	環境差の答えを補強済み	正解一意	問題なし
+確認問題	rf-ref:0	/react/unit-9/rf-ref/#quiz	問・全二択・解説	問題なし	—	current変更は再renderを要求しない。stateと異なる	refの用途を確認	全要素維持	公式useRefと本文を照合	正確	DOM例の目的を定義済み	正解一意	問題なし
+確認問題	rf-reducer:0	/react/unit-9/rf-reducer/#quiz	問・全二択・解説	問題なし	—	reducerは次状態の計算、保存通信そのものではない	副作用の境界を確認	全要素維持	純粋関数引数と戻り値を独立追跡	正確	dispatchとの役割差を補強済み	正解一意	問題なし
+確認問題	rf-context:0	/react/unit-9/rf-context/#quiz	問・全二択・解説	問題なし	—	Hook共有はロジックで、常に同一stateにはならない	独立呼出しと状態の所有を区別	全要素維持	二Counter例とContext提供例を対照	正確	完全な比較コードを追加済み	正解一意	問題なし
+確認問題	rf-server-state:0	/react/unit-9/rf-server-state/#quiz	問・全二択・解説	問題なし	—	abortはブラウザ取得へ中断要求、サーバー取消は保証しない	保存と通信の境界を守る	全要素維持	AbortControllerとサーバー完了の境界を独立読解	正確	APIの役割を補強済み	正解一意	問題なし
+確認問題	rf-server-state:1	/react/unit-9/rf-server-state/#quiz	問・全三択・解説	問題なし	—	古い失敗もguard対象。全消去はB破壊、POSTは検索と無関係	成功だけのguard不足を理解	全要素維持	B成功後のA失敗経路を独立追跡	正確	実験手順と期待が一致	正解一意	問題なし
+確認問題	rf-forms:0	/react/unit-10/rf-forms/#quiz	問・全二択・解説	問題なし	—	controlledの根拠は毎renderのvalue。defaultValueは初期だけ	値の所有者を確認	全要素維持	value/onChangeとdefaultValueを対照	正確	先行lift-stateから接続	正解一意	問題なし
+確認問題	rf-validation:0	/react/unit-10/rf-validation/#quiz	問・全二択・解説	問題なし	—	API直接要求を避けられないためサーバー検証も必須	画面検証を安全性の根拠にしない	全要素維持	直接要求と画面経由を独立比較	正確	Unit1境界の復習	正解一意	問題なし
+確認問題	rf-search-list:0	/react/unit-10/rf-search-list/#quiz	問・全二択・解説	問題なし	—	成功0件はready/[]。不在と通信失敗は別	0件をエラーへ扱わない	全要素維持	union枝とResult表示を独立追跡	正確	初期loading説明と整合済み	正解一意	問題なし
+確認問題	rf-routing:0	/react/unit-10/rf-routing/#quiz	問・全二択・解説	問題なし	—	直接URLではサーバーへ文書要求。ルーターはサーバー設定しない	アプリ内遷移だけの試験不足を理解	全要素維持	ブラウザのDocument要求と配信入口を対照	正確	設計演習と実装を区別済み	正解一意	問題なし
+確認問題	rf-accessibility:0	/react/unit-10/rf-accessibility/#quiz	問・全二択・解説	問題なし	—	改善前に待ち時間測定。全memoは費用を増やす場合がある	計測なく最適化する誤解を避ける	全要素維持	目標と計測対象を本文と対照	正確	測定用語を定義済み	正解一意	問題なし

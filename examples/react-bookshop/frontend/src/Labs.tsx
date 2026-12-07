@@ -6,6 +6,7 @@ export function QueueLab(){
  <output aria-label="現在のカウント">{count}</output><div>
  <button onClick={()=>{setCount(count+1);setCount(count+1);setCount(count+1);}}>値の置換で+1を3回</button>
  <button onClick={()=>{setCount(n=>n+1);setCount(n=>n+1);setCount(n=>n+1);}}>更新関数で+3</button>
+ <button onClick={()=>{setCount(5);setCount(n=>n+1);setCount(9);}}>5へ置換→+1→9へ置換</button>
  <button onClick={()=>setCount(0)}>キューをリセット</button></div>
  <p>置換は同じスナップショットの値、更新関数はキューの直前の値を使います。</p></section>;
 }

@@ -19,10 +19,10 @@ const cases:[string,string,string,string,string,string,string,string,string,stri
 ];
 export const troubleshooting=define(14,'TROUBLESHOOTING','react',cases.map(([slug,title,environment,code,observe,fix,alternatives,regression,wrong,wrongWhy]):Row=>({
  slug:`trouble-${slug}`,title,goal:'再現条件・観測・根拠・修正・回帰を一つの調査票にする',opening:environment,
- text:`これは合成した調査事例です。まず提示条件で再現し、事実と推測を分けます。次に${observe}。${alternatives}`,
+ text:`これは合成した調査事例の読解です。実サーバーを用意する課題ではありません。提示条件から事実と推測を分け、段階的に証拠を開いて判断します。次に${observe}。${alternatives}`,
  file:'incident.txt（合成証拠）',code,output:`最初の観測：${observe}。証拠が足りなければ候補を残し、追加観測を一つ選びます。`,
  reason:`修正候補：${fix}。副作用と代替案も比較します。完了条件：${regression}`,
  pitfall:`${wrong}。${wrongWhy}`,check:['この証拠から選ぶ次の調査は？',observe,wrong,'提示された失敗箇所と再現条件に直接対応する観測です。',wrongWhy],
- practice:`症状と環境 → 再現条件 → 観測先と観測結果 → 原因候補と根拠 → 修正と副作用 → ${regression} の順で記録する。`,
+ practice:`初期証拠だけで候補と追加観測を予想欄に書く。その後「追加のConsole・Network・コード・サーバーログを取得」を開き、${observe}。自分の判断を書いてから「根拠・修正・再確認を自分の判断と比較」を開く。症状・候補・棄却根拠・修正の副作用と、${regression} を調査票へ対応付ける。`,
  source:slug==='cors-block'||slug==='cookie-missing'?'cors':slug==='post-403'||slug==='api-status'?'csrf':slug==='double-api'||slug==='effect-loop'?'effect':slug==='key-swap'?'identity':slug==='race'?'fetch':slug==='prod-build'||slug==='refresh-404'||slug==='blank'?'deploy':'react',
 })),);

@@ -38,6 +38,7 @@ const investigation=lesson?.depth?.investigation;
  </>}
  <ReactDepth depth={lesson.depth}/>
  <h2 id="practice">予想して確かめる</h2><p>{lesson.practice}</p>
+ {lesson.practiceAnswer&&<details class="react-practice-answer"><summary>予想後に答え合わせ</summary><p style="white-space:pre-wrap">{lesson.practiceAnswer}</p></details>}
  {lab&&<p><a class="button secondary" href={href(`/react/lab/#${lab}`)}>対応する操作教材へ</a></p>}
  {item.unit>=7&&item.unit<=10&&<p><a href={href('/react/samples/')}>実Reactのstate・key・Effectを動かすサンプル</a></p>}
  <label for="react-prediction">{item.level==='TROUBLESHOOTING'?'再現条件／観測／候補と根拠／修正の比較と副作用／回帰条件':'変える条件／予想／観測結果／理由'}</label><textarea id="react-prediction" rows={item.level==='TROUBLESHOOTING'?9:4} data-recall={`${id}:prediction`}></textarea>
@@ -48,7 +49,7 @@ const investigation=lesson?.depth?.investigation;
  <h2 id="mechanism">取り組むこと</h2><p>{mission!.assignment}</p>
  <p>{mission!.workshop.situation}</p><pre><code>{mission!.workshop.material}</code></pre><ol>{mission!.workshop.deliverables.map(task=><li>{task}</li>)}</ol>
  <h2 id="practice">自分の説明を残す</h2><label for="react-answer">入力と条件、予想結果、根拠を書きます</label><textarea id="react-answer" rows="8" data-recall={`${id}:answer`}></textarea>
- <h2 id="answer">参考回答と完了条件</h2><details><summary>自分の説明と比較する</summary><p>{mission!.answer}</p><p>{mission!.workshop.review}</p><ul>{mission!.workshop.criteria.map(c=><li>{c}</li>)}</ul><p>条件・結果・根拠を対応付けて説明できれば完了です。調査演習では、未確定な候補と追加観測、修正後の回帰条件も示してください。</p></details>
+ <h2 id="answer">参考回答と完了条件</h2><details><summary>自分の説明と比較する</summary><p>{mission!.answer}</p><p style="white-space:pre-wrap">{mission!.workshop.review}</p>{mission!.workshop.code&&<pre><code>{mission!.workshop.code}</code></pre>}{mission!.workshop.expected&&<p style="white-space:pre-wrap">期待結果：{mission!.workshop.expected}</p>}<ul>{mission!.workshop.criteria.map(c=><li>{c}</li>)}</ul><p>条件・結果・根拠を対応付けて説明できれば完了です。調査演習では、未確定な候補と追加観測、修正後の回帰条件も示してください。</p></details>
 </>}
 <h2 id="sources">関連講義と一次資料</h2>
 <ul><li><a href={href('/react/')}>全講義・推奨順序・実務優先ルート</a></li>{links.map(e=><li><a href={href(e.path)}>{e.area}：{e.label}</a></li>)}<li><a href={href('/react/sources/')}>採用バージョン・一次資料・検証範囲</a></li>{lesson&&<li><a href={sources[lesson.source].url}>{sources[lesson.source].title}</a>：{sources[lesson.source].scope}（確認日：{checked}）</li>}</ul>

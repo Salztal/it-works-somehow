@@ -1,6 +1,6 @@
 import type {Question} from '../test-design/types.ts';
 export type Level='BASIC'|'ADVANCED'|'TROUBLESHOOTING';
-export type Row={slug:string;title:string;goal:string;opening:string;text:string;file:string;code:string;output:string;reason:string;pitfall:string;check:[string,string,string,string,string];practice:string;source?:string;language?:string;environment?:string;focus?:string;requires?:string[]};
+export type Row={slug:string;title:string;goal:string;opening:string;text:string;file:string;code:string;output:string;reason:string;pitfall:string;check:[string,string,string,string,string];practice:string;practiceAnswer?:string;source?:string;language?:string;environment?:string;focus?:string;requires?:string[]};
 export const units=[
  'ブラウザとWebの入口','JavaScriptの値と制御','関数・集合・参照','非同期処理と通信','TypeScriptで契約を表す','Node.jsと開発環境','Reactとコンポーネント','stateと再レンダリング','Hooksと外部との同期','使える画面を組み立てる','Spring BootとRESTでつなぐ','認証・Cookie・CSRFの境界','設計・テスト・本番配信','障害調査コース',
 ];

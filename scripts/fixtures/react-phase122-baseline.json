@@ -1,0 +1,2181 @@
+{
+  "commit": "d805d9d",
+  "lessons": [
+    {
+      "id": "rf-web-roles",
+      "path": "/react/unit-1/rf-web-roles/",
+      "quiz": [
+        {
+          "question": "最終価格を確定する担当は？",
+          "correct": 0,
+          "choices": [
+            "サーバー",
+            "ブラウザの表示だけ"
+          ],
+          "explanations": [
+            "改変できない登録情報と業務規則で判断します。",
+            "ブラウザ上の値は変更できるため根拠にできません。"
+          ]
+        },
+        {
+          "question": "書籍ID=1、冊数=-2をAPIへ直接送れた。画面は正数しか入力できない。必要な対応は？",
+          "correct": 1,
+          "choices": [
+            "画面の制約があるので請求する",
+            "サーバーでも数量と権限を検査して拒否する",
+            "Elementsの表示だけを修正する"
+          ],
+          "explanations": [
+            "ブラウザの入力制約は直接要求に適用されません。",
+            "IDや価格だけでなく業務上許される入力を境界で確認します。",
+            "表示を直しても要求内容と保存規則は変わりません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-html-css",
+      "path": "/react/unit-1/rf-html-css/",
+      "quiz": [
+        {
+          "question": "このコードのボタンを押すと？",
+          "correct": 1,
+          "choices": [
+            "書籍が自動保存される",
+            "追加処理はまだ起きない"
+          ],
+          "explanations": [
+            "HTMLとCSSには保存処理を書いていません。",
+            "表示と振る舞いを分けて定義しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-dom",
+      "path": "/react/unit-1/rf-dom/",
+      "quiz": [
+        {
+          "question": "変更後の文字を確認する場所は？",
+          "correct": 0,
+          "choices": [
+            "Elementsの現在のDOM",
+            "サーバーの元ファイルだけ"
+          ],
+          "explanations": [
+            "実行後の木を観測できます。",
+            "ブラウザ内の変更が元ファイルに保存されるわけではありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-http-devtools",
+      "path": "/react/unit-1/rf-http-devtools/",
+      "quiz": [
+        {
+          "question": "この例で先に調べる対象は？",
+          "correct": 1,
+          "choices": [
+            "DBの接続数だけ",
+            "main.jsのURLと配信先"
+          ],
+          "explanations": [
+            "DBへ到達する前に資源取得が失敗しています。",
+            "404の要求と配信ファイルを突き合わせます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-rendering",
+      "path": "/react/unit-1/rf-rendering/",
+      "quiz": [
+        {
+          "question": "Reactの役割として正確なのは？",
+          "correct": 0,
+          "choices": [
+            "UIを構成するライブラリ",
+            "SPA専用のHTTPサーバー"
+          ],
+          "explanations": [
+            "描画方式は構成によって選べます。",
+            "HTTPサーバーやSPA方式を強制しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-values",
+      "path": "/react/unit-2/rf-values/",
+      "quiz": [
+        {
+          "question": "title + 1の結果は？",
+          "correct": 0,
+          "choices": [
+            "\"21\"",
+            "3"
+          ],
+          "explanations": [
+            "文字列との+はこの例では連結です。",
+            "titleは数値ではありません。"
+          ]
+        },
+        {
+          "question": "入力値が空文字だった。Number(\"\")は0。数量0として自動送信してよいか？",
+          "correct": 1,
+          "choices": [
+            "変換が成功すれば必ずよい",
+            "必須条件を先に検査し、数量の範囲も確認する",
+            "文字列のまま+1する"
+          ],
+          "explanations": [
+            "業務上の必須/範囲は型変換だけでは判定しません。",
+            "未入力と有効な0を仕様に従って区別します。",
+            "加算ではなく連結になる可能性があります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-comparison",
+      "path": "/react/unit-2/rf-comparison/",
+      "quiz": [
+        {
+          "question": "2 === \"2\"は？",
+          "correct": 1,
+          "choices": [
+            "true",
+            "false"
+          ],
+          "explanations": [
+            "===は文字列を数値へ変換して比べません。",
+            "型が異なるため一致しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-branch",
+      "path": "/react/unit-2/rf-branch/",
+      "quiz": [
+        {
+          "question": "stock=1なら何を表示する？",
+          "correct": 0,
+          "choices": [
+            "購入可",
+            "在庫なし"
+          ],
+          "explanations": [
+            "1 > 0はtrueです。",
+            "elseは条件がfalseの場合です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-loop",
+      "path": "/react/unit-2/rf-loop/",
+      "quiz": [
+        {
+          "question": "前半の本体の実行回数は？",
+          "correct": 1,
+          "choices": [
+            "4回",
+            "3回"
+          ],
+          "explanations": [
+            "3では条件がfalseです。",
+            "0、1、2で実行します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-nullish",
+      "path": "/react/unit-2/rf-nullish/",
+      "quiz": [
+        {
+          "question": "0 ?? 10の結果は？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "10"
+          ],
+          "explanations": [
+            "??はnullishな値だけを置き換えます。",
+            "0はnullishではありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-functions",
+      "path": "/react/unit-3/rf-functions/",
+      "quiz": [
+        {
+          "question": "関数の結果を呼出側へ渡す文は？",
+          "correct": 0,
+          "choices": [
+            "return",
+            "const"
+          ],
+          "explanations": [
+            "returnが戻り値を決めます。",
+            "constは束縛を作ります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-arrows",
+      "path": "/react/unit-3/rf-arrows/",
+      "quiz": [
+        {
+          "question": "n => { n * 2; }の戻り値は？",
+          "correct": 1,
+          "choices": [
+            "nの2倍",
+            "undefined"
+          ],
+          "explanations": [
+            "式を波括弧で囲むと明示的returnが必要です。",
+            "ブロック内にreturnがありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-objects",
+      "path": "/react/unit-3/rf-objects/",
+      "quiz": [
+        {
+          "question": "先頭要素を取り出す添字は？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "1"
+          ],
+          "explanations": [
+            "JavaScriptの配列は0始まりです。",
+            "1は二番目を示します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-destructure",
+      "path": "/react/unit-3/rf-destructure/",
+      "quiz": [
+        {
+          "question": "元のbook.titleは？",
+          "correct": 1,
+          "choices": [
+            "山",
+            "海"
+          ],
+          "explanations": [
+            "元のプロパティへ代入していません。",
+            "新しいオブジェクトに別のtitleを設定しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-collections",
+      "path": "/react/unit-3/rf-collections/",
+      "quiz": [
+        {
+          "question": "一致がないfindの結果は？",
+          "correct": 0,
+          "choices": [
+            "undefined",
+            "空配列"
+          ],
+          "explanations": [
+            "一件を返すAPIの不在値です。",
+            "配列を返すfilterと異なります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-references",
+      "path": "/react/unit-3/rf-references/",
+      "quiz": [
+        {
+          "question": "a === bは？",
+          "correct": 1,
+          "choices": [
+            "false",
+            "true"
+          ],
+          "explanations": [
+            "代入だけでは複製しません。",
+            "代入で同じ配列を参照しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-modules",
+      "path": "/react/unit-3/rf-modules/",
+      "quiz": [
+        {
+          "question": "名前付きunitのimport構文は？",
+          "correct": 0,
+          "choices": [
+            "import { unit } from \"./price.mjs\"",
+            "import unit from \"./price.mjs\""
+          ],
+          "explanations": [
+            "波括弧が公開された名前に対応します。",
+            "default exportではありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-events",
+      "path": "/react/unit-4/rf-events/",
+      "quiz": [
+        {
+          "question": "この例の関数本体が動くのは？",
+          "correct": 0,
+          "choices": [
+            "クリックされたとき",
+            "登録する瞬間だけ"
+          ],
+          "explanations": [
+            "イベント発生時にコールバックを呼びます。",
+            "関数を定義して渡すだけでは本体は実行しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-event-loop",
+      "path": "/react/unit-4/rf-event-loop/",
+      "quiz": [
+        {
+          "question": "Bの次は？",
+          "correct": 1,
+          "choices": [
+            "T",
+            "P"
+          ],
+          "explanations": [
+            "タイマーは同期処理やmicrotaskを追い越しません。",
+            "Promiseの反応を先に処理します。"
+          ]
+        },
+        {
+          "question": "本文に加え、Pの中でPromise.resolve().then(()=>log(\"Q\"))を登録した。順序は？",
+          "correct": 1,
+          "choices": [
+            "A B P T Q",
+            "A B P Q T",
+            "A P Q B T"
+          ],
+          "explanations": [
+            "残りのmicrotaskを先に処理するためQはTより前です。",
+            "同期処理後のmicrotaskで追加されたQも先に処理します。",
+            "Promise反応は今の同期処理Bへ割り込みません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-promise",
+      "path": "/react/unit-4/rf-promise/",
+      "quiz": [
+        {
+          "question": "最初に出る文字は？",
+          "correct": 0,
+          "choices": [
+            "先に進む",
+            "2"
+          ],
+          "explanations": [
+            "runの後続はawaitで待機します。",
+            "awaitは呼出元の同期処理を止めません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-fetch-json",
+      "path": "/react/unit-4/rf-fetch-json/",
+      "quiz": [
+        {
+          "question": "500を業務上の失敗にするには？",
+          "correct": 1,
+          "choices": [
+            "fetchは必ずrejectするので何もしない",
+            "okやstatusを確認する"
+          ],
+          "explanations": [
+            "HTTPエラーだけではfetchは通常rejectしません。",
+            "HTTP応答自体は受信できている場合があります。"
+          ]
+        },
+        {
+          "question": "fetchは成功しstatus=200、本文はログイン画面のHTMLだった。最初に疑うものは？",
+          "correct": 2,
+          "choices": [
+            "必ずJSONのidが数値でない",
+            "500が自動で200へ直った",
+            "宛先やredirect/fallbackによりHTMLを受け取った"
+          ],
+          "explanations": [
+            "JSONとして解析できる前提がすでに崩れています。",
+            "statusだけからそのような履歴は推論できません。",
+            "Networkの最終URL、redirect、Content-Typeと本文を確認します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-ts-basics",
+      "path": "/react/unit-5/rf-ts-basics/",
+      "quiz": [
+        {
+          "question": "型注釈は通常、生成JSに残る？",
+          "correct": 0,
+          "choices": [
+            "残らない",
+            "実行時の自動検証として残る"
+          ],
+          "explanations": [
+            "コンパイル時の検査に使われます。",
+            "外部値の検証コードは別途必要です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-object-types",
+      "path": "/react/unit-5/rf-object-types/",
+      "quiz": [
+        {
+          "question": "book.noteの読み取りには何の可能性がある？",
+          "correct": 1,
+          "choices": [
+            "常に空文字",
+            "undefined"
+          ],
+          "explanations": [
+            "未設定を空文字へ自動変換しません。",
+            "省略可能なプロパティです。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-union",
+      "path": "/react/unit-5/rf-union/",
+      "quiz": [
+        {
+          "question": "error枝で読むべき値は？",
+          "correct": 0,
+          "choices": [
+            "message",
+            "title"
+          ],
+          "explanations": [
+            "errorの契約に定義されています。",
+            "titleはok枝だけのプロパティです。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-unknown",
+      "path": "/react/unit-5/rf-unknown/",
+      "quiz": [
+        {
+          "question": "asの効果は？",
+          "correct": 1,
+          "choices": [
+            "実行時のJSON検証",
+            "型検査器への主張"
+          ],
+          "explanations": [
+            "実行時の検証コードは生成されません。",
+            "値の正しさを開発者が引き受ける記述です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-generics",
+      "path": "/react/unit-5/rf-generics/",
+      "quiz": [
+        {
+          "question": "空配列の結果に必要な型は？",
+          "correct": 0,
+          "choices": [
+            "undefined",
+            "必ずT"
+          ],
+          "explanations": [
+            "要素が存在しない場合を表します。",
+            "型引数は要素の存在を保証しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-api-types",
+      "path": "/react/unit-5/rf-api-types/",
+      "quiz": [
+        {
+          "question": "titleが欠けた入力は？",
+          "correct": 1,
+          "choices": [
+            "空文字が補われる",
+            "例外で拒否"
+          ],
+          "explanations": [
+            "型宣言による補完処理はありません。",
+            "条件に合わない値はthrowします。"
+          ]
+        },
+        {
+          "question": "typeof value.id === \"number\"だけを検査した。id=-1を拒否できるか？",
+          "correct": 0,
+          "choices": [
+            "できない。正の整数の条件も必要",
+            "TypeScriptがJSONの負数を自動で拒否する",
+            "as Bookを足せば拒否する"
+          ],
+          "explanations": [
+            "number型には負数や小数も含まれるため範囲と整数性は別条件です。",
+            "型検査は外部JSONの実行時検証をしません。",
+            "asは検査条件を生成しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-node-npm",
+      "path": "/react/unit-6/rf-node-npm/",
+      "quiz": [
+        {
+          "question": "静的CSRの本番JSが動く場所は？",
+          "correct": 0,
+          "choices": [
+            "ブラウザ",
+            "必ずNodeサーバー内"
+          ],
+          "explanations": [
+            "ビルド済みJSをブラウザが実行します。",
+            "ビルド道具と実行場所を混同しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-package-lock",
+      "path": "/react/unit-6/rf-package-lock/",
+      "quiz": [
+        {
+          "question": "lockfileと一致する導入は？",
+          "correct": 1,
+          "choices": [
+            "lockfileを毎回削除",
+            "npm ci"
+          ],
+          "explanations": [
+            "再現性の根拠を失います。",
+            "固定された依存関係から再現します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-vite-hmr",
+      "path": "/react/unit-6/rf-vite-hmr/",
+      "quiz": [
+        {
+          "question": "HMRは何を支援する？",
+          "correct": 0,
+          "choices": [
+            "開発中の変更反映",
+            "本番DBの同期"
+          ],
+          "explanations": [
+            "ソース変更を画面へ反映する道具です。",
+            "データ同期機能ではありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-tsconfig",
+      "path": "/react/unit-6/rf-tsconfig/",
+      "quiz": [
+        {
+          "question": "この構成で型検査を行う道具は？",
+          "correct": 1,
+          "choices": [
+            "HMRだけ",
+            "tsc"
+          ],
+          "explanations": [
+            "更新機能は型検査を代替しません。",
+            "TypeScriptコンパイラーが検査します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-build-env",
+      "path": "/react/unit-6/rf-build-env/",
+      "quiz": [
+        {
+          "question": "VITE_に入れてよいものは？",
+          "correct": 0,
+          "choices": [
+            "公開APIの接続先",
+            "DBの秘密パスワード"
+          ],
+          "explanations": [
+            "利用者に見えてもよい設定です。",
+            "配信JSから読まれる可能性があります。"
+          ]
+        },
+        {
+          "question": "VITE_API_BASEを変更したが、昨日ビルドしたdistをそのまま配信した。接続先は？",
+          "correct": 1,
+          "choices": [
+            "必ず新しい環境変数の値",
+            "このビルド時置換方式では古い値",
+            "Reactが毎回DBから設定を取る"
+          ],
+          "explanations": [
+            "配信済みJSはサーバー環境を実行時に自動参照しません。",
+            "新設定には再ビルド・再配信が必要です。",
+            "そのような取得処理はありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-react-root",
+      "path": "/react/unit-7/rf-react-root/",
+      "quiz": [
+        {
+          "question": "root要素がないときのこのコードは？",
+          "correct": 0,
+          "choices": [
+            "明示的な例外になる",
+            "自動でrootを追加する"
+          ],
+          "explanations": [
+            "nullを検査してthrowしています。",
+            "要素を作る処理はありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-jsx",
+      "path": "/react/unit-7/rf-jsx/",
+      "quiz": [
+        {
+          "question": "文字列の値を本文へ埋め込む記法は？",
+          "correct": 1,
+          "choices": [
+            "\"title\"",
+            "{title}"
+          ],
+          "explanations": [
+            "そのまま文字を表示します。",
+            "波括弧内の式を評価します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-component",
+      "path": "/react/unit-7/rf-component/",
+      "quiz": [
+        {
+          "question": "独自部品の名前の先頭は？",
+          "correct": 0,
+          "choices": [
+            "大文字",
+            "必ず小文字"
+          ],
+          "explanations": [
+            "JSXが独自部品として識別します。",
+            "小文字はDOM要素として扱われます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-props",
+      "path": "/react/unit-7/rf-props/",
+      "quiz": [
+        {
+          "question": "Propsの流れは？",
+          "correct": 1,
+          "choices": [
+            "自動的な双方向共有",
+            "親から子"
+          ],
+          "explanations": [
+            "変更通知は別に設計します。",
+            "入力として親から渡されます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-conditional",
+      "path": "/react/unit-7/rf-conditional/",
+      "quiz": [
+        {
+          "question": "0の余計な表示を避ける条件は？",
+          "correct": 0,
+          "choices": [
+            "count > 0 &&",
+            "count &&"
+          ],
+          "explanations": [
+            "boolean比較で判定します。",
+            "0自体が表示結果になり得ます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-list-key",
+      "path": "/react/unit-7/rf-list-key/",
+      "quiz": [
+        {
+          "question": "並べ替え可能な書籍一覧に適したkeyは？",
+          "correct": 1,
+          "choices": [
+            "毎回生成する乱数",
+            "安定した書籍ID"
+          ],
+          "explanations": [
+            "毎回違う要素として扱われ得ます。",
+            "データの同一性を保ちます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-handlers",
+      "path": "/react/unit-8/rf-handlers/",
+      "quiz": [
+        {
+          "question": "渡すべきものは？",
+          "correct": 0,
+          "choices": [
+            "関数値",
+            "保存処理を即実行した戻り値"
+          ],
+          "explanations": [
+            "Reactがクリック時に呼びます。",
+            "renderのたびに実行する原因です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-use-state",
+      "path": "/react/unit-8/rf-use-state/",
+      "quiz": [
+        {
+          "question": "Reactへ表示更新を依頼するのは？",
+          "correct": 1,
+          "choices": [
+            "ローカル変数への代入だけ",
+            "setCount"
+          ],
+          "explanations": [
+            "Reactに更新を通知していません。",
+            "stateの更新関数を呼びます。"
+          ]
+        },
+        {
+          "question": "局所変数版を二回押すとConsoleは1、2、画面は0だった。最も適切な説明は？",
+          "correct": 2,
+          "choices": [
+            "クリックごとに関数が必ず再renderされて0に戻る",
+            "Consoleが表示より二秒遅れるため",
+            "ハンドラの変数は変わったがReactへ更新を依頼していない"
+          ],
+          "explanations": [
+            "ログが1、2なのは同じclosureの変数が増えたためです。クリックだけではrenderを依頼していません。",
+            "遅延ではなく、Reactへ更新を依頼していない違いです。",
+            "useStateのsetterが保持と次のrenderの橋渡しをします。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-snapshot",
+      "path": "/react/unit-8/rf-snapshot/",
+      "quiz": [
+        {
+          "question": "このハンドラのConsoleは？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "1"
+          ],
+          "explanations": [
+            "現在のrenderの値を読んでいます。",
+            "次のrenderの値を今の変数へ代入しません。"
+          ]
+        },
+        {
+          "question": "count=0で一回押し、setCount(count+1)の後にtimerでcountをログする。画面1の後のログは？",
+          "correct": 0,
+          "choices": [
+            "0",
+            "1",
+            "setCountをawaitした場合だけ必ず1"
+          ],
+          "explanations": [
+            "同じrenderのclosureの値です。",
+            "次のrenderの値へ今のclosureが置き換わるわけではありません。",
+            "setterはPromiseでなく、今のcountは変わりません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-queue",
+      "path": "/react/unit-8/rf-queue/",
+      "quiz": [
+        {
+          "question": "更新関数三回の初期0からの結果は？",
+          "correct": 1,
+          "choices": [
+            "1",
+            "3"
+          ],
+          "explanations": [
+            "同じ値の置換三回と混同しています。",
+            "前のキュー結果を順に使います。"
+          ]
+        },
+        {
+          "question": "初期0。setCount(5)、setCount(n=>n+1)、setCount(9)の次値は？",
+          "correct": 2,
+          "choices": [
+            "6",
+            "15",
+            "9"
+          ],
+          "explanations": [
+            "最後の9への置換を読み落としています。",
+            "置換は加算ではありません。",
+            "呼出順に5→6→9です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-immutable-state",
+      "path": "/react/unit-8/rf-immutable-state/",
+      "quiz": [
+        {
+          "question": "変更行のオブジェクトも作り直す理由は？",
+          "correct": 0,
+          "choices": [
+            "過去と共有した値を壊さないため",
+            "配列は必ず深くコピーされるため"
+          ],
+          "explanations": [
+            "必要な階層を独立させます。",
+            "スプレッドは浅いコピーです。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-lift-state",
+      "path": "/react/unit-8/rf-lift-state/",
+      "quiz": [
+        {
+          "question": "この例の状態の根拠は？",
+          "correct": 1,
+          "choices": [
+            "子の独立したコピー",
+            "親のquery"
+          ],
+          "explanations": [
+            "子にuseStateを置いていません。",
+            "値をPropsで渡し、変更を親へ通知しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-identity",
+      "path": "/react/unit-8/rf-identity/",
+      "quiz": [
+        {
+          "question": "key変更でEditorのstateは？",
+          "correct": 0,
+          "choices": [
+            "リセットされる",
+            "必ず保持される"
+          ],
+          "explanations": [
+            "別の同一性として扱います。",
+            "同じ型だけでは保持条件を満たしません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-effect",
+      "path": "/react/unit-9/rf-effect/",
+      "quiz": [
+        {
+          "question": "絞り込み結果がPropsだけから求まるなら？",
+          "correct": 0,
+          "choices": [
+            "render中に計算する",
+            "必ずEffectで別stateへ保存"
+          ],
+          "explanations": [
+            "導出値を重複管理しません。",
+            "同期対象の外部システムがありません。"
+          ]
+        },
+        {
+          "question": "queryを変更するたびfilter結果をEffectで別stateへコピーしている。外部への同期はない。最初に選ぶ修正は？",
+          "correct": 0,
+          "choices": [
+            "render内でfilterしてvisibleを求める",
+            "依存を[]にする",
+            "setVisibleをsetTimeoutで遅らせる"
+          ],
+          "explanations": [
+            "同じ入力から導出できるため二重stateの同期が不要になります。",
+            "初回の値しか反映せずqueryの更新に追従しなくなります。",
+            "古い表示が長く残るだけで重複管理を解決しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-dependencies",
+      "path": "/react/unit-9/rf-dependencies/",
+      "quiz": [
+        {
+          "question": "依存変更時の順序は？",
+          "correct": 1,
+          "choices": [
+            "setupだけ追加",
+            "古いcleanup→新しいsetup"
+          ],
+          "explanations": [
+            "古い処理を残すと重複します。",
+            "前の同期を終了してから次を始めます。"
+          ]
+        },
+        {
+          "question": "Timerがnameを読むのに依存[]。海→山へPropsを変えた。intervalのログは？",
+          "correct": 1,
+          "choices": [
+            "自動で山になる",
+            "海のままになり得る。nameを依存へ含める",
+            "[]ならintervalはそもそも登録されない"
+          ],
+          "explanations": [
+            "既に登録したclosureは海を参照し続けます。",
+            "古いタイマーをcleanupし新しいnameで登録する必要があります。",
+            "mount時のsetupは行います。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-strict-mode",
+      "path": "/react/unit-9/rf-strict-mode/",
+      "quiz": [
+        {
+          "question": "重複接続が見つかったら優先する修正は？",
+          "correct": 0,
+          "choices": [
+            "対応するcleanupを設計する",
+            "全Effectを一回だけに隠す"
+          ],
+          "explanations": [
+            "繰返し同期に耐える必要があります。",
+            "再マウント時の漏れが残ります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-ref",
+      "path": "/react/unit-9/rf-ref/",
+      "quiz": [
+        {
+          "question": "ref.current変更はrenderを要求する？",
+          "correct": 1,
+          "choices": [
+            "必ず要求する",
+            "要求しない"
+          ],
+          "explanations": [
+            "useStateとは役割が異なります。",
+            "更新通知の機能はありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-reducer",
+      "path": "/react/unit-9/rf-reducer/",
+      "quiz": [
+        {
+          "question": "reducerが担当するのは？",
+          "correct": 0,
+          "choices": [
+            "次の状態の計算",
+            "サーバーへの保存そのもの"
+          ],
+          "explanations": [
+            "入力から次状態を純粋に求めます。",
+            "副作用は計算の外に分けます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-context",
+      "path": "/react/unit-9/rf-context/",
+      "quiz": [
+        {
+          "question": "Custom Hookで共有するものは？",
+          "correct": 1,
+          "choices": [
+            "常に同一のstate実体",
+            "状態を扱うロジック"
+          ],
+          "explanations": [
+            "共有する置き場所を別に決める必要があります。",
+            "各呼出しは独立した状態を持ち得ます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-server-state",
+      "path": "/react/unit-9/rf-server-state/",
+      "quiz": [
+        {
+          "question": "abortで保証できないものは？",
+          "correct": 0,
+          "choices": [
+            "サーバー処理の取消",
+            "ブラウザ側の取得中断要求"
+          ],
+          "explanations": [
+            "処理が既に完了している可能性があります。",
+            "AbortControllerが指定された取得へ中断を要求します。"
+          ]
+        },
+        {
+          "question": "B成功後に古いAが失敗した。最新検索だけ表示する要件で必要な処理は？",
+          "correct": 0,
+          "choices": [
+            "古いAのerror反映も無効にする",
+            "必ず全データを空にする",
+            "Bの成功をもう一度POSTする"
+          ],
+          "explanations": [
+            "成功だけをguardすると古い失敗が新画面をerrorへ上書きします。",
+            "最新Bの成功を破壊してしまいます。",
+            "検索GETと登録POSTの責務を混同しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-forms",
+      "path": "/react/unit-10/rf-forms/",
+      "quiz": [
+        {
+          "question": "controlled入力の値の根拠は？",
+          "correct": 0,
+          "choices": [
+            "Reactのstate等",
+            "defaultValueだけ"
+          ],
+          "explanations": [
+            "valueを毎render渡しています。",
+            "defaultValueは初期値です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-validation",
+      "path": "/react/unit-10/rf-validation/",
+      "quiz": [
+        {
+          "question": "安全性のため必須の検証は？",
+          "correct": 1,
+          "choices": [
+            "画面だけでよい",
+            "サーバー側でも行う"
+          ],
+          "explanations": [
+            "利用者が回避可能です。",
+            "APIへ直接送信できるためです。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-search-list",
+      "path": "/react/unit-10/rf-search-list/",
+      "quiz": [
+        {
+          "question": "成功0件の分類は？",
+          "correct": 0,
+          "choices": [
+            "readyで空配列",
+            "必ずerror"
+          ],
+          "explanations": [
+            "結果が空でも成功は成立します。",
+            "不在と通信失敗は別です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-routing",
+      "path": "/react/unit-10/rf-routing/",
+      "quiz": [
+        {
+          "question": "URL直接アクセスの確認が必要な理由は？",
+          "correct": 1,
+          "choices": [
+            "Reactが必ず自動配信するため",
+            "配信サーバーへ文書要求が行くため"
+          ],
+          "explanations": [
+            "ルーターは配信サーバーを設定しません。",
+            "クライアント内の遷移とは入口が違います。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-accessibility",
+      "path": "/react/unit-10/rf-accessibility/",
+      "quiz": [
+        {
+          "question": "表示性能の改善前に必要なのは？",
+          "correct": 0,
+          "choices": [
+            "待ち時間等を測定する",
+            "全てmemoにする"
+          ],
+          "explanations": [
+            "問題の場所と影響を確認します。",
+            "比較や依存管理のコストもあります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-spring-boundary",
+      "path": "/react/unit-11/rf-spring-boundary/",
+      "quiz": [
+        {
+          "question": "JSONを返す役割は？",
+          "correct": 0,
+          "choices": [
+            "RestController等の応答本文処理",
+            "必ずThymeleaf"
+          ],
+          "explanations": [
+            "戻り値を本文へ変換します。",
+            "テンプレート生成とは異なる役割です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-dto-contract",
+      "path": "/react/unit-11/rf-dto-contract/",
+      "quiz": [
+        {
+          "question": "作成時にidを確定する担当は？",
+          "correct": 1,
+          "choices": [
+            "必ず入力欄",
+            "この契約ではサーバー"
+          ],
+          "explanations": [
+            "この要求にはidを含めません。",
+            "採番の責務を契約に定義しています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-get-status",
+      "path": "/react/unit-11/rf-get-status/",
+      "quiz": [
+        {
+          "question": "500を0件として表示すると？",
+          "correct": 0,
+          "choices": [
+            "障害が隠れる",
+            "正しい成功表示になる"
+          ],
+          "explanations": [
+            "利用者が空データと誤認します。",
+            "失敗と成功0件は別状態です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-crud",
+      "path": "/react/unit-11/rf-crud/",
+      "quiz": [
+        {
+          "question": "204の本文にjson()を呼ぶ必要は？",
+          "correct": 1,
+          "choices": [
+            "必ずある",
+            "ない"
+          ],
+          "explanations": [
+            "空本文の解析は失敗します。",
+            "本文なしの契約です。"
+          ]
+        },
+        {
+          "question": "DELETEが204。UIがその後json()で失敗した。正しい修正は？",
+          "correct": 0,
+          "choices": [
+            "契約どおり204なら本文を解析せず完了する",
+            "同じDELETEをすぐ再送する",
+            "サーバーに常に200のHTMLを返させる"
+          ],
+          "explanations": [
+            "削除失敗と解析失敗を混同しません。",
+            "最初の削除が完了している可能性が高く、二回目のstatusも変わり得ます。",
+            "JSON APIの契約を崩します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-pagination",
+      "path": "/react/unit-11/rf-pagination/",
+      "quiz": [
+        {
+          "question": "sort項目の許可検証は？",
+          "correct": 0,
+          "choices": [
+            "サーバーでも必要",
+            "UIの選択肢だけで十分"
+          ],
+          "explanations": [
+            "直接要求が送れるためです。",
+            "画面の選択肢は境界の検証ではありません。"
+          ]
+        },
+        {
+          "question": "一覧[1,2,3,4]、size2で最初[1,2]を取得。先頭に0を追加してoffset2を取得すると？",
+          "correct": 1,
+          "choices": [
+            "[3,4]",
+            "[2,3]",
+            "必ずエラーになる"
+          ],
+          "explanations": [
+            "元の一覧のままの位置を使った予想です。",
+            "新しい一覧[0,1,2,3,4]の添字2から二件なので重複します。",
+            "offsetの意味では正常な要求ですが、利用者の期待とずれます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-proxy",
+      "path": "/react/unit-11/rf-proxy/",
+      "quiz": [
+        {
+          "question": "server.proxyが動く範囲は？",
+          "correct": 1,
+          "choices": [
+            "配信された全ブラウザ",
+            "この設定ではVite開発サーバー"
+          ],
+          "explanations": [
+            "bundleにHTTPプロキシは同梱されません。",
+            "開発用サーバー機能です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-optimistic",
+      "path": "/react/unit-11/rf-optimistic/",
+      "quiz": [
+        {
+          "question": "通信タイムアウトで確定できることは？",
+          "correct": 0,
+          "choices": [
+            "登録結果が不明な場合がある",
+            "必ず未登録"
+          ],
+          "explanations": [
+            "サーバー完了後に応答だけ失われることもあります。",
+            "通信結果だけでは保存結果を断定できません。"
+          ]
+        },
+        {
+          "question": "POSTの送信後タイムアウト。送信前の一覧へ全体rollbackし、同じPOSTを即再送する案の問題は？",
+          "correct": 2,
+          "choices": [
+            "Reactでは配列を更新できない",
+            "タイムアウトなら必ず未登録なので問題なし",
+            "重複登録と別更新の消失があり得る。操作単位で照合する"
+          ],
+          "explanations": [
+            "新しい配列を作るstate更新は可能です。問題は操作結果と競合の扱いです。",
+            "サーバー保存後の応答喪失もあり、未登録とは断定できません。",
+            "UIのrollback範囲とサーバーの重複対策を別に設計します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-cors",
+      "path": "/react/unit-12/rf-cors/",
+      "quiz": [
+        {
+          "question": "CORSの主な役割は？",
+          "correct": 0,
+          "choices": [
+            "ブラウザへの応答公開の制御",
+            "利用者の本人確認"
+          ],
+          "explanations": [
+            "異なるオリジンの読み取り条件です。",
+            "本人確認は認証の担当です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-cookies",
+      "path": "/react/unit-12/rf-cookies/",
+      "quiz": [
+        {
+          "question": "HttpOnly Cookieは？",
+          "correct": 1,
+          "choices": [
+            "HTTPにも絶対送信されない",
+            "JSから読めなくても条件次第で送信される"
+          ],
+          "explanations": [
+            "Cookie送信そのものの禁止ではありません。",
+            "スクリプトによる読み取りを制限します。"
+          ]
+        },
+        {
+          "question": "HttpOnly Cookieがdocument.cookieで見えないが、Networkには送信されている。矛盾か？",
+          "correct": 2,
+          "choices": [
+            "矛盾なのでブラウザの故障",
+            "HttpOnlyを外す必要がある",
+            "矛盾しない。JS読取りは禁止でも条件次第で送信する"
+          ],
+          "explanations": [
+            "HttpOnlyはJSからの読取りとHTTP送信を分けます。",
+            "送信できており、保護を弱める理由になりません。",
+            "認証結果はさらにサーバーで確認します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-authentication",
+      "path": "/react/unit-12/rf-authentication/",
+      "quiz": [
+        {
+          "question": "403だけで原因を断定できる？",
+          "correct": 0,
+          "choices": [
+            "できない",
+            "必ず権限不足"
+          ],
+          "explanations": [
+            "CSRF等の失敗も候補です。",
+            "設定とログを確認する必要があります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-csrf",
+      "path": "/react/unit-12/rf-csrf/",
+      "quiz": [
+        {
+          "question": "POSTだけ403で確認する候補は？",
+          "correct": 1,
+          "choices": [
+            "Reactのkeyだけ",
+            "CSRFトークンとSecurityログ"
+          ],
+          "explanations": [
+            "HTTPでの拒否を説明しません。",
+            "更新要求の保護条件に合っています。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-security-order",
+      "path": "/react/unit-12/rf-security-order/",
+      "quiz": [
+        {
+          "question": "プリフライトの認証拒否への対応は？",
+          "correct": 0,
+          "choices": [
+            "公式のCORS統合と処理順を確認",
+            "全APIの保護を無効化"
+          ],
+          "explanations": [
+            "事前許可と本体の保護を両立させます。",
+            "別の境界まで失います。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-structure",
+      "path": "/react/unit-13/rf-structure/",
+      "quiz": [
+        {
+          "question": "外部JSONの検証に適した場所は？",
+          "correct": 0,
+          "choices": [
+            "APIとの境界",
+            "全表示部品へ重複配置"
+          ],
+          "explanations": [
+            "不正な外部値を入口で止めます。",
+            "判定が分散して差異を生みます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-unit-test",
+      "path": "/react/unit-13/rf-unit-test/",
+      "quiz": [
+        {
+          "question": "期待値の根拠は？",
+          "correct": 1,
+          "choices": [
+            "実装の戻り値そのもの",
+            "仕様で決めた結果"
+          ],
+          "explanations": [
+            "常に自己一致し、不具合を検出できません。",
+            "実装から独立した基準が必要です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-component-test",
+      "path": "/react/unit-13/rf-component-test/",
+      "quiz": [
+        {
+          "question": "Mockテストだけでは保証できないものは？",
+          "correct": 0,
+          "choices": [
+            "実サーバーとの通信契約",
+            "指定した応答時の画面表示"
+          ],
+          "explanations": [
+            "本物へ通信していません。",
+            "Mockの応答に対する画面は確認できます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-e2e-lint",
+      "path": "/react/unit-13/rf-e2e-lint/",
+      "quiz": [
+        {
+          "question": "lintで十分に確認できないものは？",
+          "correct": 1,
+          "choices": [
+            "Hooksの呼出場所などのルール",
+            "実APIでの登録フロー"
+          ],
+          "explanations": [
+            "ルール検査で検出できる場合があります。",
+            "起動と操作による統合確認が必要です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-production",
+      "path": "/react/unit-13/rf-production/",
+      "quiz": [
+        {
+          "question": "配下パス配信で確認する設定は？",
+          "correct": 0,
+          "choices": [
+            "baseと資源URL",
+            "Reactの表示名だけ"
+          ],
+          "explanations": [
+            "HTMLから資源へ到達する必要があります。",
+            "配信URLを決めません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-hosting",
+      "path": "/react/unit-13/rf-hosting/",
+      "quiz": [
+        {
+          "question": "本番のブラウザでlocalhostは？",
+          "correct": 1,
+          "choices": [
+            "自動的に開発者のAPIサーバー",
+            "利用者の端末"
+          ],
+          "explanations": [
+            "開発者の端末を指す特別な名前ではありません。",
+            "URLはブラウザから解決されます。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-fallback-migration",
+      "path": "/react/unit-13/rf-fallback-migration/",
+      "quiz": [
+        {
+          "question": "fallbackから除外すべき代表は？",
+          "correct": 0,
+          "choices": [
+            "APIとアセット",
+            "全ての深い画面URL"
+          ],
+          "explanations": [
+            "誤応答をHTMLで隠さないためです。",
+            "画面の深いURLには入口HTMLが必要な構成があります。"
+          ]
+        },
+        {
+          "question": "SPAのfallback追加後、/api/booksが200 text/htmlになった。修正は？",
+          "correct": 1,
+          "choices": [
+            "json()の失敗を空配列へ変える",
+            "API/assetsを画面fallbackから除外する",
+            "全APIをReact stateへ置換する"
+          ],
+          "explanations": [
+            "誤配信を成功0件へ隠してしまいます。",
+            "それぞれ本来のJSON/資源と404を返す経路にします。",
+            "保存と業務処理の責務は代替できません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-blank",
+      "path": "/react/unit-14/rf-trouble-blank/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "資源のURLとbase、デプロイされたファイルを確認する",
+            "DBだけを再起動する"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "表示の実行前に資源取得が失敗しています。"
+          ]
+        },
+        {
+          "question": "白画面。JS要求は200だがContent-Type=text/html、本文は入口HTML。次に調べるのは？",
+          "correct": 1,
+          "choices": [
+            "state setterの呼出回数だけ",
+            "asset要求をHTMLへ書き換えるfallbackと配信パス",
+            "DBの在庫を増やす"
+          ],
+          "explanations": [
+            "JSとして実行する前に読込内容が不正です。",
+            "200だけで正常と判断せず、本文とMIMEを照合します。",
+            "moduleの読込失敗の証拠を説明しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-no-update",
+      "path": "/react/unit-14/rf-trouble-no-update/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "setTimeoutだけ加える",
+            "変更前後の参照と、直接変更した箇所を確認する"
+          ],
+          "explanations": [
+            "同じ参照の直接変更という原因は残ります。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "push後に同じ配列をsetterへ渡した。別stateを更新したら追加行が表示された。直接変更は正しいか？",
+          "correct": 1,
+          "choices": [
+            "表示されたので正しい",
+            "正しくない。変更経路を新しく作る",
+            "setTimeoutなら参照をコピーする"
+          ],
+          "explanations": [
+            "別の更新に便乗した表示であり、過去stateを変更した問題は残ります。",
+            "過去の参照を保護し、更新を明示します。",
+            "待つだけではobjectの同一性は変わりません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-stale",
+      "path": "/react/unit-14/rf-trouble-stale/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "ハンドラのスナップショットと次の表示を分けて観測する",
+            "setCountをawaitする"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "更新関数はPromiseを返さず、今の変数も変えません。"
+          ]
+        },
+        {
+          "question": "クリック後にログ0、画面1。API通信なし。この証拠から必要な判断は？",
+          "correct": 0,
+          "choices": [
+            "正常なsnapshotの読取りかを先に確認",
+            "DBキャッシュを削除する",
+            "setterの直前にawaitを置く"
+          ],
+          "explanations": [
+            "現在ハンドラと次のrenderを分けて観測します。",
+            "通信もDBもこの例にはありません。",
+            "現在のcountを新しいrenderの値へ変換しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-double-api",
+      "path": "/react/unit-14/rf-trouble-double-api/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "Strict Modeだけを無効にする",
+            "開発設定、Initiator、setup/cleanupを確認する"
+          ],
+          "explanations": [
+            "再マウント時の後始末不足を隠すことがあります。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "productionでもGETが二件。開発Strict Modeだけで説明できるか？",
+          "correct": 2,
+          "choices": [
+            "必ず説明できる",
+            "必ず利用者が二回押した",
+            "できない。Initiator・mount・依存・再試行を確認する"
+          ],
+          "explanations": [
+            "開発追加検査はproductionでは行いません。",
+            "mountや依存、retryなど別候補があります。",
+            "回数だけで原因を断定せず、呼出元へ戻ります。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-effect-loop",
+      "path": "/react/unit-14/rf-trouble-effect-loop/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "依存の同一性とEffect内の更新を確認する",
+            "依存配列を空にして警告を消す"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "必要な変更も同期されなくなる可能性があります。"
+          ]
+        },
+        {
+          "question": "毎renderのoptionsを依存にしEffectで新objectのstateを設定。[]へ変える案の問題は？",
+          "correct": 1,
+          "choices": [
+            "全てのEffectは[]でよい",
+            "必要な変更まで同期されなくなる。導出か外部同期かを判定する",
+            "[]でも毎回同じように再同期する"
+          ],
+          "explanations": [
+            "必要なリアクティブ値を無視すると同期が古くなります。",
+            "ループを消すだけで要件を失わない修正が必要です。",
+            "通常の依存変更による再同期を省略します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-key-swap",
+      "path": "/react/unit-14/rf-trouble-key-swap/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "乱数keyへ変える",
+            "データID・key・各行の入力stateを対応付ける"
+          ],
+          "explanations": [
+            "毎回リセットされ、保持の問題を別の形にします。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "添字keyから毎renderの乱数へ変更した。編集後の反転で何が起こり得る？",
+          "correct": 0,
+          "choices": [
+            "入力が毎回resetされる",
+            "必ず書籍IDへ保持される",
+            "APIが自動で新IDを保存する"
+          ],
+          "explanations": [
+            "同じ行として対応できなくなります。",
+            "乱数は書籍の同一性と対応しません。",
+            "keyはReact内の識別で、サーバー保存を行いません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-race",
+      "path": "/react/unit-14/rf-trouble-race/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "要求ID・検索条件・完了順・反映順を確認する",
+            "全要求を固定時間待つ"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "通信時間は保証されず再発します。"
+          ]
+        },
+        {
+          "question": "A→B開始、B→A完了。古い成功は無視したが古い失敗はsetErrorする。何が残るか？",
+          "correct": 2,
+          "choices": [
+            "全競合を防げた",
+            "保存結果も必ず取り消せる",
+            "古い失敗によるerror上書き"
+          ],
+          "explanations": [
+            "古い失敗が最新画面を上書きする可能性が残ります。",
+            "検索結果の採用制御とサーバー保存取消は違います。",
+            "成功・失敗とも要求の有効性を確認します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-renders",
+      "path": "/react/unit-14/rf-trouble-renders/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "全コンポーネントを即座にmemoにする",
+            "Profilerと操作の待ち時間、実際のDOM変化を調べる"
+          ],
+          "explanations": [
+            "効果と比較コストが不明で、必要な設計改善を隠します。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "親子renderログだけが多く、待ち時間未測定。最初の報告として適切なのは？",
+          "correct": 1,
+          "choices": [
+            "全memo化で必ず速くなる",
+            "性能問題は未確定。代表条件で時間と重い処理を測る",
+            "render回数とDOM全面更新は同じ"
+          ],
+          "explanations": [
+            "比較や依存管理のコストがあり保証できません。",
+            "ログ回数と利用者の待ち時間を区別します。",
+            "再計算しても必要なDOM変更だけcommitします。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-cors-block",
+      "path": "/react/unit-14/rf-trouble-cors-block/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "Origin、要求method/headers、プリフライト応答を確認する",
+            "no-corsで応答JSONを読む"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "opaque応答になり、JSONを読める対策ではありません。"
+          ]
+        },
+        {
+          "question": "OPTIONSは204。要求header=content-type、許可header=x-trace-idだけ。本体POSTは？",
+          "correct": 0,
+          "choices": [
+            "許可が不足し通常送られない",
+            "204なので必ず保存成功",
+            "no-corsならJSONを読める"
+          ],
+          "explanations": [
+            "statusだけでなく要求headerの許可が必要です。",
+            "これは事前要求で、業務処理の応答ではありません。",
+            "opaque応答はJSON読取りの修正になりません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-prod-build",
+      "path": "/react/unit-14/rf-trouble-prod-build/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "as anyで全て回避する",
+            "buildの最初のエラーと型検査対象を確認する"
+          ],
+          "explanations": [
+            "値の不一致を隠して実行時へ持ち越します。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "buildのtscがTS2322で停止。まだvite buildは始まっていない。最初に確認するのは？",
+          "correct": 2,
+          "choices": [
+            "本番DBの再起動",
+            "配信baseだけ",
+            "代入元の入力型と変換/検証の境界"
+          ],
+          "explanations": [
+            "失敗した工程より先の処理です。",
+            "配信物を作る前の型の不一致を説明しません。",
+            "文字列を数値へ変える責任を確認します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-refresh-404",
+      "path": "/react/unit-14/rf-trouble-refresh-404/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "文書要求のstatusと配信側のルート規則を確認する",
+            "全パスを無条件200のHTMLへする"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "API失敗やアセット欠損まで隠します。"
+          ]
+        },
+        {
+          "question": "内部遷移は成功、直接Document要求は404、APIは未呼出し。優先する修正は？",
+          "correct": 1,
+          "choices": [
+            "APIのfindを変更",
+            "配信基盤に合う文書入口とルーティング方式を設計",
+            "全パスへ200 HTMLを返す"
+          ],
+          "explanations": [
+            "APIへまだ到達していません。",
+            "hash/静的生成/限定fallbackを比較します。",
+            "API/assetsまで書き換えると別障害を隠します。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-api-status",
+      "path": "/react/unit-14/rf-trouble-api-status/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "全ステータスを成功0件として表示する",
+            "個別の要求・Cookie・エラー契約・requestIdのサーバーログを照合する"
+          ],
+          "explanations": [
+            "原因と影響を利用者から隠します。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "ログイン済み、POST 403。SecurityログはMissingCsrfTokenException、Controller未到達。優先する修正は？",
+          "correct": 2,
+          "choices": [
+            "DBのINSERT文を修正する",
+            "全URLをpermitAllへする",
+            "SPAのCSRF取得・送信・認証後更新を確認する"
+          ],
+          "explanations": [
+            "Controllerに到達する前なのでこの証拠の直接原因ではありません。",
+            "認可規則の緩和はトークン欠落を修正せず保護を失います。",
+            "認証状態とCSRFの保護条件は独立です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-post-403",
+      "path": "/react/unit-14/rf-trouble-post-403/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "トークンの取得・送信header・Sessionと認証後更新を確認する",
+            "CSRFを全て無効化する"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "Cookie認証の変更要求を守る条件を失います。"
+          ]
+        },
+        {
+          "question": "Cookieあり、GET成功、POST403。まだ拒否ログなし。CSRF原因と断定できるか？",
+          "correct": 0,
+          "choices": [
+            "できない。CSRF/認可/適用Chainを調べる",
+            "必ずCSRFだけ",
+            "Cookieがあるのでサーバー不具合に確定"
+          ],
+          "explanations": [
+            "GETの成功はPOSTの全保護条件を証明しません。",
+            "権限など別条件もあります。",
+            "Cookieの存在だけでは認証有効性も認可も保証しません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-cookie-missing",
+      "path": "/react/unit-14/rf-trouble-cookie-missing/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "HttpOnlyを無条件に外す",
+            "credentialsとCookie属性・ブラウザのblocked理由を確認する"
+          ],
+          "explanations": [
+            "JS読取りと送信条件を混同し保護を弱めます。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "別originへのfetchでCookieなし。include追加後も送られない。次の調査は？",
+          "correct": 2,
+          "choices": [
+            "HttpOnlyを必ず解除",
+            "Reactのkeyを変更",
+            "Domain/Path/Secure/SameSite/期限とblocked理由"
+          ],
+          "explanations": [
+            "JS読取りと送信条件を混同します。",
+            "Cookie属性を変える処理ではありません。",
+            "credentials以外の送信条件も必要です。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-db-mismatch",
+      "path": "/react/unit-14/rf-trouble-db-mismatch/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 0,
+          "choices": [
+            "確定ID・保存応答・再取得・楽観的更新の履歴を確認する",
+            "画面にあるから保存済みと扱う"
+          ],
+          "explanations": [
+            "提示された失敗箇所と再現条件に直接対応する観測です。",
+            "画面の先行表示は保存の証拠ではありません。"
+          ]
+        },
+        {
+          "question": "仮行追加後に応答喪失。400拒否の証拠はない。画面の扱いは？",
+          "correct": 1,
+          "choices": [
+            "未保存に確定して即再登録",
+            "未確定を示して操作結果を照合",
+            "画面にあるので保存成功"
+          ],
+          "explanations": [
+            "保存後の応答だけ失われた可能性があります。",
+            "UIの先行表示とサーバー確定を区別します。",
+            "仮行は保存の証拠ではありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-trouble-migration",
+      "path": "/react/unit-14/rf-trouble-migration/",
+      "quiz": [
+        {
+          "question": "この証拠から選ぶ次の調査は？",
+          "correct": 1,
+          "choices": [
+            "全イベント名だけReactへ置き換える",
+            "イベントの担当・検証時点・状態の置き場を比較する"
+          ],
+          "explanations": [
+            "サーバー側の責務が自動では移りません。",
+            "提示された失敗箇所と再現条件に直接対応する観測です。"
+          ]
+        },
+        {
+          "question": "Reactの保存操作がsetStateのみ、Network要求なし。再読込みで消える理由は？",
+          "correct": 0,
+          "choices": [
+            "サーバー保存の責務を実装していない",
+            "Reactは永久保存を保証するが壊れている",
+            "CORSでDBが削除された"
+          ],
+          "explanations": [
+            "表示の更新と永続化は別です。",
+            "useStateはメモリ上のUI状態です。",
+            "要求なしという証拠を説明しません。"
+          ]
+        }
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "rf-m01",
+      "path": "/react/unit-1/rf-m01/"
+    },
+    {
+      "id": "rf-m02",
+      "path": "/react/unit-2/rf-m02/"
+    },
+    {
+      "id": "rf-m03",
+      "path": "/react/unit-3/rf-m03/"
+    },
+    {
+      "id": "rf-m04",
+      "path": "/react/unit-4/rf-m04/"
+    },
+    {
+      "id": "rf-m05",
+      "path": "/react/unit-5/rf-m05/"
+    },
+    {
+      "id": "rf-m06",
+      "path": "/react/unit-6/rf-m06/"
+    },
+    {
+      "id": "rf-m07",
+      "path": "/react/unit-7/rf-m07/"
+    },
+    {
+      "id": "rf-m08",
+      "path": "/react/unit-8/rf-m08/"
+    },
+    {
+      "id": "rf-m09",
+      "path": "/react/unit-9/rf-m09/"
+    },
+    {
+      "id": "rf-m10",
+      "path": "/react/unit-10/rf-m10/"
+    },
+    {
+      "id": "rf-m11",
+      "path": "/react/unit-11/rf-m11/"
+    },
+    {
+      "id": "rf-m12",
+      "path": "/react/unit-12/rf-m12/"
+    },
+    {
+      "id": "rf-m13",
+      "path": "/react/unit-13/rf-m13/"
+    },
+    {
+      "id": "rf-m14",
+      "path": "/react/unit-14/rf-m14/"
+    }
+  ]
+}

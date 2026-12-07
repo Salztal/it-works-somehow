@@ -14,7 +14,9 @@ let expanded=0,questions=0;
 for(const [i,l] of lessons.entries()){
  const old=baseline.lessons[i];assert.equal(l.id,old.id);assert.equal(reactPath(l.id),old.path);assert.deepEqual(l.quiz[0],old.quiz[0],'Old answer index 0 must retain its meaning');
  const audit=rows.find(row=>row[0]===l.slug);assert.ok(audit,l.slug);assert.equal(audit[2].length,12);
- if(audit[1]==='維持')for(const key of ['text','code','reason'])assert.equal(l[key],old.body[key],l.id+' preserved '+key);
+ // The 12.1 "維持" label is historical. Phase 12.2 may correct those bodies;
+ // quiz/URL/v1 compatibility remains enforced here and for all 125 in acceptance.
+ if(audit[1]==='維持')assert.ok(l.text&&l.code&&l.reason,l.id+' retained lesson');
  else {assert.ok(l.depth,'Missing substantive revision '+l.id);expanded++;}
  const html=decode(read('dist'+reactPath(l.id)+'index.html'));
  for(const section of l.depth?.sections||[]){assert.ok(html.includes(section.title));for(const p of section.paragraphs)assert.ok(html.includes(p),l.id+' missing depth paragraph');if(section.example){assert.ok(html.includes(section.example.code));assert.ok(html.includes(section.example.expected));}}
@@ -36,9 +38,9 @@ for(const m of missions)state.recall[m.id+':answer']='旧演習回答';
 state.answers['wf01:0']=2;state.notes['webforms:wf01']='旧カテゴリ';state.completed['webforms:wf01']=true;
 assert.deepEqual(validate(JSON.parse(JSON.stringify(state)),new Set(['webforms:wf01',...lessons.map(l=>'react:'+l.id),...missions.map(m=>'react:'+m.id)])),state);
 const expected={
- values:[['2','21','2'],['','1','0'],['abc','abc1','NaN'],['-1','-11','-1']],
+ values:[['3','number'],['21','string']],
  nullish:[['0','未設定'],['','未設定'],['false','未設定'],['未設定','未設定'],['未設定','未設定']],
- functions:[['1000'],['undefined','1000']],arrows:[['6'],['関数でない値を呼んだ']],
+ functions:[['1000'],['undefined','1000']],arrows:[['6'],['4']],
  destructure:[['山'],['山','川']],collections:[['海','川'],['false','true'],['[]','undefined']],
  'ts-basics':[['21','string']],unknown:[['nullからtitleを読めない']],reducer:[['idle','error']]
 };
